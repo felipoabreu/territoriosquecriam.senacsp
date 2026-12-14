@@ -66,20 +66,43 @@
 
 /* 3. Barra fixa: abas + números em movimento */
 .pg.charlie .ch-chrome { position: sticky; top: 0; z-index: 30; background: var(--ch-navy); box-shadow: 0 6px 20px rgba(4,15,40,.25); margin-bottom: 0; }
-.pg.charlie .ch-chrome .tabs { max-width: 1280px; margin: 0 auto; padding: 0 var(--ch-pad); border: 0; overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; gap: 0; }
-.pg.charlie .ch-chrome .tabs::-webkit-scrollbar { display: none; }
-.pg.charlie .ch-chrome .tabs-grp .tg { flex: none; }
-.pg.charlie .ch-chrome .tabs-grp .tg + .tg { border-left: 1px solid rgba(255,255,255,.14); border-top: 0; margin: 0 0 0 var(--cds-gap-sm); padding: 0 0 0 var(--cds-gap-sm); }
-.pg.charlie .ch-chrome .tabs-grp .tg.ajuda { flex: none; flex-direction: column; align-items: stretch; border-top: 0; }
-.pg.charlie .ch-chrome .tg-lab { color: rgba(255,255,255,.45); padding-top: .5rem; }
-.pg.charlie .ch-chrome .tg-tabs { flex-wrap: nowrap; }
-.pg.charlie .ch-chrome .tab { color: rgba(255,255,255,.78); white-space: nowrap; font-size: .88rem; padding: .55rem .8rem .7rem; border-bottom: 3px solid transparent; display: inline-flex; align-items: center; gap: .45rem; }
+.pg.charlie .ch-chrome .tabs { max-width: 1280px; margin: 0 auto; padding: 0 var(--ch-pad); border: 0; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 1.25rem; overflow: visible; }
+.pg.charlie .ch-chrome .tabs-grp .tg, .pg.charlie .ch-chrome .tabs-grp .tg + .tg, .pg.charlie .ch-chrome .tabs-grp .tg.ajuda { flex: 0 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: stretch; border: 0; margin: 0; padding: 0; }
+.pg.charlie .ch-chrome .tg-lab { color: rgba(255,255,255,.45); padding: .5rem .6rem 0; }
+.pg.charlie .ch-chrome .tg-tabs { display: flex; flex-wrap: wrap; gap: 0; }
+.pg.charlie .ch-chrome .tab { color: rgba(255,255,255,.78); white-space: nowrap; font-size: .84rem; padding: .5rem .6rem .65rem; border-bottom: 3px solid transparent; display: inline-flex; align-items: center; gap: .4rem; }
 .pg.charlie .ch-chrome .tab::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.35); }
 .pg.charlie .ch-chrome .tab:hover { color: #fff; }
 .pg.charlie .ch-chrome .tab[aria-selected="true"] { color: #fff; border-bottom-color: var(--ch-ciano); font-weight: 600; background: rgba(54,181,229,.12); }
 .pg.charlie .ch-chrome .tab[aria-selected="true"]::before { background: var(--ch-ciano); box-shadow: 0 0 0 3px rgba(54,181,229,.3); }
 .pg.charlie .ch-chrome .tg.ajuda .tab { font-size: .8rem; }
 .pg.charlie .ch-chrome .tab:focus-visible { outline: 2px solid var(--ch-ciano); outline-offset: -2px; }
+/* computador: as três faixas numa linha só sempre que couberem */
+@media (min-width: 1101px) {
+  .pg.charlie .ch-chrome .tabs { max-width: 1400px; gap: 0 .8rem; padding: 0 clamp(.75rem, 1.5vw, 2.5rem); }
+  .pg.charlie .ch-chrome .tab { font-size: .8rem; padding: .5rem .5rem .6rem; gap: 0; }
+  .pg.charlie .ch-chrome .tab::before { display: none; }
+  .pg.charlie .ch-chrome .tg.ajuda .tab { font-size: .76rem; }
+  .pg.charlie .ch-chrome .tg-lab { padding: .45rem .5rem 0; }
+}
+@media (max-width: 1100px) {
+  .pg.charlie .ch-chrome .tabs { gap: 0 .75rem; }
+  .pg.charlie .ch-chrome .tab { font-size: .8rem; padding: .45rem .5rem .6rem; }
+}
+/* celular: grupos empilhados, abas em pílulas, barra não fixa para não cobrir a tela */
+@media (max-width: 760px) {
+  .pg.charlie .ch-chrome { position: relative; }
+  .pg.charlie .ch-chrome .tabs { padding: .35rem var(--ch-pad) .6rem; gap: 0; }
+  .pg.charlie .ch-chrome .tabs-grp .tg, .pg.charlie .ch-chrome .tabs-grp .tg + .tg, .pg.charlie .ch-chrome .tabs-grp .tg.ajuda { flex: 1 1 100%; }
+  .pg.charlie .ch-chrome .tabs-grp .tg + .tg { border-top: 1px solid rgba(255,255,255,.1); margin-top: .35rem; }
+  .pg.charlie .ch-chrome .tg-lab { padding: .45rem 0 .3rem; }
+  .pg.charlie .ch-chrome .tg-tabs { gap: .35rem; }
+  .pg.charlie .ch-chrome .tab, .pg.charlie .ch-chrome .tg.ajuda .tab { font-size: .82rem; padding: .45rem .75rem; border: 0; border-radius: 999px; background: rgba(255,255,255,.08); white-space: normal; }
+  .pg.charlie .ch-chrome .tab[aria-selected="true"] { background: var(--ch-ciano); color: var(--ch-navy); }
+  .pg.charlie .ch-chrome .tab[aria-selected="true"]::before { background: var(--ch-navy); box-shadow: none; }
+  .pg.charlie .subnav { top: 0; }
+  .pg.charlie > section[role="tabpanel"] { scroll-margin-top: .5rem; }
+}
 .ch-ticker { position: relative; overflow: hidden; border-top: 1px solid rgba(255,255,255,.08); background: #071636; height: 2.2rem; }
 .ch-ticker-faixa { display: flex; width: max-content; height: 100%; align-items: center; }
 @media (prefers-reduced-motion: no-preference) { .ch-ticker-faixa { animation: ch-rola 60s linear infinite; } .ch-ticker:hover .ch-ticker-faixa { animation-play-state: paused; } }
@@ -89,10 +112,10 @@
 .ch-ticker-item.lj b { color: var(--ch-laranja); }
 .ch-ticker-item + .ch-ticker-item::before { content: "•"; color: rgba(255,255,255,.25); margin-right: 1.6rem; }
 .ch-ticker-rot { position: absolute; left: 0; top: 0; bottom: 0; z-index: 1; display: flex; align-items: center; padding: 0 2.2rem 0 1rem; background: linear-gradient(90deg, #071636 78%, rgba(7,22,54,0)); color: rgba(255,255,255,.55); font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.pg.charlie .subnav { top: 5.6rem; }
+.pg.charlie .subnav { top: var(--ch-chrome-h, 5.6rem); }
 
 /* 4. Abas: largura, cabeçalho e respiro */
-.pg.charlie > section[role="tabpanel"] { max-width: 1280px; margin: 0 auto; padding: 0 var(--ch-pad) 3rem; position: relative; scroll-margin-top: 5.6rem; }
+.pg.charlie > section[role="tabpanel"] { max-width: 1280px; margin: 0 auto; padding: 0 var(--ch-pad) 3rem; position: relative; scroll-margin-top: var(--ch-chrome-h, 5.6rem); }
 .pg.charlie > section[role="tabpanel"]::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: linear-gradient(180deg, var(--ch-fundo-a) 0, var(--color-bg) 22rem); }
 .ch-sec-cab { padding: clamp(2rem, 4vw, 3rem) 0 1.5rem; }
 .ch-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: .9rem; }

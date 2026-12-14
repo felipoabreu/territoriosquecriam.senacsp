@@ -47,6 +47,14 @@
     document.querySelectorAll('.pg-title').forEach((h) => obsTitulo.observe(h));
   }
 
+  // altura da barra fixa, para o índice das abas e a rolagem pararem logo abaixo dela
+  if ('ResizeObserver' in window) {
+    const obsBarra = new ResizeObserver((ents) => {
+      ents.forEach((en) => document.querySelectorAll('#painel').forEach((p) => p.style.setProperty('--ch-chrome-h', Math.ceil(en.target.getBoundingClientRect().height) + 'px')));
+    });
+    document.querySelectorAll('.ch-chrome').forEach((c) => obsBarra.observe(c));
+  }
+
   // voltar ao topo: aparece quando a abertura sai da tela
   const topo = document.getElementById('topo');
   document.querySelectorAll('.ch-topo').forEach((b) => {
