@@ -1,0 +1,197 @@
+/* ===== Versão Beta: navegação, síntese, ações por gráfico, carga e conferência ===== */
+
+/* aviso da Beta */
+.beta-aviso { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-xs) var(--cds-gap-sm); margin: 0 0 var(--cds-gap-md); padding: var(--cds-pad-sm) var(--cds-pad-md); background: var(--senac-laranja-claro); border-left: 4px solid var(--senac-laranja); border-radius: var(--cds-radius); font-size: var(--cds-font-size-caption); color: var(--color-fg); }
+.beta-aviso .selo { background: var(--senac-laranja); color: #13263B; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .7rem; padding: 2px 8px; border-radius: 999px; }
+.beta-aviso .helptext { flex: 1 1 100%; margin: var(--cds-gap-xs) 0 0; }
+.beta-aviso .helptext ul { margin: 4px 0 0; padding-left: 1.1rem; }
+
+/* abas em três grupos: Território, Ferramentas, Ajuda */
+.tabs.tabs-grp { align-items: flex-end; row-gap: 0; }
+.tabs-grp .tg { display: flex; flex-direction: column; min-width: 0; }
+.tabs-grp .tg + .tg { border-left: 1px solid var(--color-border-line); margin-left: var(--cds-gap-sm); padding-left: var(--cds-gap-sm); }
+.tabs-grp .tg-lab { font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); padding: 0 var(--cds-pad-md); }
+.tabs-grp .tg-tabs { display: flex; flex-wrap: wrap; gap: 2px; }
+.tabs-grp .tg.ajuda .tab { font-size: var(--cds-font-size-caption); }
+.tabs-grp .tab { padding: var(--cds-pad-sm) calc(var(--cds-pad-md) * .75); }
+.tabs.tabs-grp { flex-wrap: wrap; row-gap: 4px; }
+/* Ajuda: linha secundária própria, alinhada à esquerda, em qualquer largura */
+.tabs-grp .tg.ajuda, .tabs-grp .tg + .tg.ajuda { flex: 1 1 100%; flex-direction: row; align-items: center; flex-wrap: wrap; border-left: 0; margin-left: 0; padding-left: 0; border-top: 1px dashed var(--color-border-line); padding-top: 2px; }
+.tabs-grp .tg.ajuda .tg-lab { padding-right: var(--cds-pad-xs); }
+@media (max-width: 760px) { .tabs-grp .tg + .tg { border-left: 0; margin-left: 0; padding-left: 0; border-top: 1px solid var(--color-border-line); margin-top: 4px; padding-top: 4px; } .tabs-grp .tg { flex: 1 1 100%; } }
+
+/* índice interno das abas longas */
+.subnav { position: sticky; top: 3.1rem; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--cds-gap-xs); margin: 0 0 var(--cds-gap-md); padding: 6px var(--cds-pad-sm); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 999px; box-shadow: 0 1px 4px rgba(16, 38, 64, .08); font-size: var(--cds-font-size-caption); }
+.subnav > span { color: var(--color-fg-muted); padding: 0 4px; }
+.subnav button { font: inherit; border: 1px solid transparent; background: none; color: var(--senac-azul); padding: 3px 10px; border-radius: 999px; cursor: pointer; }
+.subnav button:hover { background: var(--senac-azul-claro); }
+.subnav button:focus-visible { outline: 2px solid var(--senac-laranja); outline-offset: 1px; }
+@media (max-width: 700px) { .subnav { position: static; border-radius: var(--cds-radius); } }
+
+/* frase-síntese: o achado antes do gráfico */
+.sintese { margin: 0 0 var(--cds-gap-md); padding: var(--cds-pad-sm) var(--cds-pad-md); background: var(--color-panel); border-left: 4px solid var(--senac-laranja); border-radius: 0 var(--cds-radius) var(--cds-radius) 0; font-size: var(--cds-font-size-body); line-height: 1.5; color: var(--color-fg); max-width: 62rem; }
+.sintese b { color: var(--senac-azul-escuro); font-weight: 600; }
+.card .sintese { background: var(--senac-azul-claro); border-left-color: var(--senac-azul); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-sm); }
+.sintese:empty { display: none; }
+
+/* ações por gráfico: ver e copiar os dados */
+.acoes-dados { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--cds-gap-xs); margin-top: var(--cds-gap-sm); padding-top: var(--cds-gap-xs); border-top: 1px dashed var(--color-border-line); font-size: var(--cds-font-size-caption); }
+.acoes-dados:empty { display: none; }
+.acoes-dados .ad-b { font: inherit; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border: 1px solid var(--color-border-line); border-radius: 999px; background: var(--color-bg); color: var(--senac-azul); cursor: pointer; }
+.acoes-dados .ad-b:hover { border-color: var(--senac-azul); }
+.acoes-dados .ad-b:focus-visible { outline: 2px solid var(--senac-laranja); outline-offset: 1px; }
+.acoes-dados .ad-b svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.acoes-dados .ad-st { color: var(--color-fg-muted); margin-right: auto; }
+.acoes-dados .ad-tab { flex: 1 1 100%; max-height: 18rem; overflow: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); }
+.acoes-dados .ad-tab table { font-size: .72rem; }
+
+/* cartão sem dado para o nível: explicação no lugar do traço */
+.tile .v .na { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: 400; line-height: 1.35; display: block; }
+
+/* com o Estado selecionado, some a comparação com ele mesmo */
+.pg .vs-sp[hidden], .pg .vs-est[hidden] { display: none !important; }
+
+/* ===== Onda 3 ===== */
+/* ao pular para um bloco, deixa espaço para o índice fixo da aba */
+.pg [role=tabpanel] [id] { scroll-margin-top: 7rem; }
+#dash-root { --cor-t: #005594; --cor-r: #D9730A; }
+/* nomes clicáveis dentro de textos */
+.pg .lk { font: inherit; color: var(--senac-azul); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left; }
+.pg .lk:hover { color: var(--senac-azul-escuro); text-decoration-thickness: 2px; }
+.pg .lk:focus-visible { outline: 2px solid var(--senac-laranja); outline-offset: 2px; border-radius: 2px; }
+.sintese b .lk, .sintese .lk { font-weight: 600; }
+/* comparar e encontrar */
+.filters .busca-lab { flex: 2 1 18rem; }
+.busca-unica { display: flex; flex-direction: column; gap: 2px; }
+.bu-wrap { position: relative; }
+.bu-lista { position: absolute; left: 0; right: 0; top: calc(100% + 2px); z-index: 35; margin: 0; padding: 4px 0; list-style: none; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); box-shadow: 0 6px 18px rgba(16, 38, 64, .16); max-height: 18rem; overflow: auto; }
+.bu-lista[hidden] { display: none; }
+.bu-lista li { padding: 6px 12px; cursor: pointer; font-size: var(--cds-font-size-body); color: var(--color-fg); }
+.bu-lista li[aria-selected="true"], .bu-lista li:hover { background: var(--senac-azul-claro); color: var(--senac-azul-escuro); }
+.bu-lista li.vazio { color: var(--color-fg-muted); cursor: default; background: none; }
+.busca-unica .search { width: 100%; font-size: var(--cds-font-size-body); padding: 6px 10px; }
+.busca-msg { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); min-height: 1em; }
+.codigo-recorte { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); align-self: end; }
+.codigo-recorte code { font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 4px; padding: 2px 8px; }
+.codigo-recorte .busca-msg { flex: 1 1 100%; }
+/* título-achado: a frase do achado em destaque e o título descritivo menor, abaixo */
+.card-t .achado { display: block; }
+.card-t .achado:empty { display: none; }
+.card-t .kicker { display: block; margin-top: 2px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); }
+.card-t .achado:empty + .kicker { margin-top: 0; font-size: inherit; color: inherit; }
+/* indicadores secundários recolhidos */
+details.conferir > .kpis { margin: var(--cds-gap-sm); }
+/* filtros com busca por digitação */
+.filters .cb { display: block; }
+.filters .cb .search { width: 100%; font-size: var(--cds-font-size-body); padding: 6px 28px 6px 10px; background: var(--color-panel); }
+.filters .cb .bu-wrap::after { content: "▾"; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--color-fg-muted); font-size: .8rem; }
+.filters .cb .search:focus-visible { outline: 2px solid var(--senac-laranja); outline-offset: 1px; }
+.bu-lista li.atual { font-weight: 600; }
+/* linha de fonte ao pé de cada bloco (só CSS) */
+.pg #card-ref::after, .pg #card-mapa::after, .pg #card-ranking::after, .pg #card-segmentos::after, .pg #card-serie-cri::after, .pg #card-rouanet::after, .pg #card-pnab::after, .pg #card-tridente::after, .pg #card-mtc-grupos::after, .pg #card-intens-setores::after, .pg #card-mtc-serie::after, .pg #card-emp-grupo::after, .pg #card-emp-porte::after, .pg #card-emp-ano-grupo::after, .pg #card-emp-ano::after, .pg #card-emp-mes::after, .pg #card-emp-ponte::after, .pg #card-emp-mort::after, .pg #card-emp-ref::after, .pg #card-gasto-serie::after, .pg #card-gasto-sub::after, .pg #card-comex-serie::after, .pg #card-comex-grupos::after, .pg #card-comex-blocos::after, .pg #card-comex-blocos-mun::after, .pg #card-ideb::after, .pg #card-fluxo::after, .pg #card-infra::after, .pg #card-idpec-ind::after, .pg #card-idpec-disp::after, .pg #card-idpec-tab::after, .pg #card-corr::after, .pg #card-gov::after, .pg #card-pop::after, .pg #card-pib::after, .pg #card-va::after, .pg #card-ifdm::after, .pg #card-municipios::after, .pg #card-cmp-tab::after, .pg #card-cmp-bar::after { display: block; margin-top: var(--cds-gap-sm); padding-top: var(--cds-gap-xs); border-top: 1px solid var(--cds-chart-grid); font-size: .72rem; line-height: 1.4; color: var(--color-fg-muted); }
+.pg #card-ref::after { content: "Fonte: IBGE (CEMPRE, PIB), PNAD Contínua, Siconfi, MDIC (Comex Stat) e IDPEC-SP"; }
+.pg #card-mapa::after { content: "Fonte: IBGE, INEP, FIRJAN, Siconfi, MinC e MDIC; IDPEC-SP calculado pelo painel"; }
+.pg #card-ranking::after { content: "Fonte: IBGE, INEP, FIRJAN, Siconfi, MinC e MDIC; IDPEC-SP calculado pelo painel"; }
+.pg #card-segmentos::after { content: "Fonte: IBGE, Cadastro Central de Empresas (CEMPRE), 2022–2024"; }
+.pg #card-serie-cri::after { content: "Fonte: IBGE, Cadastro Central de Empresas (CEMPRE), 2019–2024"; }
+.pg #card-rouanet::after { content: "Fonte: Ministério da Cultura, SALIC (projetos de 2019 a 2026)"; }
+.pg #card-pnab::after { content: "Fonte: Ministério da Cultura, PNAB: execução oficial (01/11/2025) e extratos bancários (até 12/10/2025)"; }
+.pg #card-tridente::after { content: "Fonte: IBGE, PNAD Contínua (4 trimestres até o 2º tri. de 2026) e CEMPRE 2024; estimativa do painel"; }
+.pg #card-mtc-grupos::after { content: "Fonte: IBGE, CEMPRE 2024 e PNAD Contínua; estimativa do painel"; }
+.pg #card-intens-setores::after { content: "Fonte: IBGE, PNAD Contínua; Ministério do Trabalho, RAIS 2024 (via Base dos Dados)"; }
+.pg #card-mtc-serie::after { content: "Fonte: IBGE, CEMPRE 2022–2024 e PNAD Contínua; estimativa do painel"; }
+.pg #card-emp-grupo::after, .pg #card-emp-porte::after, .pg #card-emp-ano-grupo::after, .pg #card-emp-ano::after, .pg #card-emp-mes::after { content: "Fonte: Receita Federal, cadastro de CNPJ (retrato de 11/01/2026); perímetro SCEIC/Fundação Seade"; }
+.pg #card-emp-ponte::after { content: "Fonte: Receita Federal, CNPJ (jan/2026) e IBGE, Cadastro Central de Empresas (CEMPRE) 2024"; }
+.pg #card-emp-mort::after { content: "Fonte: Receita Federal, CNPJ (jan/2026); métrica de sobrevivência do Sebrae"; }
+.pg #card-emp-ref::after { content: "Fonte: Secretaria da Cultura, Economia e Indústria Criativas e Fundação Seade, Panorama (14/10/2026); Receita Federal"; }
+.pg #card-gasto-serie::after { content: "Fonte: Tesouro Nacional, Siconfi/DCA 2014–2024; IBGE, IPCA e estimativas de população"; }
+.pg #card-gasto-sub::after { content: "Fonte: Tesouro Nacional, Siconfi/DCA 2024 (função 13 e subfunção 23.695)"; }
+.pg #card-comex-serie::after { content: "Fonte: MDIC, Comex Stat (2023–2025)"; }
+.pg #card-comex-grupos::after, .pg #card-comex-blocos::after { content: "Fonte: MDIC, Comex Stat (2025)"; }
+.pg #card-comex-blocos-mun::after { content: "Fonte: MDIC, Comex Stat por município e bloco (2025)"; }
+.pg #card-ideb::after { content: "Fonte: INEP, IDEB 2015–2023"; }
+.pg #card-fluxo::after { content: "Fonte: INEP, Censo Escolar e Indicadores de Rendimento 2024"; }
+.pg #card-infra::after { content: "Fonte: INEP, microdados do Censo Escolar 2024"; }
+.pg #card-idpec-ind::after, .pg #card-idpec-tab::after { content: "Fonte: IDPEC-SP, cálculo do painel com IBGE, INEP, Siconfi, DATASUS, ANATEL, REGIC, MinC (SNC) e MUNIC"; }
+.pg #card-idpec-disp::after { content: "Fonte: IDPEC-SP, cálculo do painel com IBGE, INEP, Siconfi, DATASUS, ANATEL, REGIC, MinC (SNC) e MUNIC; IBGE, CEMPRE 2024"; }
+.pg #card-corr::after { content: "Fonte: Cálculo do painel com IDPEC-SP, IBGE (CEMPRE 2024) e Censo 2022"; }
+.pg #card-gov::after { content: "Fonte: Ministério da Cultura, Sistema Nacional de Cultura (2026); IBGE, MUNIC 2024 e 2018"; }
+.pg #card-pop::after { content: "Fonte: IBGE, Censo 2022 e estimativas de população"; }
+.pg #card-pib::after { content: "Fonte: IBGE, PIB dos Municípios 2019–2023"; }
+.pg #card-va::after { content: "Fonte: IBGE, PIB dos Municípios 2021"; }
+.pg #card-ifdm::after { content: "Fonte: FIRJAN, IFDM edição 2025 (anos-base 2013–2023)"; }
+.pg #card-municipios::after { content: "Fonte: IBGE, INEP e FIRJAN"; }
+.pg #card-cmp-tab::after, .pg #card-cmp-bar::after { content: "Fonte: IBGE, INEP, FIRJAN, MinC e IDPEC-SP"; }
+/* Regiões Turísticas: lista de regiões no cartão do mapa e fontes */
+.card-ctl .cb { display: block; flex: 1 1 18rem; max-width: 26rem; }
+.card-ctl .cb .search { width: 100%; font-size: var(--cds-font-size-body); padding: 6px 28px 6px 10px; background: var(--color-panel); }
+.card-ctl .cb .bu-wrap::after { content: "▾"; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--color-fg-muted); font-size: .8rem; }
+#turismo .tile .v { overflow-wrap: anywhere; }
+#card-tur-muns .tbl-wrap, #card-tur-regs .tbl-wrap { max-height: 30rem; }
+.pg #card-tur-mapa::after, .pg #card-tur-muns::after, .pg #card-tur-regs::after { display: block; margin-top: var(--cds-gap-sm); padding-top: var(--cds-gap-xs); border-top: 1px solid var(--cds-chart-grid); font-size: .72rem; line-height: 1.4; color: var(--color-fg-muted); content: "Fonte: Setur-SP, mapa das regiões turísticas (2025), e Ministério do Turismo, Mapa do Turismo Brasileiro 2025 (base inicial a validar); IBGE, Censo 2022 e CEMPRE 2024; Siconfi 2024; MinC, Sistema Nacional de Cultura (2026); Senac SP, áreas de atuação (26/6/2026)"; }
+.pg #card-tur-cob::after { display: block; margin-top: var(--cds-gap-sm); padding-top: var(--cds-gap-xs); border-top: 1px solid var(--cds-chart-grid); font-size: .72rem; line-height: 1.4; color: var(--color-fg-muted); content: "Fonte: Senac SP, GPG – Informações e Análises de Mercado, “Área de atuação das unidades” das GO1, GO2 e GO3 (26/6/2026); IBGE, Censo 2022; regiões turísticas da Setur-SP (2025)"; }
+#card-tur-cob td.leit, #card-tur-seg td.leit { min-width: 18rem; font-weight: 400; }
+.pg #card-tur-seg::after { display: block; margin-top: var(--cds-gap-sm); padding-top: var(--cds-gap-xs); border-top: 1px solid var(--cds-chart-grid); font-size: .72rem; line-height: 1.4; color: var(--color-fg-muted); content: "Fonte: IBGE, Cadastro Central de Empresas (CEMPRE) 2024, classificação FIRJAN dos segmentos criativos; regiões turísticas da Setur-SP (2025); papel no turismo: leitura do painel"; }
+/* balão do CPF da cultura */
+#card-tur-muns details.cpf-d { display: inline; }
+#card-tur-muns .cpf-b { display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem; font-size: .7rem; vertical-align: 1px; margin-left: 2px; list-style: none; cursor: pointer; }
+#card-tur-muns .cpf-b::-webkit-details-marker { display: none; }
+#card-tur-muns details.cpf-d[open] > .cpf-b { background: var(--senac-azul); color: #fff; }
+#card-tur-muns .cpf-b:focus-visible { outline: 2px solid var(--senac-laranja); outline-offset: 2px; }
+#card-tur-muns .cpf-pop { display: block; margin-top: 4px; width: min(20rem, 70vw); white-space: normal; font-weight: 400; color: var(--color-fg); background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-left: 3px solid var(--senac-azul); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-sm); line-height: 1.45; text-align: left; }
+#card-tur-muns .cpf-pop p { margin: 4px 0; }
+#card-tur-muns .cpf-pop ul { margin: 4px 0; padding-left: 1.1rem; }
+#card-tur-muns .cpf-pop li.ok { color: var(--color-ok); } #card-tur-muns .cpf-pop li.bad { color: var(--color-bad); }
+.beta-aviso[hidden] { display: none !important; }
+.ficha-beta { margin: var(--cds-gap-md) 0 0; padding: var(--cds-pad-sm) var(--cds-pad-md); background: var(--senac-azul-claro); border-left: 4px solid var(--senac-azul); border-radius: 0 var(--cds-radius) var(--cds-radius) 0; font-size: var(--cds-font-size-caption); }
+.exportar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm); }
+.exportar .exp-st { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); flex: 1 1 18rem; }
+/* botões dos filtros sempre juntos, alinhados à direita da última linha */
+.filters .f-acoes { display: flex; flex-wrap: nowrap; gap: var(--cds-gap-xs); margin-left: auto; align-self: end; }
+.filters .f-acoes .btn { white-space: nowrap; }
+/* quadro Território × referência */
+#card-ref { margin-bottom: var(--cds-gap-md); }
+.cr-tab td { vertical-align: middle; }
+.cr-tab td:first-child { width: 34%; }
+.cr-tab .cr-c { position: relative; width: 26%; min-width: 8rem; }
+.cr-tab .cr-b { display: block; height: 10px; border-radius: 2px; margin-bottom: 2px; }
+.cr-tab .cr-b.t, .cr-sw.t { background: var(--cor-t); }
+.cr-tab .cr-b.r, .cr-sw.r { background: var(--cor-r); }
+.cr-tab .cr-v { font-variant-numeric: tabular-nums; }
+.cr-tab .cr-w { white-space: nowrap; color: var(--color-fg-muted); }
+.cr-tab .cr-w.up { color: var(--color-ok); font-weight: 600; }
+.cr-tab .cr-w.down { color: var(--color-bad); font-weight: 600; }
+.cr-tab .cr-b.neg, .cr-sw.neg { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.85) 0 3px, transparent 3px 6px); }
+.cr-sw.neg { background-color: var(--color-fg-muted); }
+.cr-sw { display: inline-block; width: .75rem; height: .75rem; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.pg.hc .cr-tab .cr-b { outline: 1px solid var(--color-fg); }
+
+/* esqueleto de carga no lugar de áreas vazias */
+.chart:empty { border-radius: var(--cds-radius); background: linear-gradient(90deg, var(--color-bg) 0%, var(--cds-chart-grid) 50%, var(--color-bg) 100%); background-size: 200% 100%; display: flex; align-items: center; justify-content: center; }
+.chart:empty::after { content: "Carregando dados…"; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+@media (prefers-reduced-motion: no-preference) { .chart:empty { animation: beta-shimmer 1.4s linear infinite; } @keyframes beta-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } } }
+
+/* quadros técnicos recolhidos */
+details.conferir { margin: var(--cds-gap-md) 0; border: 1px dashed var(--color-border-line); border-radius: var(--cds-radius); background: color-mix(in srgb, var(--color-panel) 60%, transparent); }
+details.conferir > summary { cursor: pointer; padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--senac-azul); list-style-position: inside; }
+details.conferir > summary .q { color: var(--color-fg-muted); font-weight: 400; }
+details.conferir[open] > summary { border-bottom: 1px dashed var(--color-border-line); }
+details.conferir > .card, details.conferir > .grid { margin: var(--cds-gap-sm); }
+
+/* siglas da aba */
+details.siglas { margin: 0 0 var(--cds-gap-md); font-size: var(--cds-font-size-caption); }
+details.siglas > summary { cursor: pointer; color: var(--senac-azul); font-weight: var(--cds-font-weight-medium); }
+details.siglas dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px var(--cds-gap-md); margin: var(--cds-gap-xs) 0 0; padding: var(--cds-pad-sm) var(--cds-pad-md); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+details.siglas dt { font-weight: 700; color: var(--senac-azul-escuro); }
+details.siglas dd { margin: 0; }
+
+.pg.hc .sintese, .pg.hc .subnav, .pg.hc details.conferir { border-color: var(--color-fg); }
+
+/* atalho para o conteúdo: visível só ao receber o foco pelo teclado */
+.pular { position: absolute; left: var(--cds-pad-md); top: -4rem; z-index: 40; font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-md); background: var(--senac-laranja); color: #13263B; border: 0; border-radius: var(--cds-radius); cursor: pointer; }
+.pular:focus { top: var(--cds-pad-sm); outline: 2px solid var(--color-fg); outline-offset: 2px; }
+[role=tabpanel]:focus { outline: none; }
+/* siglas com definição ao passar o mouse */
+.pg abbr[title] { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
+.tile .lab > span { min-width: 0; }
+details.siglas > summary:focus-visible, details.conferir > summary:focus-visible { outline: 2px solid var(--senac-laranja); outline-offset: 2px; }

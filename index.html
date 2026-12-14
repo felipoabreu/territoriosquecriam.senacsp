@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel Territórios Criativos SENAC SP</title>
+<meta name="description" content="Painel de dados do Programa Territórios que Criam (Senac SP): economia criativa, território, regiões turísticas e educação nos municípios paulistas.">
+<link rel="icon" href="dados/logo-senac.svg" type="image/svg+xml">
+<link rel="stylesheet" href="motor/base.css">
+<link rel="stylesheet" href="boletim.css">
+<link rel="stylesheet" href="beta.css">
+</head>
+<body>
+<div id="dash-root">
+
+<style>
+#dash-root { --dash-gutter: clamp(0.75rem, 2vw, 2rem); }
+.pg { font-family: var(--font-anthropic-sans); color: var(--color-fg); font-size: var(--cds-font-size-body); }
+.pg * { box-sizing: border-box; }
+.pg-head { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-lg); align-items: flex-end; justify-content: space-between; margin-bottom: var(--cds-gap-md); }
+.pg-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; line-height: 1.15; }
+.pg-take { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg-muted); max-width: 60rem; }
+.pg .pg-take b { color: var(--color-fg); font-weight: 600; }
+.pg-meta { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-align: right; max-width: 26rem; }
+.pg-meta .warn { color: var(--color-warn); }
+.filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: end; padding: var(--cds-pad-md); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); margin-bottom: var(--cds-gap-md); }
+.filters label { display: flex; flex-direction: column; gap: 2px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); min-width: min(100%, 13rem); flex: 1 1 13rem; }
+.filters .dash-select { width: 100%; }
+.filters .frow { flex: 1 1 100%; display: flex; align-items: center; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg); margin-bottom: -2px; }
+.filters .frow + label { margin-top: 0; }
+.filters .frow.sep { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-sm); }
+.filters .helptext { flex: 1 1 100%; margin: 0; font-weight: 400; }
+.filters .now { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: flex-start; row-gap: var(--cds-gap-sm); padding: var(--cds-pad-sm) var(--cds-pad-md); background: var(--color-panel); border-radius: var(--cds-radius); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.filters .now .ni { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-right: var(--cds-gap-lg); }
+.filters .now .ni + .ni, .filters .now .ni-senac .ni { border-left: 1px solid var(--color-border-line); padding-left: var(--cds-gap-lg); }
+.filters .now .ni-senac { display: contents; }
+.filters .now .nv { color: var(--color-fg); font-weight: 600; font-size: var(--cds-font-size-body); }
+.filters .now b { font-size: var(--cds-font-size-heading); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); line-height: 1.2; }
+.filters .now .nd { flex: 1 1 100%; }
+@media (max-width: 700px) { .filters .now .ni, .filters .now .ni + .ni, .filters .now .ni-senac .ni { flex: 1 1 45%; border-left: 0; padding-left: 0; } }
+.btn { font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); cursor: pointer; }
+.btn:hover { border-color: var(--color-fg-muted); }
+.btn:focus-visible, .tab:focus-visible, .help:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--color-border-line); margin-bottom: var(--cds-gap-lg); }
+.tab { font: inherit; background: none; border: 0; border-bottom: 3px solid transparent; padding: var(--cds-pad-sm) var(--cds-pad-md); color: var(--color-fg-muted); cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.sec-h { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-lg) 0 var(--cds-gap-sm); }
+.sec-h:first-child { margin-top: 0; }
+.hint { display: flex; gap: var(--cds-gap-xs); align-items: center; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
+.hint::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--cds-chart-reference); flex: none; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-md); }
+.tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); min-height: 7.5rem; }
+.tile .lab { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); display: flex; justify-content: space-between; gap: var(--cds-gap-xs); align-items: flex-start; }
+.tile .v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.2; margin: var(--cds-gap-xs) 0 2px; font-variant-numeric: tabular-nums; }
+.tile .s { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.tile-stack { grid-row: span 2; }
+.tile .sep { border-top: 1px solid var(--color-border-line); margin: var(--cds-gap-sm) 0; }
+.idpec-hero .v { font-size: calc(var(--cds-font-size-title) * 1.25); }
+.pg details.metodo { margin-top: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); }
+.pg details.metodo summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.pg details.metodo li, .pg details.metodo p { line-height: 1.5; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-md); }
+.grid.wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
+.card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.card + .card { margin-top: var(--cds-gap-md); }
+.card-h { display: flex; justify-content: space-between; gap: var(--cds-gap-sm); align-items: flex-start; }
+.card-t { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.card-n { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 2px 0 var(--cds-gap-sm); }
+.card-ctl { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-sm); }
+.card-ctl .dash-select { min-width: 10rem; max-width: 100%; }
+.help { flex: none; width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg-muted); font: inherit; font-size: var(--cds-font-size-caption); cursor: pointer; line-height: 1; padding: 0; }
+.helptext { font-size: var(--cds-font-size-caption); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); margin: var(--cds-gap-xs) 0 var(--cds-gap-sm); color: var(--color-fg); }
+.chart { position: relative; width: 100%; min-height: 15rem; }
+.chart.tall { min-height: 22rem; }
+.chart.map { min-height: 26rem; }
+.chart svg { display: block; overflow: visible; }
+.chart .lbl { fill: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.chart .grid-l { stroke: var(--cds-chart-grid); }
+.chart .val { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); font-variant-numeric: tabular-nums; }
+.tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); max-width: 16rem; z-index: 3; }
+.tip .tt { color: var(--cds-text-secondary); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); align-items: center; }
+.legend i { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.tbl-wrap { max-height: 26rem; overflow: auto; }
+.pg table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.pg th { position: sticky; top: 0; background: var(--color-panel); text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); border-bottom: 1px solid var(--color-border-line); padding: var(--cds-pad-xs) var(--cds-pad-sm); white-space: nowrap; }
+.pg th.n, .pg td.n { text-align: right; }
+.pg th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted; }
+.pg td { border-bottom: 1px solid var(--cds-chart-grid); padding: var(--cds-pad-xs) var(--cds-pad-sm); vertical-align: top; }
+.pg tr.sel td { background: color-mix(in srgb, var(--color-fg) 8%, transparent); font-weight: 600; }
+.pg td.leit, .pg tr.sel td.leit { min-width: 22rem; line-height: 1.45; font-weight: 400; }
+.pg td.leit p { margin: 0 0 .25rem; }
+#card-corr td:first-child { white-space: pre-line; min-width: 11rem; }
+.pg td.leit ul { margin: 0; padding-left: 1.1rem; }
+.pg td.leit li { margin: .1rem 0; }
+.pg tbody tr.clk { cursor: pointer; }
+.pg tbody tr.clk:hover td { background: color-mix(in srgb, var(--color-fg) 5%, transparent); }
+.search { font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); min-width: min(100%, 14rem); }
+.badge { display: inline-block; padding: 0 6px; border-radius: 999px; font-size: var(--cds-font-size-caption); border: 1px solid currentColor; }
+.ok { color: var(--color-ok); } .bad { color: var(--color-bad); } .muted { color: var(--color-fg-muted); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); margin: var(--cds-gap-sm) 0 0; min-height: 1.8rem; }
+.chip { font: inherit; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 2px 10px; background: var(--color-bg); color: var(--color-fg); cursor: pointer; }
+.chip i { font-style: normal; display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 6px; }
+.prose { max-width: 52rem; }
+.prose p, .prose li { line-height: 1.55; }
+.prose h3 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-lg) 0 var(--cds-gap-xs); }
+.steps { list-style: none; padding: 0; display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); counter-reset: passo; }
+.steps li { counter-increment: passo; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.steps li::before { content: counter(passo); display: inline-flex; width: 1.6rem; height: 1.6rem; border-radius: 50%; align-items: center; justify-content: center; background: var(--color-fg); color: var(--color-bg); font-weight: 600; margin-bottom: var(--cds-gap-xs); }
+.steps b { display: block; margin-bottom: 4px; }
+.gloss td:first-child { font-weight: 600; min-width: 11rem; }
+.gloss td { line-height: 1.45; }
+.fail { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: inherit; height: 100%; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); text-align: center; }
+.fail::before { content: ""; flex: none; width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--color-bad); }
+[data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+.pg.hc { --color-fg-muted: var(--color-fg); }
+.pg.hc .card, .pg.hc .tile, .pg.hc .filters { border-width: 2px; border-color: var(--color-fg); }
+.pg.hc .tab[aria-selected="true"] { border-bottom-width: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.map path.mun { stroke: var(--color-panel); stroke-width: 0.4; cursor: pointer; }
+.map path.mun:hover { stroke: var(--color-fg); stroke-width: 1.2; }
+.map path.hl { stroke: var(--color-fg); stroke-width: 1.6; }
+.pg.hc .map path.mun { stroke: var(--color-fg); }
+@media (prefers-reduced-motion: no-preference) { .chart svg .grow { animation: pgfade var(--cds-dur-slow) var(--cds-ease-out); } @keyframes pgfade { from { opacity: 0; } to { opacity: 1; } } }
+
+/* barra compacta de filtros (aparece ao rolar) */
+.filtro-compacto { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-sm); padding: var(--cds-pad-sm) clamp(0.75rem, 2vw, 2rem); background: var(--color-panel); border-bottom: 1px solid var(--color-border-line); box-shadow: 0 2px 10px rgba(0, 0, 0, .14); font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.filtro-compacto[hidden] { display: none; }
+.ficha { display:grid; grid-template-columns:minmax(10rem, max-content) 1fr; gap:var(--cds-gap-xs) var(--cds-gap-md); margin:0; }
+.ficha dt { color:var(--color-fg-muted); }
+.pg-meta .warn .help { margin-left: 6px; border-color: currentColor; color: inherit; }
+.pg-meta .helptext { color: var(--color-fg); text-align: left; }
+.ficha dd { margin:0; font-weight:var(--cds-font-weight-medium); }
+@media (max-width: 560px) { .ficha { grid-template-columns:1fr; } .ficha dd { margin-bottom:var(--cds-gap-sm); } }
+.filtro-compacto b { color: var(--color-fg); font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.filtro-compacto .fc-sep { opacity: .5; }
+.filtro-compacto button { margin-left: auto; font: inherit; padding: 4px 12px; border-radius: 999px; border: 1px solid currentColor; background: none; color: var(--color-fg); cursor: pointer; }
+
+/* Tema Senac SP — cores da marca (azul #005594, laranja #F78B1F) */
+#dash-root {
+  color-scheme: light;   /* tema claro fixo, também com o aparelho no modo escuro */
+  --color-ok: #1f8a4c; --color-bad: #c0392b;
+  --cds-text-secondary: #4D5D70; --cds-border: #D3DDE9; --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, .14);
+  --cds-chart-reference: #8a877f; --cds-chart-muted: #b9b6ad; --cds-chart-axis: #6b6963;
+  color: var(--color-fg);
+  --senac-azul: #005594;
+  --senac-azul-escuro: #003F6E;
+  --senac-azul-claro: #E7EFF8;
+  --senac-laranja: #F78B1F;
+  --senac-laranja-texto: #A85600;
+  --senac-laranja-claro: #FDEBD9;
+  background: var(--color-bg);
+  --color-fg: #13263B;
+  --color-fg-muted: #4D5D70;
+  --color-bg: #F4F7FB;
+  --color-panel: #FFFFFF;
+  --color-border-line: #D3DDE9;
+  --color-warn: var(--senac-laranja-texto);
+  --cds-chart-grid: #E3E9F1;
+  --cds-surface-popover: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) and (max-width: 0px) {
+  #dash-root {
+    --color-fg: #E8EEF6;
+    --color-fg-muted: #A9B6C6;
+    --color-bg: #0E1824;
+    --color-panel: #152334;
+    --color-border-line: #26384D;
+    --color-warn: #FFB566;
+    --senac-azul-claro: #1A3350;
+    --senac-laranja-claro: #3A2814;
+    --cds-chart-grid: #22344A;
+    --cds-surface-popover: #1B2C40;
+  }
+}
+.pg-head { background: var(--senac-azul); color: #fff; border-radius: var(--cds-radius); padding: var(--cds-pad-lg) calc(var(--cds-pad-lg) * 1.4); border-bottom: 5px solid var(--senac-laranja); align-items: center; }
+.pg-head > div:first-of-type { flex: 1 1 28rem; }
+.pg-logo { height: 3.4rem; width: auto; flex: none; }
+.pg-title { color: #fff; }
+.pg-take, .pg .pg-take { color: #D8E5F3; }
+.pg .pg-take b { color: #fff; }
+.pg-meta { color: #C9D9EA; }
+.pg-meta b { color: #fff; }
+.pg-meta .warn { color: #FFC98F; }
+.filters { background: var(--senac-azul-claro); border-color: transparent; border-left: 5px solid var(--senac-azul); }
+.filters .frow { color: var(--senac-azul); }
+.filters .now b { color: var(--senac-azul); }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { .filters .frow, .filters .now b { color: #8FC0EE; } }
+.dash-select:focus-visible, .tab:focus-visible, .help:focus-visible { outline: 2px solid var(--senac-laranja); outline-offset: 2px; }
+.tabs { border-bottom: 2px solid var(--color-border-line); }
+.tab:hover { color: var(--senac-azul); }
+.tab[aria-selected="true"] { color: var(--senac-azul); border-bottom-color: var(--senac-laranja); }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { .tab:hover, .tab[aria-selected="true"] { color: #8FC0EE; } }
+.sec-h { color: var(--senac-azul); display: flex; align-items: center; gap: var(--cds-gap-sm); }
+.sec-h::before { content: ""; flex: none; width: 0.4rem; height: 1.15em; border-radius: 2px; background: var(--senac-laranja); }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { .sec-h { color: #8FC0EE; } }
+.card, .tile { background: var(--color-panel); border-color: var(--color-border-line); box-shadow: 0 1px 2px rgba(16, 38, 64, .06); }
+.card-t { color: var(--senac-azul-escuro); }
+.tile { border-top: 3px solid var(--senac-azul); }
+.tile .v { color: var(--senac-azul); }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { .card-t, .tile .v { color: #A9CFF2; } }
+.help { border-color: var(--senac-azul); color: var(--senac-azul); background: transparent; }
+.help[aria-expanded="true"] { background: var(--senac-azul); color: #fff; }
+.helptext { background: var(--senac-azul-claro); border-color: transparent; border-left: 3px solid var(--senac-azul); }
+.pg tr.sel td { background: var(--senac-azul-claro); }
+.pg th { color: var(--senac-azul-escuro); }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { .pg th { color: #A9CFF2; } }
+@media (max-width: 700px) { .pg-logo { height: 2.4rem; } .pg-head { padding: var(--cds-pad-md); } }
+@media (prefers-color-scheme: dark) and (max-width: 0px) {
+  .help { border-color: #8FC0EE; color: #8FC0EE; }
+  .help[aria-expanded="true"] { background: #8FC0EE; color: #0E1824; }
+  .helptext { border-left-color: #8FC0EE; }
+}
+.filtro-compacto { background: var(--senac-azul); color: #D8E5F3; border-bottom: 3px solid var(--senac-laranja); }
+.filtro-compacto b, .filtro-compacto button { color: #fff; }
+.filtro-compacto button:hover { background: rgba(255, 255, 255, .14); }
+@media (min-width: 900px) { .kpis.k4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>
+
+<div class="pg" id="painel">
+  <button class="pular" id="pular" type="button">Pular para o conteúdo da aba</button>
+  <header class="pg-head" id="topo">
+    <img class="pg-logo" src="dados/logo-senac.svg" alt="Senac">
+    <div>
+      <h1 class="pg-title">Painel de Dados - Programa Territórios que Criam | Senac SP</h1>
+      <p class="pg-take" id="takeaway" data-draw="takeaway" data-source="territorios">—</p>
+    </div>
+    <div class="pg-meta">
+      <div>Última carga dos dados: <b data-draw="carga" data-source="fontes">—</b></div>
+      <div class="warn">Dados públicos em atualização contínua<button class="help" type="button" aria-expanded="false" aria-controls="h-atual" aria-label="Ajuda: atualização dos dados">?</button></div>
+      <p class="helptext" id="h-atual" hidden>Cada fonte tem seu próprio calendário e forma de atualização, veja Glossário &amp; Metodologia para saber mais.</p>
+    </div>
+  </header>
+
+  <div class="filters" id="filtros" role="region" aria-label="Filtros de território">
+    <div class="frow">Recorte Senac SP<button class="help" type="button" aria-expanded="false" aria-controls="h-senac" aria-label="Ajuda: recorte Senac SP">?</button></div>
+    <p class="helptext" id="h-senac" hidden>Fonte: “Área de atuação das unidades” das GO1, GO2 e GO3 (Senac SP, GPG – Informações e Análises de Mercado, 26/6/2026). Observação: a cidade de São Paulo aparece nos três documentos (3 unidades da GO1, 6 da GO2 e 7 da GO3); por isso, forma um recorte próprio: “Capital · GO1, GO2 e GO3”.</p>
+    <label>Gerência de Operações (GO)
+      <span class="cb" data-draw="cb-go" data-source="territorios"></span>
+    </label>
+    <label>Unidade Senac
+      <span class="cb" data-draw="cb-un" data-source="territorios"></span>
+    </label>
+    <label>Município (área da unidade)
+      <span class="cb" data-draw="cb-mun-senac" data-source="territorios"></span>
+    </label>
+    <div class="now" aria-live="polite">
+      <div class="ni"><span class="nl">Território selecionado</span><b data-draw="kv" data-source="territorios" data-k="nome" data-f="text">—</b></div>
+      <div class="ni"><span class="nl">Nível</span><span class="nv" data-draw="kv" data-source="territorios" data-k="nivel" data-f="text">—</span></div>
+      <span class="ni-senac" data-draw="senac-info" data-source="territorios"></span>
+    </div>
+    <div class="frow sep">Recorte geográfico (IBGE)</div>
+    <label>Região intermediária (IBGE)
+      <span class="cb" data-draw="cb-rgint" data-source="territorios"></span>
+    </label>
+    <label>Região imediata (IBGE)
+      <span class="cb" data-draw="cb-rgi" data-source="territorios"></span>
+    </label>
+    <label>Município
+      <span class="cb" data-draw="cb-mun" data-source="territorios"></span>
+    </label>
+    <div class="frow sep">Comparar e encontrar<button class="help" type="button" aria-expanded="false" aria-controls="h-ref" aria-label="Ajuda: comparar e encontrar">?</button></div>
+    <p class="helptext" id="h-ref" hidden>“Comparar com” troca a referência de todas as comparações do painel (cartões, frases-síntese e o quadro Território × referência): o padrão é o Estado, mas pode ser a região, a GO, a unidade ou qualquer outro território. Na busca, digite as primeiras letras do nome de um município, região, GO ou unidade.</p>
+    <label>Comparar com
+      <span class="cb" data-draw="cb-ref" data-source="territorios"></span>
+    </label>
+    <label class="busca-lab">Buscar território
+      <span class="busca-unica" data-draw="busca-unica" data-source="territorios"></span>
+    </label>
+    <div class="f-acoes"><button class="btn" id="limpar" type="button">Limpar seleção</button>
+    <button class="btn" id="contraste" type="button" aria-pressed="false">Alto contraste</button></div>
+  </div>
+
+  <div class="filtro-compacto" id="filtro-compacto" role="region" aria-label="Território e aba atuais" hidden>
+    <span>Território:</span><b data-draw="kv" data-source="territorios" data-k="nome" data-f="text">—</b><span class="fc-sep">·</span><span data-draw="kv" data-source="territorios" data-k="nivel" data-f="text">—</span><span class="fc-sep">·</span><span>Aba: <span class="fc-aba"></span></span>
+    <button type="button">Alterar filtros ou aba ↑</button>
+  </div>
+
+
+  <nav class="tabs tabs-grp" role="tablist" aria-label="Páginas do painel">
+    <div class="tg" role="presentation"><span class="tg-lab" aria-hidden="true">Território</span><div class="tg-tabs" role="presentation">
+      <button class="tab" role="tab" type="button" data-tab="visao" aria-selected="true" aria-controls="visao">Visão geral</button>
+      <button class="tab" role="tab" type="button" data-tab="territorio" aria-selected="false" aria-controls="territorio">Dados Territoriais</button>
+      <button class="tab" role="tab" type="button" data-tab="criativa" aria-selected="false" aria-controls="criativa">Ecossistema Criativo</button>
+      <button class="tab" role="tab" type="button" data-tab="turismo" aria-selected="false" aria-controls="turismo">Regiões Turísticas</button>
+      <button class="tab" role="tab" type="button" data-tab="educacao" aria-selected="false" aria-controls="educacao">Dados Educacionais</button>
+    </div></div>
+    <div class="tg" role="presentation"><span class="tg-lab" aria-hidden="true">Ferramentas</span><div class="tg-tabs" role="presentation">
+      <button class="tab" role="tab" type="button" data-tab="comparar" aria-selected="false" aria-controls="comparar">Comparar territórios</button>
+      <button class="tab" role="tab" type="button" data-tab="boletim" aria-selected="false" aria-controls="boletim">Boletim estratégico</button>
+    </div></div>
+    <div class="tg ajuda" role="presentation"><span class="tg-lab" aria-hidden="true">Ajuda</span><div class="tg-tabs" role="presentation">
+      <button class="tab" role="tab" type="button" data-tab="comousar" aria-selected="false" aria-controls="comousar">Como usar</button>
+      <button class="tab" role="tab" type="button" data-tab="glossario" aria-selected="false" aria-controls="glossario">Glossário &amp; Metodologia</button>
+      <button class="tab" role="tab" type="button" data-tab="ficha" aria-selected="false" aria-controls="ficha">Ficha técnica</button>
+    </div></div>
+  </nav>
+
+  <section id="visao" role="tabpanel" aria-label="Visão geral">
+    <p class="hint">Selecione um município no mapa ou nos filtros acima: todas as páginas passam a mostrar aquele território. Use "Limpar seleção" para voltar ao Estado.</p>
+    <div class="kpis">
+      <div class="tile"><div class="lab">População (Censo 2022, hab.)<button class="help" type="button" aria-expanded="false" aria-controls="h-pop" aria-label="Ajuda: população">?</button></div>
+        <p class="helptext" id="h-pop" hidden>Pessoas residentes contadas pelo Censo Demográfico 2022 (IBGE). Abaixo, a estimativa oficial mais recente do IBGE.</p>
+        <div class="v" data-draw="kv" data-source="territorios" data-k="pop_censo" data-f="int">—</div><div class="s">Estimativa 2025: <span data-draw="kv" data-source="territorios" data-k="pop_2025" data-f="int">—</span></div></div>
+      <div class="tile"><div class="lab"><span><abbr title="Produto Interno Bruto">PIB</abbr> per capita (R$, 2023)</span><button class="help" type="button" aria-expanded="false" aria-controls="h-pibpc" aria-label="Ajuda: PIB per capita">?</button></div>
+        <p class="helptext" id="h-pibpc" hidden>PIB a preços correntes de 2023 (IBGE, PIB dos Municípios) dividido pela população de 2023, estimada como a média entre o Censo 2022 e a estimativa de 2024.</p>
+        <div class="v" data-draw="kv" data-source="territorios" data-k="pib_pc_2023" data-f="brl">—</div><div class="s">PIB total: <span data-draw="kv" data-source="territorios" data-k="pib_2023_mil" data-f="brlmil">—</span><span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="pib_pc_2023" data-f="brl" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">Empregos formais criativos (2024)<button class="help" type="button" aria-expanded="false" aria-controls="h-emp" aria-label="Ajuda: empregos criativos">?</button></div>
+        <p class="helptext" id="h-emp" hidden>Pessoal assalariado em 31/12 nas 51 classes CNAE dos 13 segmentos criativos (IBGE, Cadastro Central de Empresas). Em municípios pequenos parte dos valores é sigilosa, então o número é um piso.</p>
+        <div class="v" data-draw="kv" data-source="territorios" data-k="cri_emp" data-f="int">—</div><div class="s"><span data-draw="kv" data-source="territorios" data-k="cri_part_emp" data-f="pct2">—</span> do emprego formal total<span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="cri_part_emp" data-f="pct2" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">Estabelecimentos criativos (2024)<button class="help" type="button" aria-expanded="false" aria-controls="h-ul" aria-label="Ajuda: estabelecimentos">?</button></div>
+        <p class="helptext" id="h-ul" hidden>Unidades locais (endereços de atuação de empresas e organizações) nas classes CNAE criativas. Este número não tem sigilo. A densidade usa a estimativa de população de 2024, o mesmo ano do dado.</p>
+        <div class="v" data-draw="kv" data-source="territorios" data-k="cri_ul" data-f="int">—</div><div class="s"><span data-draw="kv" data-source="territorios" data-k="cri_ul_10mil" data-f="d1">—</span> por 10 mil habitantes<span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="cri_ul_10mil" data-f="d1" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab"><span><abbr title="Índice de Desenvolvimento da Educação Básica (INEP)">IDEB</abbr> anos iniciais (rede pública, 2023)</span><button class="help" type="button" aria-expanded="false" aria-controls="h-ideb" aria-label="Ajuda: IDEB">?</button></div>
+        <p class="helptext" id="h-ideb" hidden>Índice de Desenvolvimento da Educação Básica (INEP), de 0 a 10: combina aprendizado (Saeb) e aprovação. As metas oficiais terminaram em 2021. Divulgado por município e pelo Estado, não por região.</p>
+        <div class="v" data-draw="kvn" data-source="territorios" data-k="ideb_ai" data-f="d1">—</div><div class="s">Meta de 2021: <span data-draw="kv" data-source="territorios" data-k="meta21_ok_ai" data-f="badge">—</span><span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="ideb_ai" data-f="d1" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab"><span><abbr title="Índice FIRJAN de Desenvolvimento Municipal">IFDM</abbr> geral (ano-base 2023)</span><button class="help" type="button" aria-expanded="false" aria-controls="h-ifdm" aria-label="Ajuda: IFDM">?</button></div>
+        <p class="helptext" id="h-ifdm" hidden>Índice FIRJAN de Desenvolvimento Municipal (0 a 1): média de Educação, Saúde e Emprego &amp; Renda. Acima de 0,8 é desenvolvimento alto. Só existe para municípios.</p>
+        <div class="v" data-draw="kvn" data-source="territorios" data-k="ifdm_geral_2023" data-f="d3">—</div><div class="s vs-est">Posição no Estado: <span data-draw="kv" data-source="territorios" data-k="ranking_estadual_2023" data-f="ord">—</span></div></div>
+    </div>
+    <p class="sintese" data-draw="bs-visao" data-source="territorios">—</p>
+    <div class="card" id="card-ref">
+      <div class="card-h"><h2 class="card-t"><span data-draw="nome-t" data-source="territorios">—</span> × <span class="ref-nome" data-draw="ref-nome" data-source="territorios" data-longo="1">—</span></h2><button class="help" type="button" aria-expanded="false" aria-controls="h-cmpref" aria-label="Ajuda: território e referência">?</button></div>
+      <p class="card-n">Os mesmos indicadores para o território selecionado (azul) e para a referência escolhida em “Comparar com” (laranja). Cada linha tem a sua própria escala. Clique no nome do indicador para ir ao gráfico.</p>
+      <p class="helptext" id="h-cmpref" hidden>A referência padrão é o Estado. Troque em “Comparar com”, no alto da página, para comparar com a região, a GO, a unidade ou outro território: os cartões e as frases-síntese das abas passam a usar a mesma referência. “Em linha” quer dizer diferença menor que 5%.</p>
+      <div class="cmp-ref" data-draw="cmp-ref" data-source="territorios"></div>
+    </div>
+    <p class="hint" id="anos-ref">Último dado publicado de cada fonte: emprego e estabelecimentos (IBGE CEMPRE) 2024 · PIB 2023 · população Censo 2022 e estimativa 2025 · IDEB 2023 · IFDM ano-base 2023 · Censo Escolar 2024 · Lei Rouanet projetos 2019–2025. Indicadores por habitante usam a população do mesmo ano.</p>
+    <p class="hint" data-show-nivel="Região intermediária|Região imediata|GO Senac|Unidade Senac" hidden>IDEB e IFDM são publicados por município: para uma região, escolha um município ou use a página Comparar territórios.</p>
+
+    <div class="grid wide">
+      <div class="card" id="card-mapa">
+        <div class="card-h"><h2 class="card-t">Mapa dos municípios paulistas</h2><button class="help" type="button" aria-expanded="false" aria-controls="h-mapa" aria-label="Ajuda: mapa">?</button></div>
+        <p class="card-n">Cores mais escuras indicam resultados melhores no indicador escolhido. Clique em um município para selecioná-lo.</p>
+        <p class="helptext" id="h-mapa" hidden>As cores dividem os 645 municípios em cinco faixas com quantidades parecidas de municípios (quintis). Cinza: sem dado. O contorno escuro marca o território selecionado. No abandono escolar, em que menor é melhor, a escala é invertida.</p>
+        <div class="card-ctl"><select class="dash-select" id="ind-mapa" aria-label="Indicador do mapa e do ranking">
+          <option value="idpec">IDPEC-SP: potencial da economia criativa (0 a 100)</option>
+          <option value="d1_capacidades_humanas">IDPEC-SP · Capacidades humanas (0 a 100)</option>
+          <option value="d2_atratividade_conectividade">IDPEC-SP · Atratividade e conectividade (0 a 100)</option>
+          <option value="d3_ambiente_cultural_empreend">IDPEC-SP · Ambiente cultural e empreendedorismo (0 a 100)</option>
+          <option value="c3_governanca_cultural">Governança cultural e municipal: SNC + MUNIC (0 a 100)</option>
+          <option value="ql_criativo_2024">Quociente locacional do emprego criativo (2024)</option>
+          <option value="mtc_intens_emprego_pct">Intensidade criativa do emprego formal (%, 2024, método OIC)</option>
+          <option value="mtc_ql_especializados">QL dos especializados criativos (2024)</option>
+          <option value="pib_criativo_part_pct">PIB criativo no PIB total (%, 2023, estimativa)</option>
+          <option value="gc_mun_pc_2024">Gasto municipal com cultura por habitante (R$, 2024)</option>
+          <option value="cx_part_export_pct">Bens criativos nas exportações (%, 2025)</option>
+          <option value="cri_part_emp">Participação criativa no emprego formal (%, 2024)</option>
+          <option value="cri_emp">Empregos formais criativos (nº, 2024)</option>
+          <option value="cri_ul_10mil">Estabelecimentos criativos por 10 mil hab. (2024)</option>
+          <option value="cri_rem_media">Remuneração média mensal criativa (R$, 2024)</option>
+          <option value="rou_pc">Captação Lei Rouanet por habitante (R$, projetos 2019–2025)</option>
+          <option value="ideb_ai">IDEB anos iniciais, rede pública (2023)</option>
+          <option value="ideb_af">IDEB anos finais, rede pública (2023)</option>
+          <option value="ideb_em">IDEB ensino médio, rede pública (2023)</option>
+          <option value="afd_ai_2024">Docentes com formação adequada, anos iniciais (%, 2024)</option>
+          <option value="abandono_em_2024">Abandono no ensino médio (%, 2024; menor é melhor)</option>
+          <option value="ifdm_geral_2023">IFDM geral (ano-base 2023)</option>
+          <option value="pib_pc_2023">PIB per capita (R$, 2023)</option>
+        </select></div>
+        <div class="chart map" id="mapa" data-draw="mapa" data-source="geo territorios" role="img" aria-label="Mapa coroplético dos municípios de São Paulo"></div>
+      </div>
+      <div class="card" id="card-ranking">
+        <div class="card-h"><h2 class="card-t">Ranking dos municípios</h2><button class="help" type="button" aria-expanded="false" aria-controls="h-rank" aria-label="Ajuda: ranking">?</button></div>
+        <p class="card-n">Mesmo indicador do mapa, para os municípios da região selecionada (com um município escolhido, a sua região intermediária). Clique em uma linha para selecionar.</p>
+        <p class="helptext" id="h-rank" hidden>"Posição em SP" compara o município com os 645 do Estado (1º = melhor resultado). Clique nos títulos das colunas para ordenar. A busca filtra pelo nome.</p>
+        <div class="card-ctl"><input class="search" id="busca-rank" type="search" placeholder="Buscar município" aria-label="Buscar município no ranking"></div>
+        <div class="tbl-wrap">
+          <table id="tab-ranking" data-source="ranking" data-row-key="cod,ind">
+            <caption class="sr">Ranking de municípios pelo indicador escolhido</caption>
+            <thead><tr><th class="n" data-field="rk"><button type="button" data-sort="rk">Posição em SP</button></th><th data-field="nome"><button type="button" data-sort="nome">Município</button></th><th class="n" data-field="valor"><button type="button" data-sort="valor">Valor</button></th><th data-field="rgi">Região imediata</th></tr></thead>
+            <tbody data-draw="ranking" data-source="ranking territorios"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="criativa" role="tabpanel" aria-label="Ecossistema Criativo" hidden>
+    <nav class="subnav" aria-label="Seções desta aba"><span>Ir para:</span><button type="button" data-ir="eco-setor">Setor criativo</button><button type="button" data-ir="intensidade">Trabalho criativo</button><button type="button" data-ir="empresas">Empresas</button><button type="button" data-ir="gastos">Gasto público</button><button type="button" data-ir="comex">Comércio exterior</button></nav>
+    <details class="siglas"><summary>Siglas usadas nesta aba</summary><dl>
+      <dt>CEMPRE</dt><dd>Cadastro Central de Empresas do IBGE: estabelecimentos e empregos formais.</dd>
+      <dt>CNAE</dt><dd>Classificação Nacional de Atividades Econômicas.</dd>
+      <dt>FIRJAN</dt><dd>Federação das Indústrias do Rio de Janeiro, autora da classificação dos 13 segmentos criativos.</dd>
+      <dt>RAIS</dt><dd>Relação Anual de Informações Sociais: vínculos formais de emprego, por ocupação.</dd>
+      <dt>PNAD</dt><dd>Pesquisa Nacional por Amostra de Domicílios Contínua (IBGE): inclui trabalho informal.</dd>
+      <dt>QL</dt><dd>Quociente locacional: concentração do território comparada à do Estado (1 = igual ao Estado).</dd>
+      <dt>MEI</dt><dd>Microempreendedor Individual.</dd>
+      <dt>PNAB</dt><dd>Política Nacional Aldir Blanc, repasses federais para a cultura.</dd>
+    </dl></details>
+    <p class="hint" id="eco-setor">Classificação FIRJAN: 4 áreas e 13 segmentos, medidos aqui por 51 classes CNAE no Cadastro Central de Empresas (IBGE). Últimos dados: 2024.</p>
+    <div class="kpis k4">
+      <div class="tile"><div class="lab">Empregos formais criativos (2024)</div><div class="v" data-draw="kv" data-source="territorios" data-k="cri_emp" data-f="int">—</div><div class="s">Variação 2022–2024: <span data-draw="kv" data-source="territorios" data-k="cri_var_emp" data-f="sig">—</span><span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="cri_var_emp" data-f="sig" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">Participação criativa no emprego (2024)</div><div class="v" data-draw="kv" data-source="territorios" data-k="cri_part_emp" data-f="pct2">—</div><div class="s"><span class="vs-sp"><span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="cri_part_emp" data-f="pct2" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">Remuneração média mensal criativa (R$, 2024)<button class="help" type="button" aria-expanded="false" aria-controls="h-rem" aria-label="Ajuda: remuneração">?</button></div>
+        <p class="helptext" id="h-rem" hidden>Aproximação: salários e outras remunerações do ano ÷ pessoal assalariado ÷ 13 (inclui 13º salário). O IBGE usa o pessoal assalariado médio do ano, por isso o valor oficial pode diferir.</p>
+        <div class="v" data-draw="kv" data-source="territorios" data-k="cri_rem_media" data-f="brl">—</div><div class="s"><span class="vs-sp"><span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="cri_rem_media" data-f="brl" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">PIB criativo no PIB (2023, estimativa)<button class="help" type="button" aria-expanded="false" aria-controls="h-pibcri2" aria-label="Ajuda: PIB criativo">?</button></div>
+        <p class="helptext" id="h-pibcri2" hidden>Estimativa pelo método da participação salarial: PIB 2023 × (massa salarial criativa 2023 ÷ massa salarial total 2023), ambos do IBGE. Mede o valor gerado pelas 51 classes CNAE criativas; a FIRJAN, que mede por ocupações, chega a percentuais menores.</p>
+        <div class="v" data-draw="kv" data-source="territorios" data-k="pib_criativo_part_pct" data-f="pct2">—</div><div class="s">PIB criativo: <span data-draw="kv" data-source="territorios" data-k="pib_criativo_2023_mil" data-f="brlmil">—</span><span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="pib_criativo_part_pct" data-f="pct2" data-cod="35">—</span></span></div></div>
+    </div>
+    <p class="sintese" data-draw="bs-eco" data-source="territorios">—</p>
+    <details class="conferir mais-ind"><summary>Mais indicadores do setor criativo <span class="q">· estabelecimentos, emprego formal total, massa salarial e PIB</span></summary>
+    <div class="kpis k4">
+      <div class="tile"><div class="lab">Estabelecimentos criativos (2024)</div><div class="v" data-draw="kv" data-source="territorios" data-k="cri_ul" data-f="int">—</div><div class="s">Variação 2022–2024: <span data-draw="kv" data-source="territorios" data-k="cri_var_ul" data-f="sig">—</span><span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="cri_var_ul" data-f="sig" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">Emprego formal total (2024)</div><div class="v" data-draw="kv" data-source="territorios" data-k="tot_emp" data-f="int">—</div><div class="s">Variação 2022–2024: <span data-draw="kv" data-source="territorios" data-k="tot_var_emp" data-f="sig">—</span><span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="tot_var_emp" data-f="sig" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">Massa salarial criativa (2024)</div><div class="v" data-draw="kv" data-source="territorios" data-k="cri_sal_mil" data-f="brlmil">—</div><div class="s">Salários e outras remunerações no ano</div></div>
+      <div class="tile"><div class="lab">PIB (R$, 2023)</div><div class="v" data-draw="kv" data-source="territorios" data-k="pib_2023_mil" data-f="brlmil">—</div><div class="s">Per capita: <span data-draw="kv" data-source="territorios" data-k="pib_pc_2023" data-f="brl">—</span></div></div>
+    </div>
+    </details>
+
+    <div class="grid wide">
+      <div class="card" id="card-segmentos">
+        <div class="card-h"><h2 class="card-t"><span class="achado" data-draw="tt-seg" data-source="segmentos"></span><span class="kicker">Os 13 segmentos criativos</span></h2><button class="help" type="button" aria-expanded="false" aria-controls="h-seg" aria-label="Ajuda: segmentos">?</button></div>
+        <p class="card-n">Cores pelas 4 grandes áreas: Consumo, Cultura, Mídia e Tecnologia.</p>
+        <p class="helptext" id="h-seg" hidden>Cada segmento soma suas classes CNAE (lista completa em Glossário &amp; Metodologia). Empregos e massa salarial são pisos onde há sigilo estatístico; estabelecimentos não têm sigilo.</p>
+        <div class="card-ctl">
+          <select class="dash-select" id="seg-metrica" aria-label="Medida dos segmentos"><option value="emp">Empregos formais (nº)</option><option value="ul">Estabelecimentos (nº)</option><option value="sal_mil">Massa salarial (R$)</option></select>
+          <select class="dash-select" id="seg-ano" aria-label="Ano dos segmentos"><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option></select>
+        </div>
+        <p class="sintese" data-draw="bs-seg" data-source="segmentos">—</p>
+        <div class="chart tall" id="graf-segmentos" data-draw="segmentos" data-source="segmentos" role="img" aria-label="Barras por segmento criativo"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="segmentos" data-source="segmentos"></div>
+      </div>
+      <div class="card" id="card-serie-cri">
+        <div class="card-h"><h2 class="card-t"><span class="achado" data-draw="tt-serie" data-source="serie"></span><span class="kicker">Evolução do emprego criativo (nº, 2019–2024)</span></h2><button class="help" type="button" aria-expanded="false" aria-controls="h-serie" aria-label="Ajuda: série">?</button></div>
+        <p class="card-n">Empregos formais criativos por ano. A linha tracejada marca a nova série do IBGE.</p>
+        <p class="helptext" id="h-serie" hidden>Em 2022 o IBGE reformulou o Cadastro Central de Empresas: valores a partir de 2022 não são diretamente comparáveis aos anteriores (o número de estabelecimentos, por exemplo, sobe muito pela mudança de método). Compare crescimento dentro de cada série.</p>
+        <p class="sintese" data-draw="bs-serie" data-source="serie">—</p>
+        <div class="chart" id="graf-serie-cri" data-draw="serie-cri" data-source="serie" role="img" aria-label="Série de empregos criativos"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="serie" data-source="serie"></div>
+      </div>
+      <div class="card" id="card-rouanet">
+        <div class="card-h"><h2 class="card-t"><span class="achado" data-draw="tt-rou" data-source="rouanet"></span><span class="kicker">Fomento federal: Lei Rouanet</span></h2><button class="help" type="button" aria-expanded="false" aria-controls="h-rou" aria-label="Ajuda: Rouanet">?</button></div>
+        <p class="card-n">Quanto os projetos culturais de proponentes sediados no território captaram junto a empresas e pessoas pela Lei Rouanet, em reais, ano a ano de 2019 a 2026, pelo ano do projeto. Os valores de 2026 ainda estão em captação.</p>
+        <p class="helptext" id="h-rou" hidden>Fonte: API do SALIC (Ministério da Cultura). O território é o município do proponente; o projeto pode ser realizado em outros lugares. Projetos recentes ainda podem estar captando. A Política Nacional Aldir Blanc está no cartão ao lado.</p>
+        <p class="sintese" data-draw="bs-rou" data-source="rouanet">—</p>
+        <div class="chart" id="graf-rouanet" data-draw="rouanet" data-source="rouanet" role="img" aria-label="Captação Rouanet por ano"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="rouanet" data-source="rouanet"></div>
+      </div>
+      <div class="card" id="card-pnab">
+        <div class="card-h"><h2 class="card-t"><span class="achado" data-draw="tt-pnab" data-source="pnab"></span><span class="kicker">Fomento federal: Política Nacional Aldir Blanc – PNAB</span></h2><button class="help" type="button" aria-expanded="false" aria-controls="h-pnab" aria-label="Ajuda: PNAB">?</button></div>
+        <p class="card-n">Repasses fundo a fundo do Ministério da Cultura às prefeituras do território, em reais, ao longo dos dois ciclos da política: o Ciclo 1 (recursos de 2023), mostrado pelo ano em que o dinheiro chegou e foi aplicado, e o Ciclo 2 (plano de 2025 a 2028), mostrado como valor médio previsto por ano. <span data-draw="pnab-resumo" data-source="pnab"></span></p>
+        <p class="helptext" id="h-pnab" hidden>Linha do tempo: o repasse e a aplicação do Ciclo 1 vêm dos extratos bancários das contas da PNAB (até 12/10/2025), por data do lançamento. Aplicação = pagamentos e transferências a beneficiários menos devoluções; aplicações financeiras e resgates internos da conta não contam. 2025 é parcial. O Ciclo 2 (plano 2025–2028) aparece como previsto: valor do plano ÷ 4 em cada ano, com barra tracejada, porque ainda não é repasse realizado. Ciclo 1: recursos de 2023, repassados entre nov/2023 e 2024; a execução oficial (painel do MinC, 01/11/2025) inclui rendimentos e pode diferir um pouco da soma dos extratos. Ciclo 2: plano de 2025 a 2028, mostrado como média anual (total ÷ 4) para ser comparável ao Ciclo 1. Por habitante: população de 2024 (Ciclo 1) e 2025 (Ciclo 2). Diferente da Lei Rouanet, que é captação junto a empresas, a PNAB é transferência obrigatória a quem aderiu, distribuída por critérios populacionais e do FPE/FPM. Esses repasses também aparecem no gasto com cultura (Siconfi) quando executados: não some os dois. No Estado, o gráfico mostra a soma das prefeituras; o Governo do Estado aparece na dica.</p>
+        <p class="sintese" data-draw="bs-pnab" data-source="pnab">—</p>
+        <div class="chart" id="graf-pnab" data-draw="pnab-tempo" data-source="pnab_tempo" role="img" aria-label="PNAB por ano: repasse, aplicação e previsto"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="pnab_tempo" data-source="pnab_tempo"></div>
+      </div>
+    </div>
+    <h2 class="sec-h" id="intensidade">Mercado de trabalho e empreendimentos criativos: intensidade criativa</h2>
+    <p class="hint">Método do Painel de Dados do Observatório Itaú Cultural (DCMS/Nesta): um setor é criativo quando ao menos 30% dos seus ocupados exercem ocupações criativas. A intensidade vem da PNAD Contínua (média de 4 trimestres até o 2º tri. de 2026) e é aplicada aos empreendimentos formais do CEMPRE 2024 de cada município.</p>
+    <div class="kpis">
+      <div class="tile"><div class="lab">Especializados criativos formais (2024, estimativa)<button class="help" type="button" aria-expanded="false" aria-controls="h-esp" aria-label="Ajuda: especializados">?</button></div>
+        <p class="helptext" id="h-esp" hidden>Pessoas em ocupações criativas dentro dos setores criativos. Estimativa: ocupados formais de cada setor no território (CEMPRE 2024) × intensidade criativa do setor em SP (PNAD Contínua). Valores sigilosos do CEMPRE foram calibrados para somar o total oficial do Estado.</p>
+        <div class="v" data-draw="kv" data-source="territorios" data-k="mtc_especializados" data-f="int">—</div><div class="s">Apoio nos mesmos setores: <span data-draw="kv" data-source="territorios" data-k="mtc_apoio" data-f="int">—</span></div></div>
+      <div class="tile"><div class="lab">Intensidade criativa do emprego formal (2024)<button class="help" type="button" aria-expanded="false" aria-controls="h-int" aria-label="Ajuda: intensidade">?</button></div>
+        <p class="helptext" id="h-int" hidden>Especializados criativos ÷ pessoal ocupado formal total do território × 100. Abaixo, o quociente locacional: 1,00 = mesma intensidade do Estado.</p>
+        <div class="v" data-draw="kv" data-source="territorios" data-k="mtc_intens_emprego_pct" data-f="pct2">—</div><div class="s">QL: <span data-draw="kv" data-source="territorios" data-k="mtc_ql_especializados" data-f="d2">—</span><span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="mtc_intens_emprego_pct" data-f="pct2" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">Empreendimentos nos setores criativos (2024)</div><div class="v" data-draw="kv" data-source="territorios" data-k="mtc_empreend" data-f="int">—</div><div class="s"><span data-draw="kv" data-source="territorios" data-k="mtc_empreend_10mil" data-f="d1">—</span> por 10 mil habitantes<span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="mtc_empreend_10mil" data-f="d1" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">Ocupados formais nos setores criativos (2024)</div><div class="v" data-draw="kv" data-source="territorios" data-k="mtc_ocupados" data-f="int">—</div><div class="s"><span data-draw="kv" data-source="territorios" data-k="mtc_setores_part_pct" data-f="pct2">—</span> do emprego formal <span class="vs-sp">(<span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="mtc_setores_part_pct" data-f="pct2" data-cod="35">—</span>)</span> · 2022–2024: <span data-draw="kv" data-source="territorios" data-k="mtc_var_ocup_22_24" data-f="sig">—</span></div></div>
+      <div class="tile"><div class="lab">Remuneração média mensal nos setores criativos (R$, 2024)</div><div class="v" data-draw="kv" data-source="territorios" data-k="mtc_rem_media" data-f="brl">—</div><div class="s"><span class="vs-sp"><span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="mtc_rem_media" data-f="brl" data-cod="35">—</span></span></div></div>
+    </div>
+    <p class="sintese" data-draw="bs-int" data-source="territorios">—</p>
+    <div class="grid wide">
+      <div class="card" id="card-tridente">
+        <div class="card-h"><h2 class="card-t"><span class="achado" data-draw="tt-tri" data-source="triangulo"></span><span class="kicker">Triângulo Criativo: composição da força de trabalho criativa</span></h2><button class="help" type="button" aria-expanded="false" aria-controls="h-tri" aria-label="Ajuda: Triângulo Criativo">?</button></div>
+        <p class="card-n">% de cada vértice na força de trabalho criativa: a referência escolhida em “Comparar com” (o Estado, se nada for escolhido) e o território selecionado. Especializados criam nos setores criativos; incorporados criam em outros setores; apoio dá suporte nos setores criativos.</p>
+        <p class="helptext" id="h-tri" hidden>Adaptação do “creative trident” (Nesta/DCMS), usado pelo Observatório Itaú Cultural. Ocupação criativa: 40 grupos da COD (ISCO-08) do DCMS, incluindo chefs de cozinha. Estado de SP: PNAD Contínua (4 trimestres até o 2º tri. 2026), com trabalho formal e informal e renda. Território selecionado: a PNAD não tem amostra municipal, então o território é estimado no emprego formal (CEMPRE 2024): especializados e apoio = ocupados de cada setor criativo × intensidade do setor; incorporados = ocupados das demais atividades de cada seção da CNAE × taxa de ocupações criativas da seção em SP (Brasil quando a amostra paulista é pequena). Na mesma base formal, o Estado tem composição 36% / 30% / 34%, muito próxima da PNAD (37% / 29% / 34%), o que confirma a coerência das duas escalas. Compare percentuais, não totais, entre as duas bases.</p>
+        <p class="sintese" data-draw="bs-tri" data-source="triangulo">—</p>
+        <div class="chart" id="graf-tridente" data-draw="triangulo-duplo" data-source="triangulo" role="img" aria-label="Composição da força de trabalho criativa: Estado e território"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="triangulo" data-source="triangulo"></div>
+      </div>
+      <div class="card" id="card-mtc-grupos">
+        <div class="card-h"><h2 class="card-t">Especializados, apoio e incorporados</h2><button class="help" type="button" aria-expanded="false" aria-controls="h-mtcg" aria-label="Ajuda: grupos">?</button></div>
+        <p class="card-n">Número de pessoas no território selecionado, estimado sobre o emprego formal de 2024 (CEMPRE, IBGE) com as proporções de ocupações criativas medidas pela PNAD Contínua entre o 3º trimestre de 2025 e o 2º trimestre de 2026. Especializados e apoio estão dentro dos setores criativos; incorporados, por definição, trabalham fora deles. Por isso cada grupo é lido no seu próprio eixo: setor criativo (1), atividade onde trabalham (2) e ofício criativo que exercem (3).</p>
+        <p class="helptext" id="h-mtcg" hidden>Por que os incorporados não aparecem no gráfico 1: o Triângulo Criativo os define como profissionais criativos fora dos setores criativos. Distribuí-los entre setores criativos seria contá-los duas vezes ou zerá-los. A leitura correta é pela atividade em que trabalham (gráfico 2, município) e pela família de ocupação (gráfico 3). Método no município: ocupados formais de cada seção da CNAE, sem os setores criativos (CEMPRE 2024), × taxa de ocupações criativas da seção em SP (PNAD; Brasil se a amostra paulista tem menos de 30 casos). Limite: a taxa por seção é a mesma em todos os municípios; a diferença entre municípios vem da estrutura econômica (quanto há de indústria, finanças, comércio), não de diferenças locais na proporção de criativos. Leia como ordem de grandeza.</p>
+        <h3 class="card-t" style="font-size:var(--cds-font-size-body);margin-top:var(--cds-gap-sm)">1. Especializados e apoio por grupo de setores criativos</h3>
+        <p class="sintese" data-draw="bs-mtc" data-source="mtc">—</p>
+        <div class="chart tall" id="graf-mtc-grupos" data-draw="mtc-grupos" data-source="mtc" role="img" aria-label="Especializados e apoio por grupo"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="mtc" data-source="mtc"></div>
+        <h3 class="card-t" style="font-size:var(--cds-font-size-body);margin-top:var(--cds-gap-md)">2. Incorporados por atividade onde trabalham</h3>
+        <p class="sintese" data-draw="bs-incorp" data-source="incorp_secao">—</p>
+        <div class="chart" id="graf-incorp-secao" data-draw="incorp-secao" data-source="incorp_secao" role="img" aria-label="Incorporados por atividade"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="incorp_secao" data-source="incorp_secao"></div>
+        <h3 class="card-t" style="font-size:var(--cds-font-size-body);margin-top:var(--cds-gap-md)">3. Ofícios criativos: especializados e incorporados<button class="help" type="button" aria-expanded="false" aria-controls="h-fam" aria-label="Ajuda: ofícios" style="margin-left:6px">?</button></h3>
+        <p class="helptext" id="h-fam" hidden>Como é estimado: a PNAD não identifica ocupações por município. Para cada setor criativo, calcula-se na PNAD de SP a parcela de ocupados em cada família de ocupação criativa (por exemplo, no setor de publicidade, quantos são profissionais de marketing, designers, fotógrafos) e aplica-se essa parcela aos ocupados formais do mesmo setor no município (CEMPRE 2024); para os incorporados, o mesmo é feito em cada seção da CNAE, fora dos setores criativos. Quando a amostra paulista do setor ou seção tem menos de 30 casos criativos, usa-se a composição do Brasil. As somas por família reproduzem exatamente os especializados e incorporados do Triângulo Criativo do território (diferença zero). Leitura: o QL compara a densidade da família (por mil ocupados formais) com a do Estado; acima de 1, o território tem mais desse ofício que a média paulista. Limites: a composição ocupacional de cada setor é a do Estado (a variação entre municípios vem do tamanho de cada setor e atividade, não de diferenças locais dentro do setor); só emprego formal; famílias com menos de 60 casos na amostra estadual (†) têm baixa precisão. Para medir ocupações reais por município, o próximo passo é a RAIS por CBO.</p>
+        <p class="sintese" data-draw="bs-ofic" data-source="familias_mun">—</p>
+        <div class="chart tall" id="graf-familias" data-draw="familias-mun" data-source="familias_mun" role="img" aria-label="Ofícios criativos no território"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="familias_mun" data-source="familias_mun"></div>
+      </div>
+      <div class="card" id="card-intens-setores">
+        <div class="card-h"><h2 class="card-t"><span class="achado" data-draw="tt-intens" data-source="intens_setor_mun territorios"></span><span class="kicker">Intensidade Criativa (% dos ocupados em ocupações criativas)</span></h2><button class="help" type="button" aria-expanded="false" aria-controls="h-ints" aria-label="Ajuda: intensidade criativa">?</button></div>
+        <p class="card-n">Nos 14 setores criativos (intensidade nacional de 30% ou mais), a parcela dos trabalhadores em ocupação criativa. Brasil e Estado pela PNAD Contínua, com todos os ocupados; referência (laranja) e território selecionado (azul) pela RAIS 2024, medida com os empregados formais de cada município. A primeira linha resume o conjunto dos setores.</p>
+        <p class="helptext" id="h-ints" hidden>Brasil e Estado: PNAD Contínua, 4 trimestres até o 2º tri. de 2026, trabalho formal e informal. Os setores são escolhidos pela intensidade nacional, mais estável; para SP usa-se a intensidade paulista quando a amostra tem ao menos 30 ocupados criativos, senão a nacional (rádio, joalheria e patrimônio, marcados com *). Território: medição direta na RAIS (Ministério do Trabalho, via Base dos Dados), vínculos ativos em 31/12/2024, por município do estabelecimento. Cada vínculo é classificado pelo setor (CNAE 2.0 da subclasse, mesma correspondência usada no CEMPRE) e pela ocupação (CBO 2002). As 40 ocupações criativas da PNAD (COD, base ISCO-08) foram levadas à CBO família a família, em 263 ocupações; a lista está no Glossário. Controles de qualidade: (1) no Estado, a RAIS soma 671 mil vínculos nos 14 setores, praticamente igual aos assalariados do CEMPRE 2024 (razão 1,00), e a correlação entre as duas fontes por município e setor é 0,97 (Spearman, 2.597 células sem sigilo); (2) a intensidade municipal de 2023 e de 2024 tem correlação de 0,97 (858 pares com ao menos 30 vínculos), o que mostra que a medida é estável; (3) setores com menos de 30 vínculos no território não têm a barra exibida. Por que a RAIS fica abaixo da PNAD: no Estado, a intensidade dos 14 setores é 52,6% na PNAD com todos os ocupados, 39,9% na PNAD só com empregados formais (2025) e 35,1% na RAIS. A maior parte da diferença vem de quem a RAIS não cobre: conta própria e empregadores são 76% dos ocupados em artes e espetáculos, 59% no audiovisual e 49% na publicidade, e são justamente os mais criativos. O resto vem de diferenças de classificação entre COD e CBO (por exemplo, operadores de máquinas da indústria de móveis e de artefatos têxteis, que a PNAD tende a registrar como marceneiros e artesãos) e da amostra pequena da PNAD formal em alguns setores (indicada na dica). Por isso compare território com Estado sempre na mesma fonte (RAIS com RAIS); o QL na dica é a razão entre as duas. A barra da RAIS não é uma correção da PNAD: mede outra população, o emprego formal assalariado, com precisão municipal.</p>
+        <div class="chart tall" id="graf-intens-setores" data-draw="intens-setores" data-source="setores_intens intens_setor_mun tridente intens_ponte" role="img" aria-label="Intensidade criativa por setor"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="intens_setor_mun" data-source="intens_setor_mun"></div>
+      </div>
+      <div class="card" id="card-mtc-serie">
+        <div class="card-h"><h2 class="card-t">Especializados criativos formais</h2></div>
+        <p class="card-n">Número estimado de profissionais em ocupações criativas dentro dos setores criativos do território, ano a ano de 2022 a 2024. Usa a nova série do Cadastro Central de Empresas (IBGE), iniciada em 2022, com a mesma intensidade criativa aplicada aos três anos; a variação reflete, portanto, o crescimento do emprego nos setores, não mudanças na proporção de criativos.</p>
+        <div class="chart" id="graf-mtc-serie" data-draw="mtc-serie" data-source="mtc" role="img" aria-label="Série de especializados"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="mtc" data-source="mtc"></div>
+      </div>
+    </div>
+
+    <h2 class="sec-h" id="empresas">Empresas criativas <button class="help" type="button" aria-expanded="false" aria-controls="h-emp" aria-label="Ajuda: empresas criativas, método e correções">?</button></h2>
+    <p class="hint">Empresas (matrizes) nas 87 atividades do Panorama da Secretaria da Cultura, Economia e Indústria Criativas com a Fundação Seade, recalculadas no cadastro de CNPJ da Receita Federal (retrato de 11/01/2026) para todos os territórios do painel. É uma contagem de registros, não de empregos nem de empresas em funcionamento: leia junto com os quadros de conferência abaixo.</p>
+    <div class="helptext" id="h-emp" hidden>
+      <p>As empresas criativas são contadas no cadastro de CNPJ da Receita Federal, no recorte do Panorama Territorial da Economia Criativa Paulista, da Secretaria da Cultura, Economia e Indústria Criativas com a Fundação Seade: as mesmas 87 atividades econômicas, organizadas nos mesmos nove grupos.</p>
+      <p><b>Fonte e unidade.</b> Cadastro Nacional da Pessoa Jurídica (Receita Federal), tabelas de estabelecimentos, empresas e Simples, via Base dos Dados (BigQuery), retrato de 11/01/2026, que fecha o ano de 2025. Conta-se a empresa (matriz) pelo município da sede e pela atividade principal (CNAE), como faz o Panorama. O Panorama original detalha a capital por distrito e CEP; aqui o mesmo cálculo foi levado a município, regiões do IBGE, GOs e unidades do Senac.</p>
+      <p><b>Total por ano.</b> O cadastro guarda a data de abertura e a data da última mudança de situação. O total em 31/12 de cada ano é reconstituído: empresas abertas até aquela data e ainda não baixadas nem declaradas inaptas até então. Criadas = início de atividade no ano. Fechadas = baixa formal no ano. Empresas declaradas inaptas, suspensas ou nulas saem do total, mas são mostradas à parte (“outras saídas”), porque não são encerramentos voluntários. Em 2018 e em 2021 a Receita fez limpezas cadastrais em massa: a queda do total em 2018 é administrativa, não econômica.</p>
+      <p><b>Mortalidade (métrica do Sebrae).</b> Taxa de mortalidade = % das empresas abertas em um ano que não estão mais ativas ao fim de um prazo; a sobrevivência é o complemento. O painel usa os dois prazos dos estudos do Sebrae com dados da Receita: até 2 anos (abertas em 2023, situação em 31/12/2025) e até 5 anos (abertas em 2020, situação em 31/12/2025). “Não ativa” soma baixa formal e inaptidão; a parcela só de baixas formais aparece ao lado. Como a medida é por ano-calendário, o prazo efetivo varia de 5 a 6 anos conforme o mês de abertura. Com menos de 30 empresas na coorte, a taxa é mostrada com alerta.</p>
+      <p><b>Distorções tratadas.</b> (1) Perímetro amplo: o Panorama inclui atividades de baixo conteúdo criativo, como organização de eventos não culturais (95 mil empresas), confecção de vestuário (81 mil), paisagismo (29 mil) e papelarias e livrarias (24 mil). Só 64% das empresas estão também no recorte FIRJAN usado no restante do painel; o quadro “Ponte entre as bases” mostra os dois recortes lado a lado. (2) Registro não é atividade: metade das empresas é MEI e muitas não têm empregados nem faturamento. O Cadastro Central de Empresas do IBGE, que só conta organizações com sinal de atividade no ano e não inclui MEI, encontra cerca de 70% das empresas não MEI do mesmo recorte. (3) Sede fiscal: o município é o do endereço de registro, que pode ser um escritório de contabilidade ou um coworking; isso infla polos e a capital. (4) Porte é autodeclarado pela receita bruta; a divisão entre MEI e microempresa depende da data da opção pelo MEI, por isso difere um pouco do Panorama, embora a soma dos dois coincida. (5) A média mensal de criadas é o total do ano dividido por 12; o Panorama divide por 6. (6) O grupo “Outro” do Panorama (5 mil empresas em atividades não criativas) não foi incluído.</p>
+      <p><b>Conferência.</b> Os totais do painel ficam de 1% a 5% acima dos publicados no Panorama, de forma estável entre anos e territórios; a diferença vem do tratamento e da validação de endereços feitos pela Fundação Seade e da data do retrato. A distribuição por grupo coincide (diferenças de até 0,5 ponto percentual). Os valores não foram ajustados para igualar o Panorama.</p>
+    </div>
+    <div class="kpis">
+      <div class="tile"><div class="lab">Total de empresas criativas (31/12/2025)</div><div class="v" data-draw="ek" data-source="empresas_resumo" data-k="estoque_2025" data-f="int">—</div><div class="s"><span data-draw="ek" data-source="empresas_resumo" data-k="part_criativas_pct" data-f="pct1">—</span> das empresas ativas do território<span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="ekr" data-source="empresas_resumo" data-k="part_criativas_pct" data-f="pct1" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">Empresas criadas (2025)</div><div class="v" data-draw="ek" data-source="empresas_resumo" data-k="criadas_2025" data-f="int">—</div><div class="s">Taxa de natalidade: <span data-draw="ek" data-source="empresas_resumo" data-k="tx_natalidade_2025" data-f="pct1">—</span> do total no início do ano<span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="ekr" data-source="empresas_resumo" data-k="tx_natalidade_2025" data-f="pct1" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">Empresas fechadas (2025)</div><div class="v" data-draw="ek" data-source="empresas_resumo" data-k="fechadas_2025" data-f="int">—</div><div class="s">Taxa de fechamento: <span data-draw="ek" data-source="empresas_resumo" data-k="tx_fechamento_2025" data-f="pct1">—</span> <span class="vs-sp">(<span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="ekr" data-source="empresas_resumo" data-k="tx_fechamento_2025" data-f="pct1" data-cod="35">—</span>)</span> · outras saídas: <span data-draw="ek" data-source="empresas_resumo" data-k="outras_saidas_2025" data-f="int">—</span></div></div>
+      <div class="tile"><div class="lab">Mortalidade em até 5 anos (métrica Sebrae)<button class="help" type="button" aria-expanded="false" aria-controls="h-mort" aria-label="Ajuda: mortalidade">?</button></div>
+        <p class="helptext" id="h-mort" hidden>% das empresas criativas abertas em 2020 que não estavam mais ativas em 31/12/2025 (baixadas ou inaptas). Em até 2 anos: abertas em 2023. Quanto menor, melhor.</p>
+        <div class="v" data-draw="ek" data-source="empresas_resumo" data-k="mort_5a" data-f="pct1">—</div><div class="s" data-draw="emp-mort-sub" data-source="empresas_resumo"></div></div>
+      <div class="tile"><div class="lab">No recorte FIRJAN do painel (51 atividades)</div><div class="v" data-draw="ek" data-source="empresas_resumo" data-k="fj_estoque_2025" data-f="int">—</div><div class="s">Sem MEI: <span data-draw="ek" data-source="empresas_resumo" data-k="fj_sem_mei" data-f="int">—</span> · com atividade no IBGE (2024): <span data-draw="ek" data-source="empresas_resumo" data-k="cempre_ul_2024" data-f="int">—</span></div></div>
+      <div class="tile"><div class="lab">Empresas criativas por 10 mil habitantes</div><div class="v" data-draw="ek" data-source="empresas_resumo" data-k="ativas_10mil" data-f="d1">—</div><div class="s"><span class="vs-sp"><span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="ekr" data-source="empresas_resumo" data-k="ativas_10mil" data-f="d1" data-cod="35">—</span> · </span>QL de empresas: <span data-draw="ek" data-source="empresas_resumo" data-k="ql_empresas" data-f="d2">—</span></div></div>
+    </div>
+    <p class="card-n" data-draw="emp-leitura" data-source="empresas_resumo"></p>
+    <div class="grid wide">
+      <div class="card" id="card-emp-grupo">
+        <div class="card-h"><h2 class="card-t"><span class="achado" data-draw="tt-empg" data-source="empresas_grupo"></span><span class="kicker">Distribuição por grupo de atividades criativas</span></h2></div>
+        <p class="card-n">Empresas ativas por grupo (retrato de janeiro de 2026) e participação no total do território. Com uma referência escolhida em “Comparar com”, o gráfico mostra a participação de cada grupo no território (azul) e na referência (laranja).</p>
+        <p class="sintese" data-draw="bs-empg" data-source="empresas_grupo">—</p>
+        <div class="chart" id="graf-emp-grupo" data-draw="emp-grupo" data-source="empresas_grupo" role="img" aria-label="Empresas criativas por grupo de atividade"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="empresas_grupo" data-source="empresas_grupo"></div>
+      </div>
+      <div class="card" id="card-emp-porte">
+        <div class="card-h"><h2 class="card-t">Porte das empresas e distribuição por setor</h2><button class="help" type="button" aria-expanded="false" aria-controls="h-emp-porte" aria-label="Ajuda: porte">?</button></div>
+        <p class="card-n">Porte declarado à Receita Federal e grande setor da atividade principal, empresas ativas (janeiro de 2026).</p>
+        <p class="helptext" id="h-emp-porte" hidden>MEI: optante pelo Microempreendedor Individual (receita até R$ 81 mil ao ano). Microempresa: receita bruta até R$ 360 mil. Pequeno porte: de R$ 360 mil a R$ 4,8 milhões. Demais: acima de R$ 4,8 milhões ou porte não informado. Setor: indústria = divisões CNAE 10 a 33; comércio = 45 a 47; serviços = demais.</p>
+        <div class="chart" style="min-height:8rem" id="graf-emp-porte" data-draw="emp-porte" data-source="empresas_resumo" role="img" aria-label="Empresas criativas por porte"></div>
+        <h3 class="card-t" style="font-size:var(--cds-font-size-body);margin-top:var(--cds-gap-md)">Distribuição por setor</h3>
+        <div class="chart" style="min-height:6rem" id="graf-emp-setor" data-draw="emp-setor" data-source="empresas_resumo" role="img" aria-label="Empresas criativas por setor"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="empresas_resumo" data-source="empresas_resumo"></div>
+      </div>
+      <div class="card" id="card-emp-ano-grupo">
+        <div class="card-h"><h2 class="card-t">Distribuição de empresas por ano e grupo de atividade criativa</h2></div>
+        <p class="card-n">Participação de cada grupo no total de empresas em 31/12 de cada ano (%), de 2014 a 2025. Passe o cursor para ver os números.</p>
+        <div class="chart tall" id="graf-emp-ano-grupo" data-draw="emp-ano-grupo" data-source="empresas_ano" role="img" aria-label="Participação dos grupos criativos por ano"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="empresas_ano" data-source="empresas_ano"></div>
+      </div>
+      <div class="card" id="card-emp-ano">
+        <div class="card-h"><h2 class="card-t">Total de empresas, criadas e fechadas por ano</h2></div>
+        <p class="card-n">Total em 31/12, variação anual, empresas criadas, fechadas (baixa formal), outras saídas (inaptas, suspensas e nulas) e média mensal de criadas (total ÷ 12).</p>
+        <div class="tbl-wrap" style="max-height:none">
+          <table data-source="empresas_ano" data-row-key="cod,ano">
+            <caption class="sr">Empresas criativas por ano</caption>
+            <thead><tr><th data-field="ano">Ano</th><th class="n" data-field="estoque">Total</th><th class="n" data-field="var_pct">Variação</th><th class="n" data-field="criadas">Criadas</th><th class="n" data-field="fechadas">Fechadas</th><th class="n" data-field="outras_saidas">Outras saídas</th><th class="n">Média mensal</th></tr></thead>
+            <tbody data-draw="emp-ano" data-source="empresas_ano"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-emp-mes">
+      <div class="card-h"><h2 class="card-t">Geração mensal de empresas da economia criativa</h2></div>
+      <p class="card-n">Empresas criativas abertas em cada mês, pela data de início de atividade. Cores mais fortes indicam mais aberturas dentro do período mostrado.</p>
+      <div class="tbl-wrap" style="max-height:none">
+        <table class="heat" data-source="empresas_ano" data-row-key="cod,ano">
+          <caption class="sr">Empresas criativas abertas por mês</caption>
+          <thead><tr><th data-field="ano">Ano</th><th class="n" data-field="m01">jan</th><th class="n" data-field="m02">fev</th><th class="n" data-field="m03">mar</th><th class="n" data-field="m04">abr</th><th class="n" data-field="m05">mai</th><th class="n" data-field="m06">jun</th><th class="n" data-field="m07">jul</th><th class="n" data-field="m08">ago</th><th class="n" data-field="m09">set</th><th class="n" data-field="m10">out</th><th class="n" data-field="m11">nov</th><th class="n" data-field="m12">dez</th><th class="n" data-field="criadas">Ano</th></tr></thead>
+          <tbody data-draw="emp-mes" data-source="empresas_ano"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid wide">
+      <details class="conferir" style="margin:0"><summary>Para quem quer conferir <span class="q">· ponte entre as bases: do registro na Receita à atividade no IBGE</span></summary>
+      <div class="card" id="card-emp-ponte">
+        <div class="card-h"><h2 class="card-t">Ponte entre as bases: do registro à atividade</h2></div>
+        <p class="card-n">Do número mais amplo ao mais restrito, no território selecionado: perímetro do Panorama, recorte FIRJAN do painel, o mesmo recorte sem MEI e as unidades com sinal de atividade no Cadastro Central de Empresas do IBGE (2024), que é a base dos demais quadros desta página.</p>
+        <div class="chart" style="min-height:9rem" id="graf-emp-ponte" data-draw="emp-ponte" data-source="empresas_resumo" role="img" aria-label="Ponte entre Receita Federal e IBGE"></div>
+        <p class="card-n" data-draw="emp-ponte-txt" data-source="empresas_resumo"></p>
+      </div>
+      </details>
+      <div class="card" id="card-emp-mort">
+        <div class="card-h"><h2 class="card-t">Estado de São Paulo: mortalidade das empresas criativas por porte</h2></div>
+        <p class="card-n">% das empresas abertas que não estavam mais ativas em 31/12/2025, em até 2 anos e em até 5 anos. Quadro do Estado, igual para qualquer território selecionado.</p>
+        <div class="chart" style="min-height:12rem" id="graf-emp-mort" data-draw="emp-mort" data-source="empresas_mortalidade_porte" role="img" aria-label="Mortalidade das empresas criativas por porte"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="empresas_mortalidade_porte" data-source="empresas_mortalidade_porte"></div>
+      </div>
+    </div>
+    <details class="conferir"><summary>Para quem quer conferir <span class="q">· conferência com o Panorama publicado (Seade) e sobreposição dos perímetros</span></summary>
+    <div class="card" id="card-emp-ref">
+      <div class="card-h"><h2 class="card-t">Estado de São Paulo: conferência com o Panorama publicado</h2></div>
+      <p class="card-n">Números lidos no painel da Secretaria e da Fundação Seade (atualização de 14/10/2026) e os mesmos indicadores recalculados aqui. As diferenças são mostradas, não corrigidas.</p>
+      <div class="tbl-wrap" style="max-height:none">
+        <table data-source="empresas_ref_panorama" data-row-key="indicador">
+          <caption class="sr">Conferência com o Panorama</caption>
+          <thead><tr><th data-field="indicador">Indicador</th><th class="n" data-field="panorama">Panorama (Seade)</th><th class="n" data-field="painel">Este painel</th><th class="n" data-field="dif_pct">Diferença</th><th data-field="nota">Observação</th></tr></thead>
+          <tbody data-draw="emp-ref" data-source="empresas_ref_panorama"></tbody>
+        </table>
+      </div>
+      <h3 class="card-t" style="font-size:var(--cds-font-size-body);margin-top:var(--cds-gap-md)">Quanto do perímetro do Panorama coincide com os outros critérios do painel</h3>
+      <div class="chart" style="min-height:8rem" id="graf-emp-per" data-draw="emp-per" data-source="empresas_perimetros" role="img" aria-label="Sobreposição dos perímetros"></div>
+    </div>
+    </details>
+    <h2 class="sec-h" id="gastos">Gasto público com cultura</h2>
+    <p class="hint">Despesa empenhada na função 13 (Cultura) dos balanços anuais (Siconfi/DCA). Os cartões trazem 2024 em valores correntes; a série histórica cobre 2014–2024 em reais de 2024 (IPCA). Por habitante, com a população do mesmo ano. O Estado mostra prefeituras e Governo do Estado separados.</p>
+    <div class="kpis">
+      <div class="tile"><div class="lab">Gasto das prefeituras com cultura (R$, 2024)</div><div class="v" data-draw="kv" data-source="territorios" data-k="gc_mun_2024" data-f="brlc">—</div><div class="s">2022–2024: <span data-draw="kv" data-source="territorios" data-k="gc_mun_var_22_24" data-f="sig">—</span></div></div>
+      <div class="tile"><div class="lab">Por habitante (R$, 2024)</div><div class="v" data-draw="kv" data-source="territorios" data-k="gc_mun_pc_2024" data-f="brl2">—</div><div class="s"><span class="vs-sp"><span class="ref-nome" data-draw="ref-nome" data-source="territorios" data-pref="1">—</span>: <span data-draw="kvr" data-source="territorios" data-k="gc_mun_pc_2024" data-f="brl2" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">Participação no orçamento (%, 2024)<button class="help" type="button" aria-expanded="false" aria-controls="h-gco" aria-label="Ajuda: participação">?</button></div>
+        <p class="helptext" id="h-gco" hidden>Despesa em cultura ÷ despesa total (exceto intraorçamentária) × 100. 2023 e 2024 incluem a execução dos repasses da Lei Paulo Gustavo e da Política Nacional Aldir Blanc, o que eleva a série.</p>
+        <div class="v" data-draw="kv" data-source="territorios" data-k="gc_mun_pct_2024" data-f="pct2">—</div><div class="s"><span class="vs-sp"><span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span> (prefeituras): <span data-draw="kvr" data-source="territorios" data-k="gc_mun_pct_2024" data-f="pct2" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">Governo do Estado com cultura (R$, 2024)</div><div class="v" data-draw="kv" data-source="territorios" data-k="gc_estado_2024" data-f="brlc" data-cod="35">—</div><div class="s"><span>Por habitante: <span data-draw="kv" data-source="territorios" data-k="gc_estado_pc_2024" data-f="brl2" data-cod="35">—</span></span></div></div>
+    </div>
+    <p class="sintese" data-draw="bs-gasto" data-source="territorios">—</p>
+    <div class="grid wide">
+      <div class="card" id="card-gasto-serie">
+        <div class="card-h"><h2 class="card-t"><span class="achado" data-draw="tt-gasto" data-source="gasto_hist"></span><span class="kicker">Gasto com cultura por habitante</span></h2><button class="help" type="button" aria-expanded="false" aria-controls="h-ghist" aria-label="Ajuda: série histórica do gasto">?</button></div>
+        <p class="card-n">Quanto as prefeituras do território (e, no Estado, também o Governo do Estado) empenharam em cultura por habitante a cada ano, de 2014 a 2024, em reais de 2024: os valores de cada ano foram corrigidos pela inflação (IPCA) para que a evolução reflita esforço real, não variação de preços. As linhas tracejadas marcam as políticas federais que repassaram recursos aos municípios.</p>
+        <p class="helptext" id="h-ghist" hidden>Fonte: Declaração de Contas Anuais (Siconfi, Tesouro Nacional), Anexo I-E, despesa empenhada na função 13 – Cultura, 2014 a 2024. Correção monetária: IPCA médio de cada ano, base 2024. População: estimativas do IBGE de 2014 a 2021 ajustadas à contagem do Censo 2022 (a diferença entre a estimativa projetada e o Censo é distribuída linearmente desde 2010, porque as estimativas anteriores superestimavam a população de muitos municípios), Censo 2022, média 2022–2024 em 2023 e estimativa 2024. Em regiões e no Estado, o valor por habitante considera só os municípios que entregaram o balanço no ano, divididos pela população desses mesmos municípios; anos com balanços de menos de 95% da população aparecem com ponto vazado. Município sem balanço no ano fica sem ponto (ausência de dado, não gasto zero). Cobertura: de 2017 a 2024 praticamente todos os 645 municípios entregaram o balanço; em 2014, 2015 e 2016, entre 7% e 9% não entregaram (municípios pequenos, entre 0,7% e 2,4% da população paulista), por isso o Estado e as regiões são calculados só sobre quem declarou, sem imputar valores. Participação no orçamento: só existe a partir de 2017, porque até 2016 o Siconfi não traz a linha de despesa total exceto intraorçamentária usada no denominador; o gasto por habitante não é afetado. Leitura dos picos: 2020–2021, Lei Aldir Blanc emergencial; 2023, Lei Paulo Gustavo; 2024, Política Nacional Aldir Blanc. Parte do gasto desses anos é transferência federal executada pelo município: não some com os cartões de PNAB e Rouanet. Valores em reais correntes aparecem na dica de cada ponto.</p>
+        <p class="sintese" data-draw="bs-ghist" data-source="gasto_hist">—</p>
+        <div class="chart" id="graf-gasto-serie" data-draw="gasto-hist" data-source="gasto_hist" role="img" aria-label="Gasto com cultura por habitante, 2014 a 2024"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="gasto_hist" data-source="gasto_hist"></div>
+      </div>
+      <div class="card" id="card-gasto-sub">
+        <div class="card-h"><h2 class="card-t">Para onde vai o gasto com cultura (% por subfunção, 2024)</h2><button class="help" type="button" aria-expanded="false" aria-controls="h-gsub" aria-label="Ajuda: subfunções">?</button></div>
+        <p class="card-n">Prefeituras do território. Turismo aparece como referência para cadeias de serviços e turismo.</p>
+        <p class="helptext" id="h-gsub" hidden>Difusão cultural: eventos, programação, fomento a artistas. Patrimônio: museus, bens tombados, arquivos. Outras: sobretudo administração geral da secretaria. Como no eixo 3 do Observatório Itaú Cultural, a fonte é a classificação funcional do gasto.</p>
+        <div class="chart" id="graf-gasto-sub" data-draw="gasto-sub" data-source="gastocult" role="img" aria-label="Gasto por subfunção"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="gastocult" data-source="gastocult"></div>
+      </div>
+    </div>
+
+    <h2 class="sec-h" id="comex">Comércio internacional de bens criativos</h2>
+    <p class="hint">Exportações e importações de 45 posições do Sistema Harmonizado associadas a bens criativos (UNCTAD e eixo 4 do Observatório Itaú Cultural), em US$ FOB, 2023–2025 (MDIC, Comex Stat).</p>
+    <div class="kpis">
+      <div class="tile"><div class="lab">Exportações de bens criativos (US$, 2025)</div><div class="v" data-draw="kv" data-source="territorios" data-k="cx_export_cri" data-f="usd">—</div><div class="s"><span data-draw="kv" data-source="territorios" data-k="cx_part_export_pct" data-f="pct2">—</span> das exportações do território<span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="cx_part_export_pct" data-f="pct2" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">Importações de bens criativos (US$, 2025)</div><div class="v" data-draw="kv" data-source="territorios" data-k="cx_import_cri" data-f="usd">—</div><div class="s">Saldo: <span data-draw="kv" data-source="territorios" data-k="cx_saldo_cri" data-f="usd">—</span></div></div>
+    </div>
+    <p class="sintese" data-draw="bs-comex" data-source="territorios">—</p>
+    <div class="grid wide">
+      <div class="card" id="card-comex-serie">
+        <div class="card-h"><h2 class="card-t">Exportações e importações de bens criativos (US$, 2023–2025)</h2><button class="help" type="button" aria-expanded="false" aria-controls="h-cx" aria-label="Ajuda: comércio">?</button></div>
+        <p class="card-n">Para municípios, o Comex Stat registra o domicílio fiscal da empresa, não o local de produção.</p>
+        <p class="helptext" id="h-cx" hidden>Correções: no Estado, a análise desce a 8 dígitos (NCM) e exclui itens que não são bens criativos dentro das posições: assentos de aeronaves e automóveis, cartões e memórias, óculos de grau e de segurança, focos cirúrgicos, partes de móveis e luminárias, máquinas de jogos a moedas. Nos municípios, só há dado por posição (SH4): excluem-se 8523, 9004 e 9401, e as posições 9403 e 9405 são ajustadas pela fração criativa estadual. Por isso a soma dos municípios difere do total do Estado.</p>
+        <div class="chart" id="graf-comex-serie" data-draw="comex-serie" data-source="comex" role="img" aria-label="Comércio de bens criativos por ano"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="comex" data-source="comex"></div>
+      </div>
+      <div class="card" id="card-comex-grupos">
+        <div class="card-h"><h2 class="card-t"><span class="achado" data-draw="tt-cxg" data-source="comex_grupos"></span><span class="kicker">Por grupo de produtos (US$, 2025)</span></h2></div>
+        <p class="card-n">Grupos inspirados na classificação de bens criativos da UNCTAD.</p>
+        <p class="sintese" data-draw="bs-cxg" data-source="comex_grupos">—</p>
+        <div class="chart tall" id="graf-comex-grupos" data-draw="comex-grupos" data-source="comex_grupos" role="img" aria-label="Comércio por grupo de produtos"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="comex_grupos" data-source="comex_grupos"></div>
+      </div>
+      <div class="card" id="card-comex-blocos">
+        <div class="card-h"><h2 class="card-t">Estado de SP: parceiros por região do mundo (US$, 2025)</h2></div>
+        <p class="card-n">Sempre para o Estado inteiro.</p>
+        <div class="chart" id="graf-comex-blocos" data-draw="comex-blocos" data-source="comex_blocos" role="img" aria-label="Comércio por região do mundo"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="comex_blocos" data-source="comex_blocos"></div>
+      </div>
+      <div class="card" id="card-comex-blocos-mun">
+        <div class="card-h"><h2 class="card-t"><span data-draw="nome-t" data-source="territorios">—</span>: parceiros por região do mundo (US$, 2025)</h2><button class="help" type="button" aria-expanded="false" aria-controls="h-cxbm" aria-label="Ajuda: parceiros do território">?</button></div>
+        <p class="card-n">Para onde vendem e de onde compram bens criativos as empresas com domicílio fiscal no município ou região escolhidos, com a participação de cada região do mundo no total do território.</p>
+        <p class="helptext" id="h-cxbm" hidden>Comex Stat por município e bloco econômico, posição a posição (SH4), com o mesmo recorte do painel municipal: sem 8523, 9004 e 9401, e com 9403 e 9405 ajustadas pela fração criativa estadual. Usamos só as oito regiões continentais, que não se sobrepõem (UE e Mercosul ficam de fora para não contar duas vezes); a soma das regiões reproduz exatamente o total do território. Atenção: o município é o do domicílio fiscal da empresa exportadora ou importadora, e valores pequenos podem refletir uma única operação.</p>
+        <div class="chart" id="graf-comex-blocos-mun" data-draw="comex-blocos-mun" data-source="comex_blocos_mun" role="img" aria-label="Comércio do território por região do mundo"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="comex_blocos_mun" data-source="comex_blocos_mun"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="educacao" role="tabpanel" aria-label="Dados Educacionais" hidden>
+    <details class="siglas"><summary>Siglas usadas nesta aba</summary><dl>
+      <dt>IDEB</dt><dd>Índice de Desenvolvimento da Educação Básica (INEP), de 0 a 10: aprendizado e aprovação.</dd>
+      <dt>INEP</dt><dd>Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira.</dd>
+      <dt>Saeb</dt><dd>Sistema de Avaliação da Educação Básica: as provas que compõem o IDEB.</dd>
+      <dt>AFD</dt><dd>Adequação da Formação Docente: professor com licenciatura na área em que leciona.</dd>
+      <dt>IFDM</dt><dd>Índice FIRJAN de Desenvolvimento Municipal.</dd>
+    </dl></details>
+    <p class="hint">IDEB da rede pública (no Estado, ensino médio da rede estadual). Fluxo, turmas, docentes, matrículas e infraestrutura: Censo Escolar 2024 (INEP).</p>
+    <div class="kpis">
+      <div class="tile"><div class="lab">IDEB anos iniciais (2023)</div><div class="v" data-draw="kvn" data-source="territorios" data-k="ideb_ai" data-f="d1">—</div><div class="s"><span class="vs-sp"><span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="ideb_ai" data-f="d1" data-cod="35">—</span> · </span>2021: <span data-draw="kv" data-source="territorios" data-k="ideb21_ai" data-f="d1">—</span> · meta <span data-draw="kv" data-source="territorios" data-k="meta21_ai" data-f="d1">—</span> · <span data-draw="kv" data-source="territorios" data-k="meta21_ok_ai" data-f="badge">—</span></div></div>
+      <div class="tile"><div class="lab">IDEB anos finais (2023)</div><div class="v" data-draw="kvn" data-source="territorios" data-k="ideb_af" data-f="d1">—</div><div class="s"><span class="vs-sp"><span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="ideb_af" data-f="d1" data-cod="35">—</span> · </span>2021: <span data-draw="kv" data-source="territorios" data-k="ideb21_af" data-f="d1">—</span> · meta <span data-draw="kv" data-source="territorios" data-k="meta21_af" data-f="d1">—</span> · <span data-draw="kv" data-source="territorios" data-k="meta21_ok_af" data-f="badge">—</span></div></div>
+      <div class="tile"><div class="lab">IDEB ensino médio (2023)</div><div class="v" data-draw="kvn" data-source="territorios" data-k="ideb_em" data-f="d1">—</div><div class="s"><span class="vs-sp"><span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="ideb_em" data-f="d1" data-cod="35">—</span> · </span>2021: <span data-draw="kv" data-source="territorios" data-k="ideb21_em" data-f="d1">—</span> · meta <span data-draw="kv" data-source="territorios" data-k="meta21_em" data-f="d1">—</span> · <span data-draw="kv" data-source="territorios" data-k="meta21_ok_em" data-f="badge">—</span></div></div>
+      <div class="tile"><div class="lab">Matrículas na educação básica (2024)</div><div class="v" data-draw="kv" data-source="territorios" data-k="matriculas_2024" data-f="int">—</div><div class="s">em <span data-draw="kv" data-source="territorios" data-k="escolas_2024" data-f="int">—</span> escolas em atividade</div></div>
+      <div class="tile"><div class="lab">IFDM Educação (ano-base 2023)</div><div class="v" data-draw="kvn" data-source="territorios" data-k="ifdm_educacao_2023" data-f="d3">—</div><div class="s">Referência comparativa FIRJAN (0 a 1)</div></div>
+    </div>
+    <p class="sintese" data-draw="bs-edu" data-source="territorios">—</p>
+    <p class="hint" data-show-nivel="Região intermediária|Região imediata|GO Senac|Unidade Senac" hidden>Nas regiões, fluxo, turmas e docentes são médias ponderadas pelas matrículas dos municípios; o IDEB aparece ao escolher um município.</p>
+    <div class="grid wide">
+      <div class="card" id="card-ideb">
+        <div class="card-h"><h2 class="card-t">IDEB por etapa e metas (0 a 10, 2015–2023)</h2><button class="help" type="button" aria-expanded="false" aria-controls="h-idebs" aria-label="Ajuda: IDEB série">?</button></div>
+        <p class="card-n">Linhas cheias: IDEB observado. Tracejadas: metas oficiais (até 2021).</p>
+        <p class="helptext" id="h-idebs" hidden>2021 foi afetado pela pandemia (aprovação automática em muitas redes). Pontos ausentes indicam que o município não teve IDEB divulgado naquela etapa (poucos alunos no Saeb ou sem oferta pública).</p>
+        <div class="chart" id="graf-ideb" data-draw="ideb" data-source="ideb" role="img" aria-label="Série do IDEB"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="ideb" data-source="ideb"></div>
+      </div>
+      <div class="card" id="card-fluxo">
+        <div class="card-h"><h2 class="card-t">Fluxo escolar, turmas e docentes (2024)</h2><button class="help" type="button" aria-expanded="false" aria-controls="h-fluxo" aria-label="Ajuda: fluxo">?</button></div>
+        <p class="card-n">Todas as redes. Taxas em % das matrículas de cada etapa.</p>
+        <p class="helptext" id="h-fluxo" hidden>Aprovação, reprovação e abandono: Indicadores de Rendimento (INEP). Alunos por turma: média de alunos por turma. Formação adequada: % de docentes do Grupo 1 do indicador AFD (licenciatura na mesma área da disciplina que lecionam).</p>
+        <div class="tbl-wrap">
+          <table data-source="educacao" data-row-key="cod,etapa">
+            <caption class="sr">Indicadores educacionais por etapa</caption>
+            <thead><tr><th data-field="etapa">Etapa</th><th class="n" data-field="matriculas">Matrículas</th><th class="n" data-field="aprovacao">Aprovação</th><th class="n" data-field="reprovacao">Reprovação</th><th class="n" data-field="abandono">Abandono</th><th class="n" data-field="alunos_turma">Alunos/turma</th><th class="n" data-field="docentes_formacao_adequada_pct">Formação adequada</th></tr></thead>
+            <tbody data-draw="fluxo" data-source="educacao"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" id="card-infra">
+        <div class="card-h"><h2 class="card-t"><span class="achado" data-draw="tt-infra" data-source="infra"></span><span class="kicker">Infraestrutura das escolas públicas (%, 2024)</span></h2><button class="help" type="button" aria-expanded="false" aria-controls="h-infra" aria-label="Ajuda: infraestrutura">?</button></div>
+        <p class="card-n">% das escolas públicas em atividade que têm cada espaço ou recurso: território selecionado (azul) e referência escolhida em “Comparar com” (laranja; o Estado, se nada for escolhido). O ◆ marca os espaços ligados às artes.</p>
+        <p class="helptext" id="h-infra" hidden>Microdados do Censo Escolar 2024 (INEP), variáveis IN_*. Ateliê de artes, sala de música, estúdio de dança e auditório conectam a escola à economia criativa local.</p>
+        <p class="sintese" data-draw="bs-infra" data-source="infra">—</p>
+        <div class="chart tall" id="graf-infra" data-draw="infra" data-source="infra" role="img" aria-label="Infraestrutura escolar"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="infra" data-source="infra"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="territorio" role="tabpanel" aria-label="Dados Territoriais" hidden>
+    <nav class="subnav" aria-label="Seções desta aba"><span>Ir para:</span><button type="button" data-ir="terr-topo">Território</button><button type="button" data-ir="idpec">Potencial (IDPEC-SP)</button><button type="button" data-ir="card-corr">O que explica a concentração</button><button type="button" data-ir="card-gov">Governança cultural</button><button type="button" data-ir="card-pop">População e economia</button><button type="button" data-ir="card-municipios">Municípios</button></nav>
+    <details class="siglas"><summary>Siglas usadas nesta aba</summary><dl>
+      <dt>IDPEC-SP</dt><dd>Índice de Desenvolvimento Potencial da Economia Criativa, adaptado do índice da ESPM para os 645 municípios paulistas.</dd>
+      <dt>QL</dt><dd>Quociente locacional: concentração do território comparada à do Estado (1 = igual ao Estado).</dd>
+      <dt>IFDM</dt><dd>Índice FIRJAN de Desenvolvimento Municipal: Educação, Saúde e Emprego &amp; Renda.</dd>
+      <dt>SNC</dt><dd>Sistema Nacional de Cultura (Ministério da Cultura).</dd>
+      <dt>MUNIC</dt><dd>Pesquisa de Informações Básicas Municipais do IBGE.</dd>
+      <dt>REGIC</dt><dd>Regiões de Influência das Cidades (IBGE), usada para medir o acesso a aeroportos.</dd>
+      <dt>PIB</dt><dd>Produto Interno Bruto: o valor de tudo o que é produzido no território.</dd>
+    </dl></details>
+    <div class="kpis" id="terr-topo">
+      <div class="tile"><div class="lab">População (Censo 2022, hab.)</div><div class="v" data-draw="kv" data-source="territorios" data-k="pop_censo" data-f="int">—</div><div class="s">Estimativa 2025: <span data-draw="kv" data-source="territorios" data-k="pop_2025" data-f="int">—</span></div></div>
+      <div class="tile"><div class="lab">Área (km²)</div><div class="v" data-draw="kv" data-source="territorios" data-k="area_km2" data-f="d1">—</div><div class="s">Densidade: <span data-draw="kv" data-source="territorios" data-k="densidade" data-f="d1">—</span> hab./km²<span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="densidade" data-f="d1" data-cod="35">—</span></span></div></div>
+      <div class="tile" id="tile-pib"><div class="lab">PIB (R$, 2023)</div><div class="v" data-draw="kv" data-source="territorios" data-k="pib_2023_mil" data-f="brlmil">—</div><div class="s">Per capita: <span data-draw="kv" data-source="territorios" data-k="pib_pc_2023" data-f="brl">—</span><span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="pib_pc_2023" data-f="brl" data-cod="35">—</span></span></div></div>
+      <div class="tile" id="tile-pibcri"><div class="lab">PIB criativo (R$, 2023, estimativa)<button class="help" type="button" aria-expanded="false" aria-controls="h-pibcri" aria-label="Ajuda: PIB criativo">?</button></div>
+        <p class="helptext" id="h-pibcri" hidden>Estimativa pelo método da participação salarial: PIB 2023 × (massa salarial criativa 2023 ÷ massa salarial total 2023), ambos do IBGE no mesmo ano. Mede o valor gerado pelas 51 classes CNAE criativas; a FIRJAN, que mede por ocupações, chega a percentuais menores.</p>
+        <div class="v" data-draw="kv" data-source="territorios" data-k="pib_criativo_2023_mil" data-f="brlmil">—</div><div class="s"><span data-draw="kv" data-source="territorios" data-k="pib_criativo_part_pct" data-f="pct2">—</span> do PIB do território<span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="pib_criativo_part_pct" data-f="pct2" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">Porte populacional (2022)</div><div class="v" data-draw="kvn" data-source="territorios" data-k="porte" data-f="porte">—</div><div class="s">Faixas do Censo 2022, para comparar municípios de tamanho parecido</div></div>
+      <div class="tile"><div class="lab">IFDM | Emprego &amp; Renda (2023)</div><div class="v" data-draw="kvn" data-source="territorios" data-k="ifdm_emprego_renda_2023" data-f="d3">—</div><div class="s">IFDM Saúde: <span data-draw="kv" data-source="territorios" data-k="ifdm_saude_2023" data-f="d3">—</span></div></div>
+    </div>
+    <h2 class="sec-h" id="idpec">Índice de Desenvolvimento Potencial da Economia Criativa (IDPEC-SP)</h2>
+    <p class="hint">Adaptação municipal do IDPEC da ESPM: 9 indicadores em 3 dimensões, cada um convertido para 0 a 100 entre os 645 municípios paulistas. Dimensões e índice são médias simples (pesos iguais). Quanto maior, maior o potencial do território para desenvolver a economia criativa.</p>
+    <div class="kpis">
+      <div class="tile idpec-hero"><div class="lab"><span><abbr title="Índice de Desenvolvimento Potencial da Economia Criativa, adaptado do índice da ESPM para os municípios paulistas">IDPEC-SP</abbr> (0 a 100)</span><button class="help" type="button" aria-expanded="false" aria-controls="h-idpec" aria-label="Ajuda: IDPEC">?</button></div>
+        <p class="helptext" id="h-idpec" hidden>Média das três dimensões. A faixa compara com os demais municípios: cada faixa reúne um quinto dos 645 municípios. Para regiões, GOs e unidades Senac e para o Estado, os indicadores são recalculados com as somas dos municípios e lidos na mesma escala.</p>
+        <div class="v" data-draw="kv" data-source="territorios" data-k="idpec" data-f="d1">—</div><div class="s">Faixa: <span data-draw="kv" data-source="territorios" data-k="idpec_faixa" data-f="text">—</span><span class="vs-est"> · posição: <span data-draw="kv" data-source="territorios" data-k="idpec_rank" data-f="ord">—</span></span></div></div>
+      <div class="tile"><div class="lab">1. Capacidades humanas</div><div class="v" data-draw="kv" data-source="territorios" data-k="d1_capacidades_humanas" data-f="d1">—</div><div class="s">Escolaridade, qualidade da educação básica e investimento em educação<span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="d1_capacidades_humanas" data-f="d1" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">2. Atratividade e conectividade espacial</div><div class="v" data-draw="kv" data-source="territorios" data-k="d2_atratividade_conectividade" data-f="d1">—</div><div class="s">Segurança, internet fixa e acesso a aeroportos<span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="d2_atratividade_conectividade" data-f="d1" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab">3. Ambiente cultural e empreendedorismo criativo</div><div class="v" data-draw="kv" data-source="territorios" data-k="d3_ambiente_cultural_empreend" data-f="d1">—</div><div class="s">Investimento em cultura, criação de empresas e governança cultural<span class="vs-sp"> · <span class="ref-nome" data-draw="ref-nome" data-source="territorios">—</span>: <span data-draw="kvr" data-source="territorios" data-k="d3_ambiente_cultural_empreend" data-f="d1" data-cod="35">—</span></span></div></div>
+      <div class="tile"><div class="lab"><span>Concentração criativa: quociente locacional (<abbr title="Quociente locacional: concentração do território comparada à do Estado; 1 = igual ao Estado">QL</abbr>, 2024)</span><button class="help" type="button" aria-expanded="false" aria-controls="h-ql" aria-label="Ajuda: quociente locacional">?</button></div>
+        <p class="helptext" id="h-ql" hidden>Participação criativa no emprego do território ÷ participação criativa no emprego do Estado. Acima de 1, o território é mais especializado em economia criativa que a média paulista. É a variável que o IDPEC procura explicar, como na metodologia da ESPM.</p>
+        <div class="v" data-draw="kv" data-source="territorios" data-k="ql_criativo_2024" data-f="d2">—</div><div class="s">1,00 = mesma concentração do Estado</div></div>
+    </div>
+    <p class="sintese" data-draw="bs-idpec" data-source="territorios">—</p>
+    <div class="grid wide">
+      <div class="card" id="card-idpec-ind">
+        <div class="card-h"><h2 class="card-t"><span class="achado" data-draw="tt-idpec" data-source="territorios"></span><span class="kicker">Os 9 indicadores do IDPEC-SP (pontuação de 0 a 100)</span></h2><button class="help" type="button" aria-expanded="false" aria-controls="h-idpec-ind" aria-label="Ajuda: indicadores">?</button></div>
+        <p class="card-n">Pontuação do território em cada indicador. Com um território selecionado, a barra laranja mostra a referência escolhida em “Comparar com” (o Estado, se nada for escolhido).</p>
+        <p class="helptext" id="h-idpec-ind" hidden>0 = valor dos 2% municípios com pior resultado; 100 = valor dos 2% com melhor resultado (os extremos são cortados para que um único município atípico não distorça a escala). Em mortes violentas, a escala é invertida: menos mortes, mais pontos.</p>
+        <div class="chart tall" id="graf-idpec-ind" data-draw="idpec-barras" data-source="idpec" role="img" aria-label="Pontuação nos indicadores do IDPEC-SP"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="idpec" data-source="idpec"></div>
+      </div>
+      <div class="card" id="card-idpec-disp">
+        <div class="card-h"><h2 class="card-t">IDPEC-SP e concentração criativa nos municípios</h2><button class="help" type="button" aria-expanded="false" aria-controls="h-idpec-disp" aria-label="Ajuda: dispersão">?</button></div>
+        <p class="card-n">Cada ponto é um município. Correlação de Spearman entre o IDPEC-SP e o quociente locacional criativo: <b data-draw="corr-idpec" data-source="correlacao">—</b> (0 = nenhuma relação; 1 = relação perfeita). Clique em um ponto para selecionar.</p>
+        <p class="helptext" id="h-idpec-disp" hidden>O eixo vertical usa escala comprimida para mostrar ao mesmo tempo municípios com pouca e com muita concentração criativa. Municípios acima da linha tracejada são mais especializados em economia criativa que a média do Estado.</p>
+        <div class="chart" id="graf-idpec-disp" data-draw="idpec-disp" data-source="idpec" role="img" aria-label="Dispersão entre IDPEC-SP e quociente locacional criativo"></div>
+      </div>
+    </div>
+    <details class="conferir"><summary>Para quem quer conferir <span class="q">· valor original, pontuação, fonte e ajuste de cada indicador do IDPEC-SP</span></summary>
+    <div class="card" id="card-idpec-tab">
+      <div class="card-h"><h2 class="card-t">Indicadores, valores e fontes</h2></div>
+      <p class="card-n">Valor original de cada indicador no território selecionado e a pontuação usada no índice.</p>
+      <div class="tbl-wrap" style="max-height:none">
+        <table>
+          <caption class="sr">Indicadores do IDPEC-SP</caption>
+          <thead><tr><th>Dimensão</th><th>Indicador (unidade)</th><th class="n">Valor</th><th class="n">Pontuação (0–100)</th><th>Fonte e ano</th><th>Ajuste aplicado</th></tr></thead>
+          <tbody>
+            <tr><td>Capacidades humanas</td><td>Adultos de 25 anos ou mais com ensino superior completo (%)</td><td class="n"><span data-draw="ik" data-source="idpec" data-k="h1_superior_pct" data-f="pct1">—</span></td><td class="n"><span data-draw="ik" data-source="idpec" data-k="n_h1_superior_pct" data-f="d1">—</span></td><td>IBGE, Censo 2022 (SIDRA 10061)</td><td>ESPM usa PNAD, sem recorte municipal; aqui, Censo</td></tr>
+            <tr><td>Capacidades humanas</td><td>IDEB do ensino médio, rede pública (0 a 10)</td><td class="n"><span data-draw="ik" data-source="idpec" data-k="h2_ideb" data-f="d1">—</span></td><td class="n"><span data-draw="ik" data-source="idpec" data-k="n_h2_ideb" data-f="d1">—</span></td><td>INEP, 2023</td><td>Sem IDEB do ensino médio, usa anos finais (36 municípios)</td></tr>
+            <tr><td>Capacidades humanas</td><td>Gasto municipal em educação por aluno da rede municipal (mediana do porte = 100)</td><td class="n"><span data-draw="ik" data-source="idpec" data-k="h3_gasto_educ_rel_porte" data-f="d1">—</span></td><td class="n"><span data-draw="ik" data-source="idpec" data-k="n_h3_gasto_educ_rel_porte" data-f="d1">—</span></td><td>Tesouro Nacional, Siconfi/DCA 2024; INEP, Censo Escolar 2024</td><td>Por aluno e comparado a municípios do mesmo porte, para não favorecer cidades pequenas</td></tr>
+            <tr><td>Atratividade e conectividade</td><td>Mortes violentas por 100 mil hab., média 2021–2023 (menor é melhor)</td><td class="n"><span data-draw="ik" data-source="idpec" data-k="a1_mortes_viol_100mil" data-f="d1">—</span></td><td class="n"><span data-draw="ik" data-source="idpec" data-k="n_a1_mortes_viol_100mil" data-f="d1">—</span></td><td>DATASUS/SIM: agressões, intenção indeterminada e intervenções legais</td><td>Média de 3 anos para estabilizar municípios pequenos; escala invertida</td></tr>
+            <tr><td>Atratividade e conectividade</td><td>Acessos de banda larga fixa por 100 habitantes</td><td class="n"><span data-draw="ik" data-source="idpec" data-k="a2_banda_larga_100hab" data-f="d1">—</span></td><td class="n"><span data-draw="ik" data-source="idpec" data-k="n_a2_banda_larga_100hab" data-f="d1">—</span></td><td>ANATEL, setembro de 2026</td><td>Mesmo indicador da ESPM</td></tr>
+            <tr><td>Atratividade e conectividade</td><td>Atração para viagens aéreas (índice REGIC, escala log)</td><td class="n"><span data-draw="ik" data-source="idpec" data-k="a3_conect_aerea_log" data-f="d1">—</span></td><td class="n"><span data-draw="ik" data-source="idpec" data-k="n_a3_conect_aerea_log" data-f="d1">—</span></td><td>IBGE, REGIC 2018 (VAR64)</td><td>Substitui passageiros aéreos: mede o acesso de cada cidade a aeroportos</td></tr>
+            <tr><td>Ambiente cultural e empreendedorismo</td><td>Gasto municipal em cultura por habitante (mediana do porte = 100)</td><td class="n"><span data-draw="ik" data-source="idpec" data-k="c1_gasto_cult_rel_porte" data-f="d1">—</span></td><td class="n"><span data-draw="ik" data-source="idpec" data-k="n_c1_gasto_cult_rel_porte" data-f="d1">—</span></td><td>Tesouro Nacional, Siconfi/DCA 2022–2024 (função 13)</td><td>Média de 3 anos (suaviza o pico da Lei Paulo Gustavo) e comparado a municípios do mesmo porte</td></tr>
+            <tr><td>Ambiente cultural e empreendedorismo</td><td>Crescimento líquido dos estabelecimentos, 2022–2024 (%)</td><td class="n"><span data-draw="ik" data-source="idpec" data-k="c2_cresc_estab_22_24_pct" data-f="d1">—</span></td><td class="n"><span data-draw="ik" data-source="idpec" data-k="n_c2_cresc_estab_22_24_pct" data-f="d1">—</span></td><td>IBGE, CEMPRE (nova série)</td><td>Taxa sobre o estoque de empresas, dentro da mesma série</td></tr>
+            <tr><td>Ambiente cultural e empreendedorismo</td><td>Governança cultural e municipal (0 a 100): média do Sistema Nacional de Cultura e da governança MUNIC 2024</td><td class="n"><span data-draw="ik" data-source="idpec" data-k="c3_governanca_cultural" data-f="d1">—</span></td><td class="n"><span data-draw="ik" data-source="idpec" data-k="n_c3_governanca_cultural" data-f="d1">—</span></td><td>MinC, Sistema Nacional de Cultura (2026); IBGE, MUNIC 2024 e 2018</td><td>Equivale ao Índice de Governança Municipal da ESPM. SNC: 10 componentes (adesão, lei, órgão gestor, conselho, fundo, plano, formação); quando o SNC não comprova e a MUNIC 2018 declara, vale meio ponto. MUNIC: acesso à informação, transparência e controle interno</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="metodo">
+        <summary>Como o índice foi construído e quais distorções foram corrigidas</summary>
+        <ul>
+          <li><b>Base:</b> IDPEC da ESPM (Capitais e DF, 2023), que usa as mesmas três dimensões, normalização mín–máx, pesos iguais e o quociente locacional do emprego criativo como variável a ser explicada.</li>
+          <li><b>Escala:</b> cada indicador é convertido para 0–100 entre os 645 municípios; os 2% de cada ponta são aparados antes da conversão para que valores atípicos não comprimam os demais.</li>
+          <li><b>Efeito de porte:</b> gastos públicos por habitante favorecem municípios muito pequenos; por isso educação é medida por aluno e os dois gastos são comparados com a mediana do mesmo porte populacional.</li>
+          <li><b>Mesmo ano, mesma base:</b> todo indicador por habitante usa a população do próprio ano; criação de empresas usa só a nova série do CEMPRE (2022–2024).</li>
+          <li><b>Dados ausentes:</b> 4 municípios sem balanço de 2024 no Siconfi recebem a mediana do seu porte no gasto em educação; no gasto em cultura entra a média dos anos de 2022–2024 com balanço, como nos demais municípios. 2 municípios sem IDEB recebem a mediana do porte.</li>
+          <li><b>Governança no lugar do fomento:</b> a captação da Lei Rouanet saiu do índice. Ela é resultado de um setor criativo já instalado (proponentes concentrados onde a economia criativa já existe), o que tornaria o índice circular. Em seu lugar entra a governança cultural, que é condição prévia e pode ser construída pelo município. A Rouanet continua no painel como fomento e aparece na tabela de correlações, fora do índice.</li>
+          <li><b>Sub-registro do SNC:</b> a plataforma só marca um componente quando o documento foi enviado e validado. Comparado à MUNIC 2018, o SNC registra conselho em 24% dos municípios e a MUNIC declara 45%. Por isso, componente declarado na MUNIC e não comprovado no SNC vale meio ponto.</li>
+          <li><b>Leitura:</b> o índice é relativo ao Estado de São Paulo e não deve ser comparado diretamente com o IDPEC publicado pela ESPM para capitais.</li>
+        </ul>
+      </details>
+    </div>
+    </details>
+    <div class="card" id="card-corr">
+      <div class="card-h"><h2 class="card-t">O que explica a concentração criativa nos municípios paulistas</h2><button class="help" type="button" aria-expanded="false" aria-controls="h-corr" aria-label="Ajuda: correlações e correções">?</button></div>
+      <p class="card-n">Dois quadros: o Quadro 1 traz apenas a análise do Estado, com os 645 municípios em conjunto, e não muda com os filtros; o Quadro 2 traz apenas os dados do território selecionado nos filtros.</p>
+      <p class="helptext" id="h-corr" hidden>Distorção corrigida (efeito porte): o quociente locacional criativo cresce com o tamanho da cidade (correlação de 0,77 com a população), e o mesmo acontece com vários componentes (banda larga, governança, Rouanet). A correlação simples mistura, portanto, duas coisas: a relação do componente com a economia criativa e o fato de ambos serem maiores em cidades grandes. Por isso, a Análise | Perspectiva para o Estado, no Quadro 1, não se apoia só na correlação simples: considera também a correlação parcial de postos de Spearman, que controla o posto da população do Censo 2022, ρ(xy·z) = (ρxy − ρxz·ρyz) / √[(1 − ρxz²)(1 − ρyz²)], e mostra o que resta da associação entre municípios de tamanho comparável, com intervalo de confiança de 95% pela transformação de Fisher e erro-padrão de Bonett e Wright (2000). Correlação simples → descontado o porte, por componente: <span data-draw="corr-parcial-txt" data-source="correlacao"></span> Escala de leitura usada no painel: |ρ| abaixo de 0,10 desprezível; de 0,10 a 0,29 fraca; de 0,30 a 0,49 moderada; 0,50 ou mais forte. As oportunidades e os desafios apontados para a educação profissional técnica partem dessas regularidades entre municípios; não são efeitos causais e devem ser combinados com o conhecimento do território. Quadro 2, município: uma correlação não existe para um único município; por isso o quadro repete, ao lado de cada componente, a correlação simples do Estado como referência de leitura e mostra (1) a posição do município em cada componente, no Estado e entre os municípios do mesmo porte, e (2) o QL esperado, que é a mediana e os quartis do QL dos 60 municípios mais parecidos em IDPEC-SP e em população (vizinhos mais próximos em postos, sem impor forma linear a uma variável muito assimétrica). Quadro 2, regiões, GOs e unidades: correlações apenas entre os seus municípios, com intervalo de confiança de 95% pela transformação de Fisher e erro-padrão de Bonett e Wright (2000); só a partir de 10 municípios, com alerta abaixo de 30. Limites: são associações transversais, não efeitos causais; o QL com menos de 30 empregos criativos formais é instável; o CEMPRE tem sigilo em municípios pequenos, o que torna o emprego criativo um piso.</p>
+      <h3 class="card-t" id="corr-estado-t" style="font-size:var(--cds-font-size-body);margin-top:var(--cds-gap-sm)">Quadro 1 · Estado de São Paulo: análise geral dos 645 municípios</h3>
+      <p class="card-n">Correlação de cada componente com o quociente locacional criativo. A análise para o Estado considera também o que resta da associação quando se comparam municípios de mesmo porte populacional (valores no ícone ?). Valores positivos indicam que municípios com mais pontos tendem a ter mais economia criativa.</p>
+      <div class="tbl-wrap" style="max-height:none">
+        <table data-source="correlacao" data-row-key="variavel">
+          <caption class="sr">Correlações com o quociente locacional criativo</caption>
+          <thead><tr><th data-field="rotulo">Componente</th><th class="n" data-field="rho">Correlação simples (Spearman)</th><th>Leitura do Estado</th><th>Análise | Perspectiva para o Estado</th></tr></thead>
+          <tbody data-draw="corr-tab" data-source="correlacao"></tbody>
+        </table>
+      </div>
+      <h3 class="card-t" id="corr-local-t" style="font-size:var(--cds-font-size-body);margin-top:var(--cds-gap-lg);padding-top:var(--cds-gap-sm);border-top:1px solid var(--color-border-line)" data-draw="corr-local-titulo" data-source="territorios">—</h3>
+      <div id="corr-local" data-draw="corr-local" data-source="idpec correlacao territorios"></div>
+    </div>
+    <div class="card" id="card-gov">
+      <div class="card-h"><h2 class="card-t"><span class="achado" data-draw="tt-gov" data-source="governanca territorios"></span><span class="kicker">Governança cultural: Sistema Nacional de Cultura e MUNIC 2024</span></h2><button class="help" type="button" aria-expanded="false" aria-controls="h-gov" aria-label="Ajuda: governança">?</button></div>
+      <p class="card-n">Num município: 100 = componente presente (50 = só declarado na MUNIC 2018). Numa região ou no Estado: % dos municípios.</p>
+      <p class="helptext" id="h-gov" hidden>O “CPF da cultura” (Conselho, Plano e Fundo) é a base do Sistema Nacional de Cultura e condição para receber repasses fundo a fundo. A MUNIC 2024 mede a capacidade administrativa geral: Lei de Acesso à Informação, portal de transparência com dados abertos e controle interno. Nomes de prefeitos e gestores do cadastro do SNC não são usados.</p>
+      <p class="sintese" data-draw="bs-gov" data-source="governanca">—</p>
+      <div class="chart tall" id="graf-gov" data-draw="gov-comp" data-source="governanca" role="img" aria-label="Componentes de governança cultural"></div>
+      <div class="acoes-dados" data-draw="acoes" data-ds="governanca" data-source="governanca"></div>
+    </div>
+
+    <div class="grid wide">
+      <div class="card" id="card-pop">
+        <div class="card-h"><h2 class="card-t">População (hab., 2019–2025)</h2></div>
+        <p class="card-n">Estimativas anuais do IBGE; 2022 é o Censo; 2023 é a média entre 2022 e 2024.</p>
+        <div class="chart" id="graf-pop" data-draw="serie-pop" data-source="serie" role="img" aria-label="Série de população"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="serie" data-source="serie"></div>
+      </div>
+      <div class="card" id="card-pib">
+        <div class="card-h"><h2 class="card-t">PIB a preços correntes (R$, 2019–2023)</h2><button class="help" type="button" aria-expanded="false" aria-controls="h-pib" aria-label="Ajuda: PIB">?</button></div>
+        <p class="card-n">Valores nominais, sem correção pela inflação.</p>
+        <p class="helptext" id="h-pib" hidden>IBGE, PIB dos Municípios (tabela SIDRA 5938). A composição por setor ainda não foi publicada por município para 2022 e 2023; o gráfico de composição usa 2021. A Conta Satélite de Cultura do IBGE é nacional, sem recorte municipal.</p>
+        <p class="sintese" data-draw="bs-pib" data-source="serie">—</p>
+        <div class="chart" id="graf-pib" data-draw="serie-pib" data-source="serie" role="img" aria-label="Série do PIB"></div>
+      </div>
+      <div class="card" id="card-va">
+        <div class="card-h"><h2 class="card-t">Composição da economia (% do valor adicionado, 2021)</h2></div>
+        <p class="card-n">Participação de cada setor no valor adicionado bruto.</p>
+        <div class="chart" id="graf-va" data-draw="va" data-source="territorios" role="img" aria-label="Composição do valor adicionado"></div>
+      </div>
+      <div class="card" id="card-ifdm">
+        <div class="card-h"><h2 class="card-t"><span class="achado" data-draw="tt-ifdm" data-source="ifdm"></span><span class="kicker">IFDM e dimensões (0 a 1, 2013–2023)</span></h2><button class="help" type="button" aria-expanded="false" aria-controls="h-ifdms" aria-label="Ajuda: IFDM série">?</button></div>
+        <p class="card-n">Índice FIRJAN de Desenvolvimento Municipal, por ano-base. Disponível para municípios.</p>
+        <p class="helptext" id="h-ifdms" hidden>Leitura: 0 a 0,4 baixo; 0,4 a 0,6 regular; 0,6 a 0,8 moderado; 0,8 a 1 alto. A série 2013–2023 foi recalculada pela FIRJAN na edição 2025 com a mesma metodologia.</p>
+        <p class="sintese" data-draw="bs-ifdm" data-source="ifdm">—</p>
+        <div class="chart" id="graf-ifdm" data-draw="ifdm" data-source="ifdm" role="img" aria-label="Série do IFDM"></div>
+        <div class="acoes-dados" data-draw="acoes" data-ds="ifdm" data-source="ifdm"></div>
+      </div>
+    </div>
+    <div class="card" id="card-municipios">
+      <div class="card-h"><h2 class="card-t">Municípios do território selecionado</h2><button class="help" type="button" aria-expanded="false" aria-controls="h-mun" aria-label="Ajuda: lista">?</button></div>
+      <p class="card-n">Com um município selecionado, a lista mostra a sua região imediata. Clique em uma linha para selecionar; clique nos títulos para ordenar.</p>
+      <p class="helptext" id="h-mun" hidden>Use esta lista para descer de nível: Estado → região intermediária → região imediata → município.</p>
+      <div class="card-ctl"><input class="search" id="busca-mun" type="search" placeholder="Buscar município" aria-label="Buscar município na lista"></div>
+      <div class="tbl-wrap">
+        <table data-source="territorios" data-row-key="cod">
+          <caption class="sr">Municípios do território</caption>
+          <thead><tr><th data-field="nome"><button type="button" data-msort="nome">Município</button></th><th data-field="porte"><button type="button" data-msort="porte">Porte</button></th><th class="n" data-field="pop_censo"><button type="button" data-msort="pop_censo">População 2022</button></th><th class="n" data-field="pib_pc_2023"><button type="button" data-msort="pib_pc_2023">PIB per capita (R$)</button></th><th class="n" data-field="cri_part_emp"><button type="button" data-msort="cri_part_emp">Part. criativa (%)</button></th><th class="n" data-field="ideb_ai"><button type="button" data-msort="ideb_ai">IDEB AI</button></th><th class="n" data-field="ifdm_geral_2023"><button type="button" data-msort="ifdm_geral_2023">IFDM</button></th></tr></thead>
+          <tbody data-draw="municipios" data-source="territorios"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="turismo" role="tabpanel" aria-label="Regiões Turísticas" hidden>
+    <p class="hint">Regionalização do turismo paulista (Setur-SP, mapa de 2025, em diálogo com o Mapa do Turismo Brasileiro 2025). Informação complementar: mostra a que região turística pertence o território e o peso da economia criativa nessa região. Clique em um município no mapa para selecioná-lo, ou escolha uma região na lista.</p>
+    <div class="kpis k4">
+      <div class="tile"><div class="lab">Região turística</div><div class="v" data-draw="tur-regiao" data-source="territorios">—</div><div class="s" data-draw="tur-regiao-s" data-source="territorios"></div></div>
+      <div class="tile"><div class="lab">Municípios na região</div><div class="v" data-draw="tur-n" data-source="territorios">—</div><div class="s" data-draw="tur-n-s" data-source="territorios"></div></div>
+      <div class="tile"><div class="lab">População (Censo 2022, hab.)</div><div class="v" data-draw="tur-pop" data-source="territorios">—</div><div class="s">Soma dos municípios da região em foco</div></div>
+      <div class="tile"><div class="lab">Empregos formais criativos (2024)</div><div class="v" data-draw="tur-cri" data-source="territorios">—</div><div class="s" data-draw="tur-cri-s" data-source="territorios"></div></div>
+    </div>
+    <h2 class="sec-h">Cultura e presença Senac na região</h2>
+    <div class="kpis">
+      <div class="tile"><div class="lab">Gasto das prefeituras com cultura por habitante (R$, 2024)<button class="help" type="button" aria-expanded="false" aria-controls="h-tur-gasto" aria-label="Ajuda: gasto com cultura da região">?</button></div>
+        <p class="helptext" id="h-tur-gasto" hidden>Soma do gasto em cultura (função 13, Siconfi/DCA 2024) das prefeituras da região ÷ soma da população dos mesmos municípios em 2024. Compare com a média das prefeituras paulistas; “em linha” = diferença menor que 5%.</p>
+        <div class="v" data-draw="tur-gasto" data-source="territorios">—</div><div class="s" data-draw="tur-gasto-s" data-source="territorios"></div></div>
+      <div class="tile"><div class="lab">CPF da cultura completo<button class="help" type="button" aria-expanded="false" aria-controls="h-tur-cpf" aria-label="Ajuda: CPF da cultura">?</button></div>
+        <p class="helptext" id="h-tur-cpf" hidden>Conselho de política cultural em lei, Plano de cultura vigente e Fundo de cultura em lei, comprovados no Sistema Nacional de Cultura (MinC, 2026). “Só declarado”: componente informado na MUNIC 2018 sem comprovação no SNC. É condição para receber repasses fundo a fundo. Na tabela de municípios, o “?” ao lado de cada CPF incompleto detalha a situação de cada componente.</p>
+        <div class="v" data-draw="tur-cpf" data-source="governanca territorios">—</div><div class="s" data-draw="tur-cpf-s" data-source="governanca territorios"></div></div>
+      <div class="tile"><div class="lab">Unidade Senac com maior presença<button class="help" type="button" aria-expanded="false" aria-controls="h-tur-senac" aria-label="Ajuda: presença Senac">?</button></div>
+        <p class="helptext" id="h-tur-senac" hidden>Unidade cuja área de atuação inclui mais municípios da região (desempate pela população). Fonte: “Área de atuação das unidades” das GO1, GO2 e GO3 (Senac SP, 26/6/2026). O quadro Cobertura Senac, abaixo, mostra todas as unidades e o percentual de cada uma.</p>
+        <div class="v" data-draw="tur-senac" data-source="territorios">—</div><div class="s" data-draw="tur-senac-s" data-source="territorios"></div></div>
+    </div>
+    <p class="sintese" data-draw="tur-sintese" data-source="territorios governanca segmentos">—</p>
+    <div class="grid wide">
+      <div class="card" id="card-tur-mapa">
+        <div class="card-h"><h2 class="card-t">Mapa das regiões turísticas</h2><button class="help" type="button" aria-expanded="false" aria-controls="h-tur-mapa" aria-label="Ajuda: mapa das regiões turísticas">?</button></div>
+        <p class="card-n">Cada cor é uma região turística; em azul, a região em foco. Cinza-claro: municípios fora das regiões desta base. O contorno escuro marca o território selecionado.</p>
+        <p class="helptext" id="h-tur-mapa" hidden>A região em foco é a escolhida na lista ao lado; se nada for escolhido, é a região do município selecionado nos filtros. Clicar em um município o seleciona em todo o painel e volta a lista para “Região do território selecionado”. As cores das demais regiões apenas as separam visualmente e não indicam valor.</p>
+        <div class="card-ctl"><span class="cb" data-draw="tur-sel" data-source="territorios"></span></div>
+        <div class="chart map" id="tur-mapa" data-draw="tur-mapa" data-source="geo territorios governanca" role="img" aria-label="Mapa das regiões turísticas do Estado de São Paulo"></div>
+      </div>
+      <div class="card" id="card-tur-muns">
+        <div class="card-h"><h2 class="card-t" data-draw="tur-muns-t" data-source="territorios">—</h2></div>
+        <p class="card-n">Clique em uma linha para selecionar o município em todo o painel. Na coluna CPF da cultura, o “?” ao lado de um CPF incompleto (em vermelho, nenhum componente comprovado) explica o que está comprovado, o que é só declarado e o que falta.</p>
+        <div class="tbl-wrap">
+          <table>
+            <caption class="sr">Municípios da região turística</caption>
+            <thead><tr><th>Município</th><th>Região turística</th><th class="n">População 2022</th><th class="n">Empregos criativos</th><th class="n">Part. criativa (%)</th><th class="n">Gasto com cultura por hab. (R$, 2024)</th><th>CPF da cultura</th><th>Unidade Senac · GO</th></tr></thead>
+            <tbody data-draw="tur-muns" data-source="territorios governanca"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-tur-seg">
+      <div class="card-h"><h2 class="card-t" data-draw="tur-seg-t" data-source="territorios">—</h2><button class="help" type="button" aria-expanded="false" aria-controls="h-tur-seg" aria-label="Ajuda: setores criativos e turismo">?</button></div>
+      <p class="card-n">Segmentos criativos que conversam diretamente com a experiência do visitante, comparados ao Estado. “Base para ampliar”: o segmento pesa mais na economia criativa da região do que no Estado e pode sustentar ofertas em rede. “A estimular”: presença abaixo do Estado, oportunidade para complementar a oferta turística. A última coluna sugere o papel de cada um no turismo.</p>
+      <p class="helptext" id="h-tur-seg" hidden>Medida: estabelecimentos criativos de 2024 (IBGE, CEMPRE), que não têm sigilo estatístico. Quociente locacional (QL) = participação do segmento nos estabelecimentos criativos da região ÷ a mesma participação no Estado. Base para ampliar: QL de 1,10 ou mais e ao menos 5 estabelecimentos; em linha: QL entre 0,90 e 1,10; a estimular: QL abaixo de 0,90; ausente: nenhum estabelecimento. Ficam de fora os segmentos sem ligação direta com o turismo (biotecnologia, pesquisa e desenvolvimento, tecnologia da informação). Empregos podem estar subestimados em municípios pequenos (sigilo). O papel no turismo é uma sugestão de leitura, a ser discutida com a equipe e os parceiros locais.</p>
+      <div class="tbl-wrap" style="max-height:none">
+        <table>
+          <caption class="sr">Setores criativos que podem apoiar o turismo da região</caption>
+          <thead><tr><th>Segmento criativo</th><th class="n">Estabelecimentos (2024)</th><th class="n">Empregos (2024)</th><th class="n">QL frente ao Estado</th><th>Leitura</th><th>Papel possível no turismo</th></tr></thead>
+          <tbody data-draw="tur-seg" data-source="territorios segmentos"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card" id="card-tur-cob">
+      <div class="card-h"><h2 class="card-t" data-draw="tur-cob-t" data-source="territorios">—</h2></div>
+      <p class="card-n">Unidades Senac cuja área de atuação inclui municípios da região, com a parcela dos municípios e da população que cada uma cobre. A linha destacada é a de maior presença.</p>
+      <div class="tbl-wrap" style="max-height:none">
+        <table>
+          <caption class="sr">Cobertura das unidades Senac na região turística</caption>
+          <thead><tr><th>Unidade Senac</th><th>GO</th><th class="n">Municípios</th><th class="n">% dos municípios</th><th class="n">% da população</th><th>Municípios atendidos</th></tr></thead>
+          <tbody data-draw="tur-cob" data-source="territorios"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card" id="card-tur-regs">
+      <div class="card-h"><h2 class="card-t">Todas as regiões turísticas</h2></div>
+      <p class="card-n">Soma dos municípios de cada região. Clique em uma linha para colocá-la em foco no mapa.</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption class="sr">Regiões turísticas do Estado de São Paulo</caption>
+          <thead><tr><th>Região turística</th><th class="n">Municípios</th><th class="n">População 2022</th><th class="n">Empregos criativos (2024)</th><th class="n">Part. criativa no emprego (%)</th><th class="n">Cultura por hab. (R$, 2024)</th><th class="n">CPF da cultura completo</th><th>Unidade Senac com maior presença</th></tr></thead>
+          <tbody data-draw="tur-regs" data-source="territorios governanca"></tbody>
+        </table>
+      </div>
+    </div>
+    <details class="conferir"><summary>Para quem quer conferir <span class="q">· origem da base, método e limites</span></summary>
+    <div class="card" id="card-tur-base">
+      <div class="card-h"><h2 class="card-t">Base das regiões turísticas</h2></div>
+      <p class="card-n">Fonte: Secretaria de Turismo e Viagens do Estado de São Paulo (Setur-SP), mapa das regiões turísticas de 13/02/2025; Ministério do Turismo, Mapa do Turismo Brasileiro 2025. Base inicial, preparada para o painel e ainda a validar.</p>
+      <div class="card-n" data-draw="tur-base" data-source="territorios"></div>
+      <p class="card-n">Método: cada município da lista é ligado ao cadastro do IBGE do painel pelo nome (sem acentos, apóstrofos e hífens). Os números de cada região somam os dados dos seus municípios. Limites: a lista pode não refletir adesões e saídas posteriores ao mapa de 2025; um município fora das regiões pode simplesmente não ter aderido à regionalização.</p>
+    </div>
+    </details>
+  </section>
+
+  <section id="comparar" role="tabpanel" aria-label="Comparar territórios" hidden>
+    <p class="hint">Escolha até 6 territórios (municípios, regiões ou o Estado) para comparar lado a lado. Clique em um nome para removê-lo.</p>
+    <div class="card" id="card-cmp-sel">
+      <div class="card-ctl"><select class="dash-select" data-draw="cmp-add" data-source="territorios" aria-label="Adicionar território à comparação"></select><button class="btn" id="cmp-atual" type="button">Adicionar o território selecionado</button><button class="btn" id="cmp-limpar" type="button">Limpar comparação</button></div>
+      <div class="chips" data-draw="cmp-chips" data-source="territorios"></div>
+    </div>
+    <div class="card" id="card-cmp-tab">
+      <div class="card-h"><h2 class="card-t">Indicadores lado a lado</h2></div>
+      <p class="card-n">Valores mais recentes de cada fonte. "—" indica que o indicador não existe para aquele nível territorial.</p>
+      <div class="tbl-wrap">
+        <table data-source="territorios" data-row-key="cod">
+          <caption class="sr">Comparação de territórios</caption>
+          <thead><tr><th data-field="nome">Território</th><th class="n" data-field="pop_censo">População 2022</th><th class="n" data-field="pib_pc_2023">PIB per capita 2023 (R$)</th><th class="n" data-field="cri_emp">Empregos criativos 2024</th><th class="n" data-field="cri_part_emp">Part. criativa (%)</th><th class="n" data-field="cri_ul_10mil">Estab. criativos/10 mil hab.</th><th class="n" data-field="cri_rem_media">Remun. média (R$)</th><th class="n" data-field="rou_captado">Rouanet 2019–25 (R$)</th><th class="n" data-field="ideb_ai">IDEB AI</th><th class="n" data-field="ideb_af">IDEB AF</th><th class="n" data-field="ideb_em">IDEB EM</th><th class="n" data-field="ifdm_geral_2023">IFDM</th><th class="n" data-field="idpec">IDPEC-SP</th><th class="n" data-field="ql_criativo_2024">QL criativo</th></tr></thead>
+          <tbody data-draw="cmp-tabela" data-source="territorios"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card" id="card-cmp-bar">
+      <div class="card-h"><h2 class="card-t">Comparação visual</h2></div>
+      <div class="card-ctl"><select class="dash-select" id="cmp-ind" aria-label="Indicador da comparação">
+        <option value="idpec">IDPEC-SP: potencial da economia criativa (0 a 100)</option>
+        <option value="d1_capacidades_humanas">IDPEC-SP · Capacidades humanas (0 a 100)</option>
+        <option value="d2_atratividade_conectividade">IDPEC-SP · Atratividade e conectividade (0 a 100)</option>
+        <option value="d3_ambiente_cultural_empreend">IDPEC-SP · Ambiente cultural e empreendedorismo (0 a 100)</option>
+        <option value="ql_criativo_2024">Quociente locacional do emprego criativo (2024)</option>
+        <option value="pib_criativo_part_pct">PIB criativo no PIB total (%, 2023)</option>
+        <option value="mtc_intens_emprego_pct">Intensidade criativa do emprego formal (%, 2024)</option>
+        <option value="c3_governanca_cultural">Governança cultural e municipal (0 a 100)</option>
+        <option value="gc_mun_pc_2024">Gasto municipal com cultura por habitante (R$, 2024)</option>
+        <option value="cx_part_export_pct">Bens criativos nas exportações (%, 2025)</option>
+        <option value="cri_part_emp">Participação criativa no emprego formal (%, 2024)</option>
+        <option value="cri_ul_10mil">Estabelecimentos criativos por 10 mil hab. (2024)</option>
+        <option value="cri_rem_media">Remuneração média mensal criativa (R$, 2024)</option>
+        <option value="cri_var_emp">Variação do emprego criativo (%, 2022–2024)</option>
+        <option value="rou_pc">Captação Lei Rouanet por habitante (R$, 2019–2025)</option>
+        <option value="ideb_ai">IDEB anos iniciais (2023)</option>
+        <option value="ideb_af">IDEB anos finais (2023)</option>
+        <option value="ideb_em">IDEB ensino médio (2023)</option>
+        <option value="abandono_em_2024">Abandono no ensino médio (%, 2024)</option>
+        <option value="ifdm_geral_2023">IFDM geral (2023)</option>
+        <option value="pib_pc_2023">PIB per capita (R$, 2023)</option>
+        <option value="densidade">Densidade demográfica (hab./km², 2022)</option>
+      </select></div>
+      <div class="chart" id="graf-cmp" data-draw="cmp-barras" data-source="territorios" role="img" aria-label="Barras de comparação"></div>
+    </div>
+  </section>
+
+  <section id="boletim" role="tabpanel" aria-label="Boletim estratégico" hidden>
+    <div class="bol-wrap">
+    <div class="bol-bar">
+      <div class="bol-modo" role="group" aria-label="Modalidade do boletim"><span class="k">Modalidade</span><button class="bol-mod" type="button" data-bmod="eco" aria-pressed="true">Ecossistema Criativo</button><button class="bol-mod" type="button" data-bmod="rt" aria-pressed="false">Economia Criativa na Região Turística</button></div>
+      <div class="bol-modo" data-bm-so="eco" role="group" aria-label="Recorte do boletim Ecossistema Criativo"><span class="k">Recorte</span><button class="bol-mod" type="button" data-bun="" aria-pressed="true">Unidade Senac</button><span class="cb" data-draw="bol-un-sel" data-source="territorios"></span><button class="bol-mod" type="button" data-bun="cid" aria-pressed="false">Municípios atendidos pela unidade Senac</button><span class="k cid">Cidade</span><span class="cb" data-draw="bol-un-cidade" data-source="territorios"></span><span class="bol-un-nota" data-draw="bol-un-nota" data-source="territorios"></span></div>
+      <div class="bol-tt" data-bm-so="eco"><span class="k">Boletim estratégico do recorte escolhido</span><b data-draw="bol-titulo" data-source="bol_ficha">—</b></div>
+      <div class="bol-tt" data-bm-so="rt" hidden><span class="k">Boletim da região turística em foco (aba Regiões Turísticas)</span><b data-draw="bolrt-titulo" data-source="territorios">—</b></div>
+      <button class="bol-btn" id="bol-pdf" type="button" aria-label="Baixar o boletim em PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>Baixar PDF</button>
+      <button class="bol-btn sec" id="bol-print" type="button">Imprimir</button>
+      <p class="bol-nota">O boletim é refeito a cada troca de recorte nos filtros. Ao clicar em Baixar PDF, o navegador abre a janela de impressão: escolha “Salvar como PDF”, papel A4, sem margens e com gráficos de fundo. Nome sugerido: <span data-draw="bol-pdf-nome" data-source="bol_ficha">—</span>.</p>
+      <p class="bol-nota" id="bol-pdf-status" role="status" hidden></p>
+    </div>
+
+    <div class="bol-doc" id="bol-doc">
+      <section class="bol-page capa" id="bol-p1">
+        <div class="hero rt-hero">
+          <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <polygon points="560,0 800,0 800,450 430,450" fill="#005594"/>
+            <!-- sonar: ondas emitidas a partir da fonte (azul) e eco devolvido pelo alvo (laranja) -->
+            <g>
+              <g fill="none" stroke="#fff" stroke-linecap="round"><path d="M692.0 243.9A34 34 0 0 1 692.0 200.1" stroke-opacity="0.9" stroke-width="3"/><path d="M665.9 265.7A68 68 0 0 1 665.9 178.3" stroke-opacity="0.7" stroke-width="2.6"/><path d="M636.8 290.1A106 106 0 0 1 636.8 153.9" stroke-opacity="0.5" stroke-width="2.2"/><path d="M604.6 317.1A148 148 0 0 1 604.6 126.9" stroke-opacity="0.35" stroke-width="1.8"/><path d="M569.4 346.7A194 194 0 0 1 569.4 97.3" stroke-opacity="0.22" stroke-width="1.5"/><path d="M531.1 378.8A244 244 0 0 1 531.1 65.2" stroke-opacity="0.12" stroke-width="1.2"/></g>
+              <line x1="718" y1="222" x2="544.7" y2="197.6" stroke="#fff" stroke-opacity=".25" stroke-width="1.2" stroke-dasharray="3 6"/><g fill="none" stroke="#F39200" stroke-width="2" stroke-linecap="round"><path d="M554.7 189.3A13 13 0 0 1 554.7 206.0" stroke-opacity="0.9"/><path d="M563.1 182.2A24 24 0 0 1 563.1 213.1" stroke-opacity="0.6"/><path d="M571.5 175.1A35 35 0 0 1 571.5 220.1" stroke-opacity="0.35"/></g>
+              <circle cx="544.7" cy="197.6" r="7" fill="#F39200"/><circle cx="544.7" cy="197.6" r="13" fill="none" stroke="#F39200" stroke-opacity=".5" stroke-width="1.5"/><circle cx="718" cy="222" r="11" fill="#5FB4E5"/><circle cx="718" cy="222" r="20" fill="none" stroke="#5FB4E5" stroke-opacity=".5" stroke-width="2"/>
+            </g>
+            <polygon points="0,450 800,330 800,450" fill="#002E5D" fill-opacity=".55"/>
+          </svg>
+          <div class="rt-logo"><div class="bol-logo" role="img" aria-label="Senac"></div></div>
+          <span class="rt-pill">Boletim estratégico</span>
+          <h2 class="rt-h1">Ecossistema<br>criativo local</h2>
+          <div class="rt-reg" data-draw="bol-capa-nome" data-source="bol_ficha">—</div>
+          <div class="rt-sub" data-draw="bol-capa-sub" data-source="bol_ficha">—</div>
+          <div class="rt-src">Caminhos para a economia criativa e a oferta formativa da unidade</div>
+          <div class="rt-faixa" aria-hidden="true"><span></span><span></span></div>
+        </div>
+        <div class="corpo">
+          <p data-draw="bol-apresentacao" data-source="bol_ficha">—</p>
+          <p>Use-o para:</p>
+          <div class="bol-pills">
+            <div>ler o cenário criativo do território</div>
+            <div>priorizar setores com mais potencial</div>
+            <div>planejar ofertas técnicas e livres</div>
+            <div class="dark">atrair e se comunicar com o público criativo</div>
+            <div class="dark">diferenciar a oferta da unidade</div>
+            <div class="dark">cocriar estratégias com a equipe</div>
+          </div>
+          <div class="bol-meta">
+            <div><b>Território</b><span data-draw="bol-meta-territorio" data-source="bol_ficha">—</span></div>
+            <div><b>Unidade / GO</b><span data-draw="bol-meta-unidade" data-source="bol_ficha">—</span></div>
+            <div><b>Dados principais</b>IBGE CEMPRE 2024 · Receita Federal jan/2026</div>
+            <div><b>Dados de</b><span data-draw="bol-carga" data-source="fontes">—</span></div>
+          </div>
+          <div class="bol-tag small" style="margin-top:5mm">Destaques</div>
+          <div class="bol-dest"><ul data-draw="bol-destaques" data-source="bol_ficha bol_setores"></ul></div>
+        </div>
+        <div class="bol-folio"><span>Programa Territórios que Criam · Senac SP</span><span>1</span></div>
+      </section>
+
+      <section class="bol-page" id="bol-p2">
+        <div class="bol-logo" role="img" aria-label="Senac"></div>
+        <div class="bol-sec"><span class="bol-tag">1 · Panorama para atuação no ecossistema criativo local</span></div>
+        <div class="bol-stats" data-draw="bol-stats" data-source="bol_ficha"></div>
+        <div class="bol-grid2">
+          <div class="bol-txt" id="bol-sec1" data-draw="bol-s1" data-source="bol_ficha bol_setores" data-max="3000"></div>
+          <aside class="bol-evid"><div class="h">Dados que sustentam</div><div data-draw="bol-evid1" data-source="bol_ficha"></div></aside>
+        </div>
+        <div class="bol-folio"><span data-draw="bol-folio-nome" data-source="bol_ficha">—</span><span>2</span></div>
+      </section>
+
+      <section class="bol-page" id="bol-p3">
+        <div class="bol-logo" role="img" aria-label="Senac"></div>
+        <div class="bol-sec"><span class="bol-tag">2 · Setores criativos potenciais</span></div>
+        <p class="bol-lead">Antes de escolher onde atuar, vale olhar o conjunto: como as empresas criativas se distribuem entre os nove grupos de atividade, quanto o território dialoga com a missão do Senac e quais ofícios já mostram vocação.</p>
+        <div class="bol-apoio" data-draw="bol-apoio" data-source="bol_ficha"></div>
+        <div class="bol-grid2">
+          <div>
+            <h3 style="margin-top:0" data-draw="bol-barras-tit" data-source="bol_ficha">—</h3>
+            <div class="bol-bars" data-draw="bol-barras" data-source="bol_setores"></div>
+            <div class="bol-cap">Azul escuro: todos os grupos; laranja: setores menos estruturados apontados neste boletim. Fonte: Receita Federal (CNPJ), perímetro do Panorama SCEIC/Seade.</div>
+          </div>
+          <aside class="bol-evid">
+            <div class="h">Critérios de escolha</div>
+            <div class="i"><span class="n crit">Concentração · 30%</span><span class="s">intensidade criativa e QL frente ao Estado</span></div>
+            <div class="i"><span class="n crit">Dinâmica · 30%</span><span class="s">volume e evolução de empresas e empregos</span></div>
+            <div class="i"><span class="n crit">Estrutura · 15%</span><span class="s">formalização e variação do emprego</span></div>
+            <div class="i"><span class="n crit">Aderência · 25%</span><span class="s">ofícios que dialogam com a oferta do Senac</span></div>
+            <div class="i"><span class="s">Cada setor recebe de 0 a 100 pontos; a pontuação aparece no cartão. Nos menos estruturados, ela mede a fragilidade.</span></div>
+          </aside>
+        </div>
+        <div class="bol-ader" data-draw="bol-aderencia" data-source="bol_ficha bol_setores familias_mun"></div>
+        <h3>Placar dos grupos de atividade</h3>
+        <table class="bol-placar" data-draw="bol-placar" data-source="bol_setores"></table>
+        <p class="bol-cap">Potencial e fragilidade de 0 a 100. Os três primeiros, em azul, abrem a página seguinte; os grupos “a estruturar” estão na página 5. Grupos sem empresas ativas não aparecem.</p>
+        <div class="bol-folio"><span data-draw="bol-folio-nome" data-source="bol_ficha">—</span><span>3</span></div>
+      </section>
+
+      <section class="bol-page" id="bol-p4">
+        <div class="bol-logo" role="img" aria-label="Senac"></div>
+        <div class="bol-sec"><span class="bol-tag">2 · Setores criativos potenciais</span><span class="sub">maior potencial</span></div>
+        <h3 style="margin-top:0">Onde o território já tem força</h3>
+        <p class="bol-lead">Nestes grupos, concentração, dinâmica, estrutura e aderência se somam a favor. São os candidatos naturais a ofertas regulares: há mercado, há gente trabalhando e há diálogo com as áreas do Senac.</p>
+        <div data-draw="bol-cards-pot" data-source="bol_setores"></div>
+        <p class="bol-cap">A pontuação combina os quatro critérios da página anterior. Amostras pequenas pesam menos; municípios com poucos registros usam a região imediata.</p>
+        <div class="bol-oficio" data-draw="bol-oficio" data-source="familias_mun"></div>
+        <div class="bol-folio"><span data-draw="bol-folio-nome" data-source="bol_ficha">—</span><span>4</span></div>
+      </section>
+
+      <section class="bol-page" id="bol-p5">
+        <div class="bol-logo" role="img" aria-label="Senac"></div>
+        <div class="bol-sec"><span class="bol-tag">2 · Setores criativos potenciais</span><span class="sub">menos estruturados</span></div>
+        <h3 style="margin-top:0">Onde vale construir, no médio prazo</h3>
+        <p class="bol-lead">Estes grupos têm presença real, mas sinais de fragilidade: fatia em queda, pouco emprego formal ou intensidade criativa abaixo do Estado. Pedem pilotos e escuta antes de ofertas regulares.</p>
+        <div data-draw="bol-cards-fr" data-source="bol_setores"></div>
+        <h3>Onde trabalham os criativos incorporados</h3>
+        <p class="bol-cap" style="margin:0 0 2mm">Profissionais em ocupações criativas fora dos setores criativos, por atividade (estimativa sobre o emprego formal, 2024). Em laranja, atividades das áreas do Senac (comércio, serviços e turismo).</p>
+        <div class="bol-bars" data-draw="bol-incorp" data-source="incorp_secao"></div>
+        <p class="bol-cap">Fonte: IBGE CEMPRE 2024 e PNAD Contínua, estimativa do painel.</p>
+        <div class="bol-folio"><span data-draw="bol-folio-nome" data-source="bol_ficha">—</span><span>5</span></div>
+      </section>
+
+      <section class="bol-page" id="bol-p6">
+        <div class="bol-logo" role="img" aria-label="Senac"></div>
+        <div class="bol-sec"><span class="bol-tag">3 · Pontos de ancoragem estratégica local</span></div>
+        <p class="bol-lead">Conhecidos os setores, a pergunta muda: quem é esse público e como chegar até ele? Esta página e as duas seguintes transformam os dados em público, oferta e presença da unidade no ecossistema.</p>
+        <div class="bol-anc">
+          <div class="row"><div class="lab">Como atrair esse público</div><div class="txt" id="bol-sec31" data-draw="bol-s31" data-source="bol_ficha" data-max="2400"></div></div>
+          <div class="row"><div class="lab">Como se comunicar com esse público</div><div class="txt" id="bol-sec32" data-draw="bol-s32" data-source="bol_ficha" data-max="1000"></div></div>
+        </div>
+        <div class="bol-folio"><span data-draw="bol-folio-nome" data-source="bol_ficha">—</span><span>6</span></div>
+      </section>
+
+      <section class="bol-page" id="bol-p7">
+        <div class="bol-logo" role="img" aria-label="Senac"></div>
+        <div class="bol-sec"><span class="bol-tag">3 · Pontos de ancoragem estratégica local</span><span class="sub">oferta</span></div>
+        <p class="bol-lead">Com o público em vista, estes são os formatos de oferta que conversam com os setores escolhidos. São pontos de partida para a conversa da equipe.</p>
+        <div class="bol-anc">
+          <div class="row"><div class="lab">Títulos que podem fortalecer o ecossistema</div><div class="txt" id="bol-sec33" data-draw="bol-s33" data-source="bol_setores" data-max="3200"></div></div>
+          <div class="row"><div class="lab">Palavras-chave para lead</div><div class="txt" id="bol-sec35" data-max="1500"><p data-draw="bol-kw-intro" data-source="bol_ficha">—</p><ul class="bol-kw" data-draw="bol-kw" data-source="bol_setores"></ul></div></div>
+        </div>
+        <div class="bol-folio"><span data-draw="bol-folio-nome" data-source="bol_ficha">—</span><span>7</span></div>
+      </section>
+
+      <section class="bol-page" id="bol-p8">
+        <div class="bol-logo" role="img" aria-label="Senac"></div>
+        <div class="bol-sec"><span class="bol-tag">3 · Pontos de ancoragem estratégica local</span><span class="sub">diferenciação</span></div>
+        <h3 style="margin-top:0">Estratégias para diferenciar a oferta local</h3>
+        <p class="bol-lead">Diferenciar é o que faz a unidade ser lembrada pelo ecossistema, e não apenas procurada. Cada estratégia parte de uma característica do território, aponta a oportunidade e indica o que desenvolver.</p>
+        <div class="bol-difs" id="bol-sec34" data-draw="bol-s34" data-source="bol_ficha" data-max="2800"></div>
+        <div class="bol-folio"><span data-draw="bol-folio-nome" data-source="bol_ficha">—</span><span>8</span></div>
+      </section>
+
+      <section class="bol-page" id="bol-p9">
+        <div class="bol-logo" role="img" aria-label="Senac"></div>
+        <div class="bol-sec"><span class="bol-tag">4 · Caminhos possíveis para iniciar a atuação</span></div>
+        <div class="bol-tag small laranja">Perspectivas estratégicas</div>
+        <div id="bol-sec41" data-max="3600">
+          <div data-draw="bol-s41" data-source="bol_ficha bol_setores"></div>
+          <div class="bol-dois">
+            <div class="amp"><div class="h">Onde ampliar</div><div class="d">ofertas regulares e escaláveis</div><div class="l" data-draw="bol-ampliar" data-source="bol_setores"></div></div>
+            <div class="esc"><div class="h">Onde escutar</div><div class="d">pilotos e escuta qualificada</div><div class="l" data-draw="bol-escutar" data-source="bol_setores"></div></div>
+          </div>
+          <div class="bol-perg" data-draw="bol-perguntas" data-source="bol_ficha"></div>
+          <div class="rt-sintese bol-sint-eco"><div class="rt-sint-h"><span class="rt-ic">✦</span><h3>Síntese</h3><div class="bol-logo rt-sint-logo" role="img" aria-label="Senac"></div></div><div class="rt-sint-c"><p data-draw="bol-fecho41" data-source="bol_ficha">—</p></div></div>
+        </div>
+        <div class="bol-folio"><span data-draw="bol-folio-nome" data-source="bol_ficha">—</span><span>9</span></div>
+      </section>
+
+      <section class="bol-page" id="bol-p10">
+        <div class="bol-logo" role="img" aria-label="Senac"></div>
+        <div class="bol-sec"><span class="bol-tag">4 · Caminhos possíveis para iniciar a atuação</span><span class="sub">primeiros passos</span></div>
+        <div class="bol-tag small laranja">Táticas possíveis</div>
+        <ul class="bol-acoes" id="bol-sec42" data-draw="bol-taticas" data-source="bol_setores" data-max="2000"></ul>
+        <div class="bol-tag small" style="margin-top:3mm">Fontes e notas de leitura</div>
+        <div class="bol-fontes" data-draw="bol-fontes" data-source="fontes bol_ficha"></div>
+        <div class="bol-fecho"><b>Boletim Estratégico - Territórios que Criam | Ecossistema Criativo Local.</b><br>Gerado a partir do Painel de Dados do Programa Territórios que Criam | Senac SP com os dados disponíveis em <span data-draw="bol-carga" data-source="fontes">—</span>. Revise-o sempre que as bases do painel forem atualizadas.
+          <div class="fio"><div><b>Painel de dados | Programa Territórios que Criam - SENAC SP</b><br>Elaboração: Senac Sorocaba&nbsp;&nbsp;|&nbsp;&nbsp;TDP responsável: Felipo Abreu</div><span class="bol-cc" role="img" aria-label="Licença Creative Commons CC BY-NC-SA"></span></div>
+        </div>
+        <div class="bol-folio"><span data-draw="bol-folio-nome" data-source="bol_ficha">—</span><span>10</span></div>
+      </section>
+    </div>
+
+    <div class="bol-doc bol-rt" id="bol-doc-rt" hidden>
+      <div data-draw="bolrt-aviso" data-source="territorios"></div>
+      <section class="bol-page rt-capa" id="bolrt-p1">
+        <div class="rt-hero">
+          <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <polygon points="560,0 800,0 800,420 430,420" fill="#005594"/>
+            <g transform="translate(655 175)" fill="#5FB4E5"><circle r="16" fill="#F39200"/><g opacity=".9"><path d="M0-34 C18-60 52-60 64-44 C40-36 22-30 0-34Z"/><path d="M0-34 C18-60 52-60 64-44 C40-36 22-30 0-34Z" transform="rotate(60)"/><path d="M0-34 C18-60 52-60 64-44 C40-36 22-30 0-34Z" transform="rotate(120)"/><path d="M0-34 C18-60 52-60 64-44 C40-36 22-30 0-34Z" transform="rotate(180)"/><path d="M0-34 C18-60 52-60 64-44 C40-36 22-30 0-34Z" transform="rotate(240)"/><path d="M0-34 C18-60 52-60 64-44 C40-36 22-30 0-34Z" transform="rotate(300)"/></g><g fill="#fff" opacity=".85"><circle cx="0" cy="-96" r="9"/><circle cx="83" cy="-48" r="9"/><circle cx="83" cy="48" r="9"/><circle cx="0" cy="96" r="9"/><circle cx="-83" cy="48" r="9"/><circle cx="-83" cy="-48" r="9"/></g></g>
+          </svg>
+          <div class="rt-logo"><div class="bol-logo" role="img" aria-label="Senac"></div></div>
+          <span class="rt-pill">Síntese de dados</span>
+          <h2 class="rt-h1">Economia criativa<br>na região turística</h2>
+          <div class="rt-reg" data-draw="bolrt-nome" data-source="territorios">—</div>
+          <div class="rt-sub">Análise comparativa: região turística × Estado de São Paulo</div>
+          <div class="rt-src">Fontes: IBGE (Censo 2022 e CEMPRE 2024), Tesouro Nacional (Siconfi 2024), MinC (Sistema Nacional de Cultura), Setur-SP (regiões turísticas 2025) e Senac SP (áreas de atuação)</div>
+          <div class="rt-faixa" aria-hidden="true"><span></span><span></span></div>
+        </div>
+        <div class="rt-corpo">
+          <div class="rt-sec"><span class="rt-ic">✦</span><div><h3>Volume e participação</h3><p class="rt-sub2">Municípios: <span data-draw="bolrt-muns-lista" data-source="territorios">—</span></p></div></div>
+          <div class="rt-cards" data-draw="bolrt-cards1" data-source="territorios"></div>
+          <div data-draw="bolrt-q1" data-source="territorios governanca segmentos"></div>
+        </div>
+        <div class="bol-folio"><span data-draw="bolrt-folio" data-source="territorios">—</span><span>1</span></div>
+      </section>
+      <section class="bol-page rt-pg" id="bolrt-p2">
+        <div class="bol-logo" role="img" aria-label="Senac"></div>
+        <div class="rt-sec"><span class="rt-ic az">✦</span><div><h3>Quem compõe a região?</h3><p class="rt-sub2">População, economia criativa, cultura e presença Senac em cada município</p></div></div>
+        <table class="rt-tab" data-draw="bolrt-muns" data-source="territorios governanca"></table>
+        <p class="rt-cap">Participação criativa: empregos formais nos setores criativos ÷ emprego formal total (IBGE, CEMPRE 2024). Cultura por habitante: gasto das prefeituras (Siconfi 2024). CPF da cultura: Conselho, Plano e Fundo comprovados no Sistema Nacional de Cultura.</p>
+        <div class="rt-dupla" data-draw="bolrt-q2" data-source="territorios"></div>
+        <div class="bol-folio"><span data-draw="bolrt-folio" data-source="territorios">—</span><span>2</span></div>
+      </section>
+      <section class="bol-page rt-pg" id="bolrt-p3">
+        <div class="bol-logo" role="img" aria-label="Senac"></div>
+        <div class="rt-sec"><span class="rt-ic lj">✦</span><div><h3>Cultura e presença do Senac</h3><p class="rt-sub2">Política cultural dos municípios e cobertura das unidades</p></div></div>
+        <div class="rt-cards" data-draw="bolrt-cards2" data-source="territorios governanca"></div>
+        <div data-draw="bolrt-q3" data-source="territorios governanca segmentos"></div>
+        <h4 class="rt-h4">Cobertura das unidades Senac na região</h4>
+        <table class="rt-tab" data-draw="bolrt-cob" data-source="territorios"></table>
+        <p class="rt-cap">Unidades cuja área de atuação inclui municípios da região (Senac SP, áreas de atuação de 26/6/2026). A linha destacada é a de maior presença; % da população pelo Censo 2022.</p>
+        <div class="bol-folio"><span data-draw="bolrt-folio" data-source="territorios">—</span><span>3</span></div>
+      </section>
+      <section class="bol-page rt-pg" id="bolrt-p4">
+        <div class="bol-logo" role="img" aria-label="Senac"></div>
+        <div class="rt-sec"><span class="rt-ic ac">✦</span><div><h3>Setores criativos e turismo</h3><p class="rt-sub2">Participação de cada segmento nos estabelecimentos criativos: região × Estado</p></div></div>
+        <table class="rt-tab rt-seg" data-draw="bolrt-seg" data-source="territorios segmentos"></table>
+        <p class="rt-cap">Estabelecimentos criativos de 2024 (IBGE, CEMPRE, sem sigilo). Base para ampliar: peso na região pelo menos 10% maior que no Estado e ao menos 5 estabelecimentos; a estimular: peso pelo menos 10% menor. O papel no turismo é uma sugestão de leitura para a equipe e os parceiros locais.</p>
+        <div class="rt-sintese"><div class="rt-sint-h"><span class="rt-ic">✦</span><h3>Síntese</h3><div class="bol-logo rt-sint-logo" role="img" aria-label="Senac"></div></div><div class="rt-sint-c" data-draw="bolrt-sintese" data-source="territorios governanca segmentos"></div>
+          <div class="rt-fecho"><div><b>Boletim · Economia Criativa na Região Turística.</b> Gerado pelo Painel de Dados do Programa Territórios que Criam | Senac SP.<br>Elaboração: Senac Sorocaba&nbsp;&nbsp;|&nbsp;&nbsp;TDP responsável: Felipo Abreu</div><span class="bol-cc" role="img" aria-label="Licença Creative Commons CC BY-NC-SA"></span></div>
+        </div>
+        <div class="bol-folio"><span data-draw="bolrt-folio" data-source="territorios">—</span><span>4</span></div>
+      </section>
+    </div>
+    </div>
+  </section>
+
+  <section id="glossario" role="tabpanel" aria-label="Glossário e metodologia" hidden>
+    <div class="prose">
+      <h2 class="sec-h">Glossário de indicadores</h2>
+      <p>Antes de usar um número para decidir, vale saber de onde ele vem e o que ele consegue (e não consegue) dizer. Esta aba responde a três perguntas: o que cada indicador mede, como ele é calculado e qual a fonte. Todos vêm de bases públicas oficiais; quando o painel faz uma estimativa, isso está dito aqui e no botão “?” do gráfico. Para ver os dados de cada gráfico, use “Ver dados” ou “Copiar dados” logo abaixo dele; as fontes, os períodos e as datas de coleta estão na tabela “Fontes e data de coleta”, mais abaixo nesta aba.</p>
+      <p>Uma dica de leitura: compare sempre coisas da mesma natureza. Empresas (Receita Federal), estabelecimentos (IBGE) e vínculos de emprego (RAIS) contam unidades diferentes, e por isso aparecem lado a lado, mas nunca somados.</p>
+    </div>
+    <div class="card tbl-wrap" style="max-height:none">
+      <table class="gloss">
+        <caption class="sr">Glossário de indicadores</caption>
+        <thead><tr><th>Indicador</th><th>O que mede</th><th>Como é calculado</th><th>Fonte e periodicidade</th></tr></thead>
+        <tbody>
+          <tr><td>Estabelecimentos criativos</td><td>Quantos endereços de empresas e organizações atuam em atividades criativas.</td><td>Soma das unidades locais nas 51 classes CNAE dos 13 segmentos.</td><td>IBGE, Cadastro Central de Empresas (CEMPRE), tabelas SIDRA 6450 (até 2021) e 9528 (2022 em diante). Anual.</td></tr>
+          <tr><td>Empregos formais criativos</td><td>Pessoas com vínculo formal em atividades criativas.</td><td>Soma do pessoal ocupado assalariado em 31/12 nas classes criativas. Piso quando há sigilo.</td><td>IBGE, CEMPRE (registros administrativos). Anual.</td></tr>
+          <tr><td>Participação criativa no emprego (%)</td><td>Peso da economia criativa no mercado de trabalho formal do território.</td><td>Empregos criativos ÷ emprego formal total × 100.</td><td>IBGE, CEMPRE. Anual.</td></tr>
+          <tr><td>Remuneração média mensal criativa (R$)</td><td>Quanto ganha, em média, quem trabalha no setor criativo.</td><td>Salários e outras remunerações do ano ÷ pessoal assalariado ÷ 13.</td><td>IBGE, CEMPRE. Anual. Aproximação.</td></tr>
+          <tr><td>Massa salarial criativa (R$)</td><td>Renda do trabalho gerada pelo setor criativo.</td><td>Soma de salários e outras remunerações no ano.</td><td>IBGE, CEMPRE. Anual.</td></tr>
+          <tr><td>Variação 2022–2024 (%)</td><td>Crescimento dentro da nova série do CEMPRE.</td><td>(Valor 2024 ÷ valor 2022 − 1) × 100, para o setor criativo e para o total.</td><td>IBGE, CEMPRE.</td></tr>
+          <tr><td>Captação Lei Rouanet (R$)</td><td>Recursos de incentivo fiscal efetivamente captados por projetos culturais.</td><td>Soma do valor captado dos projetos cujo proponente está no território, pelo ano do projeto (2019–2025); por habitante = ÷ estimativa de população 2024.</td><td>Ministério da Cultura, API SALIC. Contínua.</td></tr>
+          <tr><td>PNAB – Política Nacional Aldir Blanc (R$)</td><td>Repasses anuais e obrigatórios do Ministério da Cultura a estados e municípios que aderiram, para fomento cultural.</td><td>Ciclo 1: valor do plano, recebido, gasto e % de execução (gasto ÷ (recebido + rendimentos)). Ciclo 2: valor do plano 2025–2028 ÷ 4 (média anual). Por habitante: ÷ população do ano.</td><td>MinC, dados abertos da PNAB (atualização de nov. 2025).</td></tr>
+          <tr><td>IDEB</td><td>Qualidade da educação básica: aprendizado e fluxo.</td><td>Nota média padronizada do Saeb (0 a 10) × indicador de rendimento (aprovação). Meta: projeção oficial do INEP (até 2021).</td><td>INEP. Bienal (anos ímpares).</td></tr>
+          <tr><td>Aprovação, reprovação e abandono (%)</td><td>Fluxo escolar: quem passa de ano, repete ou deixa a escola.</td><td>% das matrículas de cada etapa ao fim do ano letivo.</td><td>INEP, Indicadores de Rendimento. Anual.</td></tr>
+          <tr><td>Alunos por turma</td><td>Tamanho médio das turmas.</td><td>Matrículas ÷ turmas, por etapa.</td><td>INEP, Censo Escolar. Anual.</td></tr>
+          <tr><td>Docentes com formação adequada (%)</td><td>Professores com licenciatura na área em que lecionam.</td><td>% de docências no Grupo 1 do indicador de Adequação da Formação Docente (AFD).</td><td>INEP, Censo Escolar. Anual.</td></tr>
+          <tr><td>Matrículas e infraestrutura</td><td>Tamanho da rede e condições das escolas.</td><td>Soma das matrículas (QT_MAT_*) e % de escolas em atividade com cada recurso (IN_*).</td><td>INEP, microdados do Censo Escolar. Anual.</td></tr>
+          <tr><td>População e densidade</td><td>Quantas pessoas vivem no território e quão concentradas.</td><td>Censo 2022; densidade = população ÷ área (km²). Estimativas anuais para os demais anos.</td><td>IBGE, Censo 2022 (SIDRA 4714) e estimativas (SIDRA 6579).</td></tr>
+          <tr><td>PIB e PIB per capita</td><td>Tamanho da economia e renda média gerada por habitante.</td><td>PIB a preços correntes; per capita = PIB ÷ população do mesmo ano.</td><td>IBGE, PIB dos Municípios (SIDRA 5938). Anual, com defasagem de 2 anos.</td></tr>
+          <tr><td>IFDM</td><td>Desenvolvimento municipal em Educação, Saúde e Emprego &amp; Renda.</td><td>Média simples das três dimensões, cada uma de 0 a 1.</td><td>FIRJAN, IFDM edição 2025 (anos-base 2013–2023).</td></tr>
+          <tr><td>PIB criativo (R$, estimativa)</td><td>Valor gerado pelas atividades criativas no território.</td><td>PIB 2023 × (massa salarial criativa 2023 ÷ massa salarial total 2023).</td><td>IBGE, PIB dos Municípios e CEMPRE. Anual.</td></tr>
+          <tr><td>Quociente locacional criativo (QL)</td><td>Especialização do território em economia criativa.</td><td>(Empregos criativos ÷ emprego total do território) ÷ (o mesmo no Estado). Acima de 1 = mais especializado que SP.</td><td>IBGE, CEMPRE 2024.</td></tr>
+          <tr><td>IDPEC-SP (0 a 100)</td><td>Potencial de desenvolvimento da economia criativa, adaptado do IDPEC da ESPM.</td><td>Média de 3 dimensões (capacidades humanas; atratividade e conectividade espacial; ambiente cultural e empreendedorismo criativo), cada uma média de 3 indicadores em escala 0–100 (mín–máx entre os 645 municípios, pontas de 2% aparadas).</td><td>IBGE, INEP, Siconfi, DATASUS, ANATEL, REGIC, MinC (SNC), MUNIC. Anos mais recentes de cada fonte.</td></tr>
+          <tr><td>Governança cultural e municipal (0 a 100)</td><td>Capacidade institucional do município para conduzir política cultural.</td><td>Média de dois blocos: Sistema Nacional de Cultura (10 componentes, com meio ponto quando só a MUNIC 2018 declara) e governança MUNIC 2024 (acesso à informação, transparência e dados abertos, controle interno).</td><td>MinC, SNC (cadastro até fev. 2026); IBGE, MUNIC 2024 e 2018.</td></tr>
+          <tr><td>Intensidade criativa de um setor (%)</td><td>Quanto um setor depende de trabalho criativo.</td><td>Ocupados em ocupações criativas ÷ total de ocupados do setor. Setor criativo: intensidade nacional ≥ 30%.</td><td>IBGE, PNAD Contínua (4 trimestres até o 2º tri. 2026). Método DCMS/Nesta adotado pelo Observatório Itaú Cultural.</td></tr>
+          <tr><td>Triângulo Criativo (especializados, incorporados e apoio)</td><td>Os três tipos de trabalhador da economia criativa (adaptação do “creative trident” da Nesta/DCMS).</td><td>Especializados: ocupação criativa em setor criativo. Incorporados: ocupação criativa em outro setor. Apoio: outra ocupação em setor criativo. Município: especializados e apoio = ocupados formais do setor × intensidade; incorporados = ocupados formais de cada seção CNAE (sem os setores criativos) × taxa de ocupações criativas da seção em SP.</td><td>Estado: IBGE, PNAD Contínua (formal e informal). Municípios e regiões: CEMPRE 2024 (setores e seções) × PNAD, base formal.</td></tr>
+          <tr><td>Intensidade criativa do emprego formal (%)</td><td>Peso dos especializados criativos no emprego formal do território.</td><td>Σ (ocupados formais do setor × intensidade do setor) ÷ pessoal ocupado formal total. QL = valor do território ÷ valor do Estado.</td><td>IBGE, CEMPRE 2024 + PNAD Contínua. Estimativa sintética.</td></tr>
+          <tr><td>Gasto público com cultura</td><td>Quanto prefeituras e o Governo do Estado aplicam em cultura.</td><td>Despesa empenhada na função 13 (Cultura); por habitante = ÷ população do mesmo ano (estimativas IBGE de 2014–2021 compatibilizadas com o Censo 2022); valores reais = × (IPCA médio de 2024 ÷ IPCA médio do ano); participação = ÷ despesa total exceto intraorçamentária (desde 2017).</td><td>Tesouro Nacional, Siconfi/DCA Anexo I-E; IBGE, IPCA (SIDRA 1737) e estimativas de população (SIDRA 6579). Anual (2014–2024).</td></tr>
+          <tr><td>Comércio internacional de bens criativos (US$)</td><td>Quanto o território vende e compra de bens criativos no exterior.</td><td>Soma do valor FOB de 45 posições SH4 (artes visuais, artesanato, design, editorial, música, brinquedos e jogos), depuradas de itens não criativos.</td><td>MDIC, Comex Stat. Mensal; aqui, anos completos 2023–2025.</td></tr>
+          <tr><td>GO e unidade Senac (recorte Senac SP)</td><td>Território de responsabilidade de cada Gerência de Operações e de cada unidade do Senac SP.</td><td>Cada município é atribuído à unidade em cuja área de atuação está listado; GO e unidade somam ou recalculam os indicadores dos seus municípios, como as regiões do IBGE. A capital, atendida por unidades das três GOs, forma o recorte “Capital · GO1, GO2 e GO3” e não entra na soma de nenhuma GO.</td><td>Senac SP, GPG – Informações e Análises de Mercado, “Área de atuação das unidades” das GO1, GO2 e GO3 (26/6/2026).</td></tr>
+          <tr><td>Empresas criativas (Receita Federal)</td><td>Quantos negócios formais, com CNPJ ativo, atuam em atividades criativas no território, incluindo os MEI.</td><td>Matrizes ativas nas 87 classes CNAE do Panorama Territorial da Economia Criativa Paulista, organizadas em nove grupos; série 2014–2025 reconstituída pelas datas de abertura e de baixa; porte (MEI, micro, pequeno, demais) e setor (serviços, indústria, comércio).</td><td>Receita Federal, cadastro de CNPJ (via Base dos Dados), retrato de 11/01/2026; perímetro SCEIC e Fundação Seade.</td></tr>
+          <tr><td>Mortalidade em até 2 e 5 anos (%)</td><td>Quantos negócios criativos não chegam ativos depois de dois ou cinco anos.</td><td>Empresas abertas em 2023 (2 anos) ou 2020 (5 anos) que não estavam ativas em 31/12/2025 ÷ empresas abertas no ano. Coortes com menos de 30 empresas são lidas como indicação.</td><td>Receita Federal; métrica de sobrevivência usada pelo Sebrae.</td></tr>
+          <tr><td>Intensidade criativa no território (RAIS, %)</td><td>Quanto do emprego formal de cada setor criativo, no território, está em ocupações criativas.</td><td>Vínculos em ocupações criativas (263 ocupações da CBO 2002) ÷ vínculos do setor em 31/12/2024. Setores com menos de 30 vínculos não são exibidos.</td><td>Ministério do Trabalho, RAIS 2024 (via Base dos Dados). Anual.</td></tr>
+          <tr><td>Ofícios criativos e QL do ofício</td><td>Quantos profissionais de cada família de ocupação criativa há no território e se o ofício é mais ou menos presente que na média paulista.</td><td>Composição ocupacional de cada setor e seção em SP (PNAD) aplicada ao emprego formal local (CEMPRE 2024). QL = densidade do ofício no território ÷ densidade no Estado: 1,20 quer dizer 120 profissionais para cada 100 esperados.</td><td>IBGE, PNAD Contínua e CEMPRE 2024. Estimativa.</td></tr>
+          <tr><td>Correlação de Spearman (simples e descontado o porte)</td><td>O quanto um componente do IDPEC-SP acompanha a concentração criativa (QL) entre os municípios.</td><td>Correlação de postos entre os 645 municípios (de −1 a 1). A versão descontado o porte (correlação parcial) controla a população, com intervalo de confiança de 95%. Leitura: abaixo de 0,10 desprezível; 0,10 a 0,29 fraca; 0,30 a 0,49 moderada; 0,50 ou mais forte.</td><td>Calculada pelo painel com IDPEC-SP, CEMPRE 2024 e Censo 2022.</td></tr>
+          <tr><td>QL esperado (municípios parecidos)</td><td>Se a concentração criativa do município está acima, dentro ou abaixo do que se espera para alguém do seu tamanho e potencial.</td><td>Mediana e quartis do QL dos 60 municípios mais parecidos em IDPEC-SP e população (vizinhos mais próximos em postos).</td><td>Calculado pelo painel.</td></tr>
+          <tr><td>Pontuação dos setores (Boletim estratégico)</td><td>Quais grupos de atividades criativas têm mais potencial no território e quais estão menos estruturados.</td><td>Nota de 0 a 100 = 30% concentração (intensidade e QL frente ao Estado) + 30% dinâmica (empresas, empregos e evolução da participação) + 15% estrutura (formalização e variação do emprego) + 25% aderência (ofícios que dialogam com as áreas do Senac). Amostras pequenas pesam menos; municípios com poucos registros usam a região imediata.</td><td>Calculada pelo painel com Receita Federal, CEMPRE, RAIS e PNAD.</td></tr>
+          <tr><td>Referência de comparação (“Comparar com”)</td><td>Com que território o selecionado é comparado em todo o painel.</td><td>Padrão: Estado de São Paulo. Pode ser região do IBGE, GO, unidade ou município. “Acima” ou “abaixo” quando a diferença passa de 5% do valor da referência; nas variações (%), quando passa de 0,5 ponto percentual; nos demais casos, “em linha”. Indicadores que não existem para o nível da referência (IDEB e IFDM em regiões) aparecem como não publicados.</td><td>Calculada pelo painel com as mesmas bases dos indicadores.</td></tr>
+          <tr><td>Região turística</td><td>A que região da regionalização do turismo paulista o município pertence, e o peso da economia criativa nessa região.</td><td>Cada município da lista da Setur-SP é ligado ao cadastro do IBGE pelo nome; os números da região somam os dos seus municípios (população do Censo 2022, empregos criativos do CEMPRE 2024). Participação criativa = empregos criativos ÷ emprego formal total da região. Gasto com cultura por habitante da região = soma do gasto das prefeituras ÷ soma da população de 2024 dos mesmos municípios.</td><td>Setur-SP, mapa das regiões turísticas (13/02/2025); Ministério do Turismo, Mapa do Turismo Brasileiro 2025. Base inicial, a validar.</td></tr>
+          <tr><td>CPF da cultura</td><td>Se o município tem os três instrumentos do Sistema Nacional de Cultura: Conselho de política cultural, Plano de cultura e Fundo de cultura.</td><td>Completo = os três comprovados no Sistema Nacional de Cultura. “1 de 3” ou “2 de 3” = incompleto. “Só declarado” = informado pela prefeitura à MUNIC 2018 sem documento comprovado no sistema. Na região: número de municípios com os três comprovados.</td><td>MinC, Sistema Nacional de Cultura (cadastro até fev. 2026); IBGE, MUNIC 2018.</td></tr>
+          <tr><td>Setores criativos e turismo</td><td>Quais segmentos criativos da região podem sustentar ou complementar a oferta turística.</td><td>Para 10 dos 13 segmentos FIRJAN com papel direto na experiência do visitante: QL = participação do segmento nos estabelecimentos criativos da região ÷ a mesma participação no Estado. Base para ampliar: QL ≥ 1,10 e ao menos 5 estabelecimentos; a estimular: QL &lt; 0,90; ausente: nenhum estabelecimento. O papel no turismo é uma sugestão de leitura do painel.</td><td>IBGE, CEMPRE 2024 (estabelecimentos, sem sigilo); Setur-SP, regiões turísticas (2025).</td></tr>
+          <tr><td>Presença Senac na região turística</td><td>Quais unidades Senac atendem os municípios da região e quanto cada uma cobre.</td><td>Para cada unidade: municípios da região na sua área de atuação ÷ municípios da região, e a população desses municípios ÷ população da região (Censo 2022). Maior presença = mais municípios; no empate, mais população.</td><td>Senac SP, GPG – Informações e Análises de Mercado, “Área de atuação das unidades” das GO1, GO2 e GO3 (26/6/2026).</td></tr>
+          <tr><td>Porte populacional</td><td>Grupo de tamanho, para comparar municípios parecidos.</td><td>Faixas de população no Censo 2022: até 5 mil, 5 a 10 mil, 10 a 20 mil, 20 a 50 mil, 50 a 100 mil, 100 a 500 mil, mais de 500 mil.</td><td>Derivado do Censo 2022.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <h3>Notas metodológicas</h3>
+      <ul>
+        <li><b>Chave territorial:</b> todas as bases são ligadas pelo código IBGE de 7 dígitos do município (o IFDM usa 6 dígitos e é convertido). Nunca pelo nome. Regiões imediatas e intermediárias seguem a divisão regional do IBGE (2017).</li>
+        <li><b>Regiões:</b> contagens (empregos, estabelecimentos, matrículas, PIB, população) são somas dos municípios; taxas educacionais são médias ponderadas por matrículas; razões são recalculadas. IDEB e IFDM não são somáveis e aparecem só por município (o IDEB também para o Estado).</li>
+        <li><b>Sigilo estatístico:</b> o IBGE oculta valores de emprego e salários quando poucas empresas poderiam ser identificadas. Somando os municípios, recupera-se cerca de 94% do emprego criativo do Estado; para o Estado, o painel usa o valor oficial sem sigilo.</li>
+        <li><b>Regras de supressão (evitam números enganosos):</b> remuneração média só é mostrada quando os valores sem sigilo cobrem ao menos 70% dos assalariados, há 20 ou mais assalariados e o resultado não fica abaixo do salário mínimo de 2024 (sinal de vínculos de parte do ano); variação do emprego só com 50 ou mais ocupados em 2022; variação do gasto com cultura só com base de R$ 100 mil ou mais em 2022; participação na pauta exportadora só com exportações totais de US$ 1 milhão ou mais. Município sem registro no Comex Stat aparece com comércio igual a zero. Nesses casos o painel mostra "—".</li>
+        <li><b>Quebra de série:</b> o CEMPRE adotou nova metodologia a partir de 2022. As variações são calculadas só entre 2022 e 2024.</li>
+        <li><b>Dois recortes criativos, lado a lado:</b> (1) FIRJAN, 13 segmentos medidos por 51 classes CNAE no CEMPRE; (2) intensidade criativa (DCMS/Observatório Itaú Cultural), 14 setores escolhidos pela proporção de ocupações criativas na PNAD Contínua. Os dois se sobrepõem em audiovisual, publicidade, editorial, TI e artes, mas divergem: a FIRJAN inclui biotecnologia, P&amp;D e engenharia; a intensidade inclui móveis, cerâmica, artefatos têxteis e joalheria (ofícios). A correlação entre os dois quocientes locacionais nos municípios é de 0,52.</li>
+        <li><b>Estimativa municipal por intensidade:</b> a PNAD não tem amostra por município. A intensidade de SP é aplicada ao emprego formal de cada setor no município (estimação sintética), e os valores sigilosos do CEMPRE são calibrados para somar o total oficial do Estado. Os incorporados municipais são estimados pelas taxas de ocupações criativas de cada seção da CNAE em SP aplicadas ao emprego formal da seção no município (CEMPRE 2024 por seção, sigilo calibrado ao total estadual). Trabalho informal e renda só aparecem para o Estado.</li>
+      </ul>
+      <h3>Como o Boletim estratégico é escrito</h3>
+      <p>O boletim não é escrito por uma inteligência artificial em tempo real. Ele combina três camadas: uma ficha de números calculada para cada território, a pontuação dos nove grupos de atividades criativas e uma biblioteca de trechos de texto revisados, escolhidos conforme a situação do recorte (por exemplo, emprego criativo acima ou abaixo do Estado, mortalidade alta ou baixa). Se um dado não existe para o recorte, a frase muda ou sai: nenhum número é inventado. As áreas e os tipos de oferta sugeridos não foram conferidos no portfólio vigente e servem como ponto de partida para a conversa da equipe.</p>
+      <p>A modalidade <b>Economia Criativa na Região Turística</b> segue a mesma regra: usa só os números do painel (Censo 2022, CEMPRE 2024, Siconfi 2024, Sistema Nacional de Cultura, áreas de atuação do Senac e regiões turísticas da Setur-SP) somados para os municípios da região em foco, e frases montadas a partir deles.</p>
+      <h3>Quando o painel é atualizado</h3>
+      <p>As bases são revistas todo mês, no dia 16 (ou no dia útil seguinte). Só entra o que tem versão nova publicada; as datas de cada fonte aparecem na tabela abaixo.</p>
+      <h3>Fontes e data de coleta</h3>
+    </div>
+    <div class="card tbl-wrap" style="max-height:none">
+      <table data-source="fontes" data-row-key="fonte">
+        <caption class="sr">Fontes de dados</caption>
+        <thead><tr><th data-field="fonte">Fonte</th><th data-field="base">Base</th><th data-field="periodo">Período no painel</th><th data-field="coletado_em">Coletado em</th><th data-field="endereco">Endereço</th></tr></thead>
+        <tbody data-draw="fontes" data-source="fontes"></tbody>
+      </table>
+    </div>
+    <div class="prose"><h3>Mapeamento CNAE → segmento criativo (51 classes)</h3><p>Lista usada em todas as somas da economia criativa: incluir ou retirar uma classe muda todos os indicadores do recorte FIRJAN no painel.</p></div>
+    <div class="card tbl-wrap">
+      <table data-source="cnae" data-row-key="cnae_classe">
+        <caption class="sr">Classes CNAE por segmento</caption>
+        <thead><tr><th data-field="area_criativa">Área</th><th data-field="segmento">Segmento</th><th data-field="cnae_classe">Classe CNAE 2.0</th><th data-field="cnae_descricao">Descrição</th></tr></thead>
+        <tbody data-draw="cnae" data-source="cnae"></tbody>
+      </table>
+    </div>
+    <div class="prose"><h3>Ocupações criativas na CBO 2002 (263 ocupações)</h3><p>Correspondência usada para medir a intensidade criativa na RAIS: cada um dos 40 grupos da COD (base ISCO-08) usados na PNAD foi levado às famílias e ocupações equivalentes da CBO 2002. Arquitetura (2141), artistas visuais e designers (2624) e analistas de TI (2124) entram por família inteira; em famílias mistas, como gerentes de marketing e comunicação (1423) e artesãos (7911), entram só as ocupações criativas.</p></div>
+    <div class="card tbl-wrap">
+      <table data-source="cbo_criativas" data-row-key="cbo">
+        <caption class="sr">Ocupações criativas na CBO 2002</caption>
+        <thead><tr><th data-field="cod_isco">Grupo COD / ISCO-08</th><th data-field="familia">Família CBO</th><th data-field="cbo">Ocupação CBO</th><th data-field="ocupacao">Descrição</th></tr></thead>
+        <tbody data-draw="cbo" data-source="cbo_criativas"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="ficha" role="tabpanel" aria-label="Ficha técnica" hidden>
+    <div class="prose">
+      <h2 class="sec-h">Ficha técnica</h2>
+      <div class="card" style="max-width:44rem">
+        <p style="font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-md)">Painel de Dados - Programa Territórios que Criam | Senac SP</p>
+        <dl class="ficha">
+          <dt>Desenvolvimento</dt><dd>Senac Sorocaba</dd>
+          <dt>Gerente</dt><dd>Rodrigo Buzin Siqueira do Amaral</dd>
+          <dt>Técnico responsável</dt><dd>Felipo Abreu</dd>
+          <dt>Docentes mediadores</dt><dd>Giovanna Tegani e Filipe Lea Plaza</dd>
+          <dt>Apoios de área</dt><dd>Michelle Santos e Simone Gonçalves</dd>
+          <dt>Versão</dt><dd>Beta (em teste) · dezembro de 2026</dd>
+        </dl>
+        <p class="ficha-beta">Esta é a versão Beta do Painel Territórios Criativos SENAC SP: navegação em grupos, frases-síntese, comparação com uma referência à escolha, aba Regiões Turísticas e boletim estratégico em duas modalidades. Sugestões e correções podem ser enviadas à equipe do Programa Territórios que Criam no Senac Sorocaba.</p>
+      </div>
+      <p>O painel reúne bases públicas e oficiais (IBGE, Receita Federal, Ministério do Trabalho, INEP, Ministério da Cultura, Tesouro Nacional, MDIC, FIRJAN, Secretaria de Turismo e Viagens do Estado de São Paulo e Ministério do Turismo, entre outras) e as organiza pelo recorte territorial do Senac SP. As fontes, os períodos e os métodos estão na aba Glossário &amp; Metodologia.</p>
+      <p>Licença: Creative Commons CC BY-NC-SA 4.0. O conteúdo pode ser compartilhado e adaptado para fins não comerciais, com crédito ao Programa Territórios que Criam (Senac SP) e mantendo a mesma licença.</p>
+    </div>
+  </section>
+
+  <section id="comousar" role="tabpanel" aria-label="Como usar" hidden>
+    <div class="prose">
+      <h2 class="sec-h">Como usar o painel</h2>
+      <p>Este painel foi pensado para quem decide no dia a dia: gerentes, técnicos e docentes que querem entender a economia criativa do seu território antes de planejar uma oferta. Não é preciso instalar nada nem conhecer estatística. Tudo começa por uma pergunta simples: <b>de qual território você quer falar?</b></p>
+    </div>
+    <ol class="steps">
+      <li><b>Escolha o território</b>No alto da página há dois caminhos. O <i>Recorte Senac SP</i> parte da Gerência de Operações, passa pela unidade e chega aos municípios da área de atuação. O <i>Recorte geográfico (IBGE)</i> segue região intermediária, região imediata e município. Você também pode clicar direto no mapa ou digitar o nome em “Buscar território”, no bloco Comparar e encontrar. Os dois caminhos conversam entre si: ao escolher um município, o quadro “Território selecionado” mostra, lado a lado, o nome, o nível, a unidade e a GO. Quando você rola a página, uma barra compacta continua lembrando onde você está; é só clicar em “Alterar filtros ou aba” para voltar ao topo.</li>
+      <li><b>Percorra as abas na ordem que fizer sentido</b>As abas seguem do geral para o específico. <i>Visão geral</i> dá o retrato rápido. <i>Dados Territoriais</i> reúne população, economia, o IDPEC-SP e os quadros de correlação. <i>Ecossistema Criativo</i> aprofunda: PIB criativo, mercado de trabalho e intensidade criativa, empresas criativas da Receita Federal, gasto público com cultura e comércio exterior. <i>Regiões Turísticas</i> mostra, no mapa do Estado, a região turística do território, o peso da economia criativa, o gasto com cultura e o CPF da cultura dos municípios e quais unidades Senac atuam ali. <i>Dados Educacionais</i> traz IDEB, fluxo escolar e infraestrutura das escolas. A escolha feita nos filtros vale para todas elas.</li>
+      <li><b>Pergunte ao próprio painel</b>Todo título diz a unidade e o ano. Quando aparecer o botão “?”, clique: ele explica, em linguagem direta, o que o indicador mede e como ler. Passe o mouse sobre barras, pontos e linhas para ver o detalhe; nos ofícios criativos, por exemplo, o balão explica o quociente locacional (QL) de cada ofício como “quantos profissionais há para cada 100 que a média paulista levaria a esperar”.</li>
+      <li><b>Leia as relações com cuidado</b>Nos Quadros 1 e 2 de <i>Dados Territoriais</i>, a correlação de Spearman mostra o quanto cada componente do IDPEC-SP acompanha a concentração criativa entre os municípios. Ela indica regularidades, não causas. Um município sozinho não tem correlação própria: por isso o Quadro 2 repete a correlação do Estado como referência para ler a posição do município.</li>
+      <li><b>Compare territórios</b>Em <i>Comparar territórios</i>, junte até seis municípios, regiões, GOs ou unidades e veja tabela e gráfico lado a lado. É o jeito mais rápido de responder “estamos acima ou abaixo dos vizinhos?”. Para comparar com um único território em todo o painel, use “Comparar com”, no alto: cartões, frases-síntese e gráficos passam a usar essa referência (laranja) ao lado do território (azul), e o quadro Território × referência, na Visão geral, mostra os dois lado a lado.</li>
+      <li><b>Leve a conversa para a equipe</b>A aba <i>Boletim estratégico</i> tem duas modalidades. <b>Ecossistema Criativo</b> transforma os dados do território selecionado em um documento de dez páginas: panorama, setores com mais potencial, pontos de ancoragem da oferta e caminhos para começar. <b>Economia Criativa na Região Turística</b> gera uma síntese de quatro páginas da região turística em foco (a do município escolhido ou a escolhida na aba Regiões Turísticas): números da região comparados ao Estado, municípios, cultura, presença Senac e setores criativos que podem apoiar o turismo. O botão “Baixar PDF” abre a impressão do navegador; escolha “Salvar como PDF” para levar à reunião. O boletim muda sempre que o recorte muda.</li>
+      <li><b>Confira a origem de cada número</b>Abaixo de cada gráfico, “Ver dados” abre a tabela do território e “Copiar dados” leva os números para uma planilha. A aba <i>Glossário &amp; Metodologia</i> explica cada indicador e lista fontes, períodos e datas de coleta.</li>
+    </ol>
+    <div class="prose">
+      <h3>Perguntas que o painel ajuda a responder</h3>
+      <ul>
+        <li><b>Qual o peso da economia criativa na minha cidade?</b> Comece pela Visão geral e confirme em Ecossistema Criativo, onde aparecem o emprego formal criativo e o PIB criativo.</li>
+        <li><b>Quem são os negócios criativos daqui, e eles duram?</b> Em Ecossistema Criativo, as empresas criativas mostram porte, setores, aberturas e fechamentos e a mortalidade em até cinco anos.</li>
+        <li><b>Onde estão os profissionais criativos?</b> O Triângulo Criativo separa quem cria dentro dos setores criativos (especializados), quem cria em outros setores (incorporados) e quem dá suporte (apoio).</li>
+        <li><b>Por onde a unidade pode começar?</b> O Boletim estratégico aponta os setores de maior potencial e os menos estruturados, com sugestões de público, comunicação e tipos de oferta.</li>
+        <li><b>Com quem o território divide roteiros turísticos, e quem do Senac está lá?</b> Em Regiões Turísticas, veja a região do município, o gasto das prefeituras com cultura, quais municípios têm o CPF da cultura (clique no “?” ao lado de um CPF incompleto para entender o que falta) e quais unidades Senac cobrem a região.</li>
+        <li><b>Como estamos frente aos pares?</b> Em Dados Territoriais, o Quadro 2 compara o município com os de mesmo porte; em Comparar territórios, com quem você escolher.</li>
+      </ul>
+      <h3>Uma palavra sobre os dados</h3>
+      <p>As bases do painel são públicas e oficiais, e cada uma tem o seu tempo: o emprego formal mais recente é de 2024, o cadastro de empresas é de janeiro de 2026, o PIB é de 2023. O painel é revisto todo mês, no dia 16 (ou no dia útil seguinte), quando alguma base ganha versão nova. Empresas (Receita Federal), estabelecimentos (IBGE) e vínculos (RAIS) são unidades diferentes: o painel as mostra lado a lado, mas não as soma.</p>
+      <h3>Declaração de acessibilidade</h3>
+      <p>O painel tem como referência as Diretrizes de Acessibilidade para Conteúdo Web (WCAG 2.2), nível AA. Esta declaração descreve o que a versão Beta oferece e o que ainda não está resolvido. Situação em 13/12/2026: <b>conformidade parcial</b>.</p>
+      <ul>
+        <li><b>Teclado:</b> o primeiro Tab mostra o botão “Pular para o conteúdo da aba”. Nas abas, as setas, Home e End trocam de página. Filtros, botões “?”, “Ver dados”, “Copiar dados”, índices internos e quadros recolhidos funcionam com Tab, Enter e Espaço. No ranking e na lista de municípios, Enter seleciona a linha. Na busca de território e nos filtros, as setas percorrem as sugestões, Enter escolhe e Esc fecha a lista.</li>
+        <li><b>Leitores de tela:</b> abas, botões e gráficos têm nomes acessíveis; cada gráfico tem descrição curta, e “Ver dados” abre a mesma informação em tabela, com títulos de coluna. As frases-síntese dizem em texto o principal achado de cada bloco.</li>
+        <li><b>Visão:</b> “Alto contraste” reforça bordas e textos; as cores do texto seguem contraste mínimo de 4,5:1. As comparações não dependem só de cor: valores e rótulos aparecem escritos. O azul fica reservado ao território selecionado e o laranja à referência escolhida em “Comparar com”; os demais gráficos usam outra paleta.</li>
+        <li><b>Movimento:</b> animações de entrada e de carregamento são desligadas quando o aparelho pede menos movimento.</li>
+      </ul>
+      <p><b>Limites conhecidos:</b> o mapa não pode ser percorrido pelo teclado (use o ranking ao lado, que tem os mesmos dados); dicas que aparecem ao passar o mouse sobre barras e pontos não são lidas por leitores de tela (use “Ver dados”); algumas tabelas largas exigem rolagem horizontal em telas pequenas; a verificação foi feita no código e ainda não com usuários de leitores de tela. Encontrou uma barreira? Avise a equipe do Programa Territórios que Criam no Senac Sorocaba.</p>
+    </div>
+  </section>
+</div>
+
+</div>
+<footer class="painel-rodape">Painel Territórios Criativos SENAC SP · Programa Territórios que Criam · Senac Sorocaba · Licença Creative Commons CC BY-NC-SA 4.0</footer>
+<script src="motor/d3.v7.min.js"></script>
+<script src="motor/config.js"></script>
+<script src="motor/dash-shim.js"></script>
+<script src="app.js"></script>
+<script src="boletim-dados.js"></script>
+<script src="boletim.js"></script>
+<script src="beta.js"></script>
+</body>
+</html>
