@@ -1,0 +1,140 @@
+/* ===== Versão Charlie: camada visual ativada pela classe .charlie em #painel (alternável pelo botão no topo) ===== */
+.pg {
+  --ch-navy: #0B1F4D; --ch-azul: #005594; --ch-azul-vivo: #1D6FC4; --ch-ciano: #36B5E5;
+  --ch-laranja: #F7941D; --ch-laranja-esc: #C25F00; --ch-tinta: #14213D; --ch-fundo-a: #F3F7FC;
+  --ch-raio: 16px; --ch-pad: clamp(1rem, 3vw, 2.5rem);
+  --ch-sombra: 0 1px 2px rgba(11,31,77,.06), 0 8px 24px rgba(11,31,77,.08);
+  --ch-sombra-alta: 0 2px 4px rgba(11,31,77,.08), 0 16px 40px rgba(11,31,77,.14);
+}
+.pg [data-vis][hidden] { display: none !important; }
+#dash-root:has(#painel.charlie) { --dash-gutter: 0; }
+.pg.charlie { position: relative; z-index: 0; overflow-x: clip; }
+.pg.charlie .tile .v { font-family: var(--font-anthropic-sans); font-weight: 800; letter-spacing: -.02em; color: var(--ch-azul); }
+.pg.charlie .beta-aviso, .pg.charlie .filtro-compacto { display: none !important; }
+
+/* botão que alterna os visuais */
+.ch-vis { font: 600 .72rem/1 var(--font-anthropic-sans); letter-spacing: .04em; border-radius: 999px; padding: .45rem .8rem; cursor: pointer; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.12); color: #fff; align-self: flex-start; }
+.ch-vis:hover { background: rgba(255,255,255,.22); }
+.ch-vis:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* 1. Abertura */
+.pg.charlie .pg-head {
+  position: relative; overflow: hidden; margin: 0; border: 0; border-radius: 0;
+  background: linear-gradient(155deg, var(--ch-navy) 0%, var(--ch-azul) 55%, var(--ch-azul-vivo) 100%);
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 6vw, 6rem) clamp(5rem, 8vw, 6.5rem);
+  display: grid; column-gap: clamp(1.5rem, 4vw, 4rem); row-gap: 0;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas: "logo take" "title take" "cta meta";
+  align-items: start;
+}
+.pg.charlie .pg-head::before { content: ""; position: absolute; right: -12%; top: -30%; width: 70%; aspect-ratio: 1; pointer-events: none; background: repeating-radial-gradient(circle at center, rgba(255,255,255,.07) 0 2px, transparent 2px 46px); -webkit-mask-image: radial-gradient(circle, #000 0 45%, transparent 70%); mask-image: radial-gradient(circle, #000 0 45%, transparent 70%); }
+.pg.charlie .pg-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, var(--ch-laranja) 0 34%, var(--ch-ciano) 34% 100%); }
+.pg.charlie .pg-head > div:first-of-type { display: contents; }
+.pg.charlie .pg-logo { grid-area: logo; height: 2.6rem; margin-bottom: 1.25rem; position: relative; }
+.pg.charlie .pg-title { grid-area: title; position: relative; font-family: var(--font-anthropic-sans); font-weight: 800; font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.06; letter-spacing: -.025em; color: #fff; margin: 0; }
+.pg.charlie .pg-title .ch-dest { color: var(--ch-laranja); }
+.pg.charlie .pg-title .ch-sub { display: block; width: max-content; white-space: nowrap; font-size: .28em; /* o script ajusta o tamanho para a linha ir do T de "Territórios" ao m de "Criam" */ font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.74); margin-top: .9rem; line-height: 1.35; }
+/* rodapé com a troca de visual */
+.ch-rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-top: 2.5rem; padding: 1.1rem 1.5rem; background: var(--ch-navy); color: rgba(255,255,255,.75); border-radius: var(--cds-radius); font-size: .82rem; }
+.ch-rodape-vis { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.pg.charlie .ch-rodape { margin-top: 0; border-radius: 0; padding: 1.5rem clamp(1rem, 6vw, 6rem); border-top: 6px solid var(--ch-laranja); }
+.pg.charlie .ch-hero-cta { grid-area: cta; display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; position: relative; z-index: 1; }
+.ch-btn { font: 600 .95rem/1 var(--font-anthropic-sans); border: 0; border-radius: 999px; padding: .85rem 1.35rem; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+.ch-btn:hover { transform: translateY(-1px); }
+.ch-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.ch-btn.prim { background: var(--ch-laranja); color: var(--ch-tinta); box-shadow: 0 6px 18px rgba(247,148,29,.35); }
+.ch-btn.prim:hover { background: #ffa53a; }
+.ch-btn.sec { background: rgba(255,255,255,.12); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
+.ch-btn.sec:hover { background: rgba(255,255,255,.2); }
+/* cartão de vidro: frase-síntese (alto) + carga dos dados (baixo) */
+.pg.charlie .pg-head .pg-take, .pg.charlie .pg-head .pg-meta { position: relative; z-index: 1; background: rgba(255,255,255,.1); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.22); margin: 0; max-width: none; }
+.pg.charlie .pg-head .pg-take { grid-area: take; align-self: end; border-bottom: 0; border-radius: 22px 22px 0 0; padding: 1.6rem 1.75rem .9rem; color: rgba(255,255,255,.93); font-size: 1.05rem; line-height: 1.55; }
+.pg.charlie .pg-head .pg-take::before { content: "Um retrato do território"; display: block; font-weight: 700; font-size: 1.12rem; color: #fff; margin-bottom: .7rem; padding-left: 1.4rem; background: radial-gradient(circle at 6px 50%, var(--ch-laranja) 0 6px, rgba(247,148,29,.25) 6px 10px, transparent 10px) no-repeat; }
+.pg.charlie .pg-head .pg-meta { grid-area: meta; border-top: 0; border-radius: 0 0 22px 22px; padding: .2rem 1.75rem 1.5rem; text-align: left; color: rgba(255,255,255,.75); box-shadow: 0 20px 60px rgba(4,15,40,.3); }
+.pg.charlie .pg-head .pg-meta > div:first-child { border-top: 1px solid rgba(255,255,255,.18); padding-top: .9rem; }
+@media (max-width: 860px) {
+  .pg.charlie .pg-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "logo" "title" "cta" "take" "meta"; }
+  .pg.charlie .ch-hero-cta { margin: 1.4rem 0 1.6rem; }
+  .pg.charlie .pg-title { font-size: clamp(1.6rem, 8.4vw, 3rem); }
+}
+
+/* 2. Filtros como painel flutuante */
+.pg.charlie .filters { position: relative; z-index: 2; max-width: 1280px; margin: -3.4rem var(--ch-pad) 1.5rem; border: 0; border-radius: var(--ch-raio); box-shadow: var(--ch-sombra-alta); background: var(--color-panel); padding: clamp(1rem, 2vw, 1.5rem); }
+@media (min-width: 1360px) { .pg.charlie .filters { margin-left: auto; margin-right: auto; } }
+.pg.charlie .filters .frow { font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ch-azul); }
+.pg.charlie .filters .btn { border-radius: 999px; }
+
+/* 3. Barra fixa: abas + números em movimento */
+.pg.charlie .ch-chrome { position: sticky; top: 0; z-index: 30; background: var(--ch-navy); box-shadow: 0 6px 20px rgba(4,15,40,.25); margin-bottom: 0; }
+.pg.charlie .ch-chrome .tabs { max-width: 1280px; margin: 0 auto; padding: 0 var(--ch-pad); border: 0; overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; gap: 0; }
+.pg.charlie .ch-chrome .tabs::-webkit-scrollbar { display: none; }
+.pg.charlie .ch-chrome .tabs-grp .tg { flex: none; }
+.pg.charlie .ch-chrome .tabs-grp .tg + .tg { border-left: 1px solid rgba(255,255,255,.14); border-top: 0; margin: 0 0 0 var(--cds-gap-sm); padding: 0 0 0 var(--cds-gap-sm); }
+.pg.charlie .ch-chrome .tabs-grp .tg.ajuda { flex: none; flex-direction: column; align-items: stretch; border-top: 0; }
+.pg.charlie .ch-chrome .tg-lab { color: rgba(255,255,255,.45); padding-top: .5rem; }
+.pg.charlie .ch-chrome .tg-tabs { flex-wrap: nowrap; }
+.pg.charlie .ch-chrome .tab { color: rgba(255,255,255,.78); white-space: nowrap; font-size: .88rem; padding: .55rem .8rem .7rem; border-bottom: 3px solid transparent; display: inline-flex; align-items: center; gap: .45rem; }
+.pg.charlie .ch-chrome .tab::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.35); }
+.pg.charlie .ch-chrome .tab:hover { color: #fff; }
+.pg.charlie .ch-chrome .tab[aria-selected="true"] { color: #fff; border-bottom-color: var(--ch-ciano); font-weight: 600; background: rgba(54,181,229,.12); }
+.pg.charlie .ch-chrome .tab[aria-selected="true"]::before { background: var(--ch-ciano); box-shadow: 0 0 0 3px rgba(54,181,229,.3); }
+.pg.charlie .ch-chrome .tg.ajuda .tab { font-size: .8rem; }
+.pg.charlie .ch-chrome .tab:focus-visible { outline: 2px solid var(--ch-ciano); outline-offset: -2px; }
+.ch-ticker { position: relative; overflow: hidden; border-top: 1px solid rgba(255,255,255,.08); background: #071636; height: 2.2rem; }
+.ch-ticker-faixa { display: flex; width: max-content; height: 100%; align-items: center; }
+@media (prefers-reduced-motion: no-preference) { .ch-ticker-faixa { animation: ch-rola 60s linear infinite; } .ch-ticker:hover .ch-ticker-faixa { animation-play-state: paused; } }
+@keyframes ch-rola { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ch-ticker-item { display: inline-flex; align-items: baseline; gap: .45rem; padding: 0 1.6rem; color: rgba(255,255,255,.75); font-size: .82rem; white-space: nowrap; }
+.ch-ticker-item b { font-weight: 800; font-size: .95rem; color: var(--ch-ciano); }
+.ch-ticker-item.lj b { color: var(--ch-laranja); }
+.ch-ticker-item + .ch-ticker-item::before { content: "•"; color: rgba(255,255,255,.25); margin-right: 1.6rem; }
+.ch-ticker-rot { position: absolute; left: 0; top: 0; bottom: 0; z-index: 1; display: flex; align-items: center; padding: 0 2.2rem 0 1rem; background: linear-gradient(90deg, #071636 78%, rgba(7,22,54,0)); color: rgba(255,255,255,.55); font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.pg.charlie .subnav { top: 5.6rem; }
+
+/* 4. Abas: largura, cabeçalho e respiro */
+.pg.charlie > section[role="tabpanel"] { max-width: 1280px; margin: 0 auto; padding: 0 var(--ch-pad) 3rem; position: relative; scroll-margin-top: 5.6rem; }
+.pg.charlie > section[role="tabpanel"]::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: linear-gradient(180deg, var(--ch-fundo-a) 0, var(--color-bg) 22rem); }
+.ch-sec-cab { padding: clamp(2rem, 4vw, 3rem) 0 1.5rem; }
+.ch-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: .9rem; }
+.ch-pill { display: inline-flex; align-items: center; gap: .4rem; background: #E6F0FA; color: var(--ch-azul); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .35rem .7rem; border-radius: 6px; }
+.ch-pill::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--ch-laranja); }
+.ch-linha { display: inline-flex; align-items: center; gap: .6rem; color: var(--ch-azul-vivo); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.ch-linha::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+.ch-h2 { font-weight: 800; font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.12; letter-spacing: -.02em; color: var(--ch-tinta); margin: 0 0 .7rem; }
+.ch-h2 em { font-style: normal; color: var(--ch-azul-vivo); }
+.ch-h2 em.lj { color: var(--ch-laranja-esc); }
+.ch-lead { color: var(--color-fg-muted); font-size: 1.02rem; max-width: 52rem; margin: 0; }
+
+/* 5. Atalhos coloridos */
+.ch-atalhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; margin: 0 0 2rem; }
+.ch-atalho { font: inherit; border: 0; text-align: left; cursor: pointer; border-radius: var(--ch-raio); padding: 1.25rem 1.25rem 1.1rem; color: #fff; box-shadow: var(--ch-sombra); transition: transform .18s ease, box-shadow .18s ease; display: flex; flex-direction: column; gap: .5rem; min-height: 9.5rem; }
+.ch-atalho:hover { transform: translateY(-3px); box-shadow: var(--ch-sombra-alta); }
+.ch-atalho:focus-visible { outline: 3px solid var(--ch-tinta); outline-offset: 2px; }
+.ch-atalho .ic { width: 2.4rem; height: 2.4rem; border-radius: 10px; background: rgba(255,255,255,.2); display: grid; place-items: center; }
+.ch-atalho .ic svg { width: 1.3rem; height: 1.3rem; }
+.ch-atalho .t { font-weight: 700; font-size: 1.05rem; line-height: 1.2; }
+.ch-atalho .d { font-size: .82rem; opacity: .9; line-height: 1.4; }
+.ch-atalho .go { margin-top: auto; font-size: .8rem; font-weight: 700; background: rgba(255,255,255,.18); border-radius: 8px; padding: .4rem .6rem; align-self: flex-start; }
+.ch-atalho.c1 { background: linear-gradient(150deg, #0B5FA5, #1D6FC4); }
+.ch-atalho.c2 { background: linear-gradient(150deg, #E07B00, #F7941D); color: #1b1300; }
+.ch-atalho.c3 { background: linear-gradient(150deg, #0E7C86, #17A2A8); }
+.ch-atalho.c4 { background: linear-gradient(150deg, #5B3FBF, #7A5AF0); }
+.ch-atalho.c5 { background: linear-gradient(150deg, #1E7B45, #27A35B); }
+
+/* 6. Cartões e indicadores */
+.pg.charlie .card { border-color: #E3EAF3; border-radius: var(--ch-raio); box-shadow: var(--ch-sombra); }
+.pg.charlie .tile { border-color: #E3EAF3; border-radius: var(--ch-raio); box-shadow: var(--ch-sombra); position: relative; overflow: hidden; transition: transform .18s ease, box-shadow .18s ease; }
+.pg.charlie .tile::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--ch-azul), var(--ch-ciano)); }
+.pg.charlie .tile:nth-child(3n+2)::before { background: linear-gradient(90deg, var(--ch-laranja-esc), var(--ch-laranja)); }
+.pg.charlie .tile:hover { transform: translateY(-2px); box-shadow: var(--ch-sombra-alta); }
+
+/* 7. Voltar ao topo */
+.ch-topo { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40; width: 3rem; height: 3rem; border-radius: 50%; border: 0; cursor: pointer; background: linear-gradient(150deg, var(--ch-azul), var(--ch-azul-vivo)); color: #fff; box-shadow: var(--ch-sombra-alta); display: grid; place-items: center; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
+.ch-topo.on { opacity: 1; pointer-events: auto; transform: none; }
+.ch-topo svg { width: 1.2rem; height: 1.2rem; }
+
+@media print {
+  .pg.charlie .ch-chrome { position: static; }
+  .ch-ticker, .ch-topo, .ch-hero-cta, .ch-atalhos, .ch-vis { display: none !important; }
+  .pg.charlie .pg-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

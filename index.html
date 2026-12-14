@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="boletim.css">
 <link rel="stylesheet" href="beta.css">
+<link rel="stylesheet" href="charlie.css">
 </head>
 <body>
 <div id="dash-root">
@@ -223,8 +224,9 @@
   <header class="pg-head" id="topo">
     <img class="pg-logo" src="logo-senac.svg" alt="Senac">
     <div>
-      <h1 class="pg-title">Painel de Dados - Programa Territórios que Criam | Senac SP</h1>
+      <h1 class="pg-title"><span data-vis="classico">Painel de Dados - Programa Territórios que Criam | Senac SP</span><span data-vis="charlie" hidden>Territórios <span class="ch-dest">que Criam</span><span class="ch-sub">Painel de dados da economia criativa · Senac SP</span></span></h1>
       <p class="pg-take" id="takeaway" data-draw="takeaway" data-source="territorios">—</p>
+      <div class="ch-hero-cta" data-vis="charlie" hidden><button class="ch-btn prim" type="button" data-ch-filtros>Explorar meu território</button><button class="ch-btn sec" type="button" data-ch-aba="boletim">Gerar boletim estratégico</button></div>
     </div>
     <div class="pg-meta">
       <div>Última carga dos dados: <b data-draw="carga" data-source="fontes">—</b></div>
@@ -278,6 +280,7 @@
   </div>
 
 
+  <div class="ch-chrome">
   <nav class="tabs tabs-grp" role="tablist" aria-label="Páginas do painel">
     <div class="tg" role="presentation"><span class="tg-lab" aria-hidden="true">Território</span><div class="tg-tabs" role="presentation">
       <button class="tab" role="tab" type="button" data-tab="visao" aria-selected="true" aria-controls="visao">Visão geral</button>
@@ -296,8 +299,22 @@
       <button class="tab" role="tab" type="button" data-tab="ficha" aria-selected="false" aria-controls="ficha">Ficha técnica</button>
     </div></div>
   </nav>
+  <div class="ch-ticker" data-vis="charlie" hidden aria-label="Indicadores do território selecionado"><span class="ch-ticker-rot" aria-hidden="true">Em números</span><div class="ch-ticker-faixa" data-draw="ch-ticker" data-source="territorios"></div></div>
+  </div>
 
   <section id="visao" role="tabpanel" aria-label="Visão geral">
+    <header class="ch-sec-cab" data-vis="charlie" hidden>
+      <div class="ch-eyebrow"><span class="ch-pill">Território</span><span class="ch-linha">Panorama do recorte</span></div>
+      <h2 class="ch-h2">Visão <em>geral</em> do território</h2>
+      <p class="ch-lead">Os principais números do território escolhido, comparados à referência, num só lugar. Escolha um município, região, GO ou unidade Senac e todas as abas acompanham.</p>
+    </header>
+    <div class="ch-atalhos" data-vis="charlie" hidden>
+      <button class="ch-atalho c1" type="button" data-ch-aba="criativa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><span class="t">Ecossistema criativo</span><span class="d">Setores, empregos e empresas da economia criativa</span><span class="go">Acessar →</span></button>
+      <button class="ch-atalho c2" type="button" data-ch-aba="turismo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></svg></span><span class="t">Regiões turísticas</span><span class="d">Cultura, presença Senac e setores para o turismo</span><span class="go">Acessar →</span></button>
+      <button class="ch-atalho c3" type="button" data-ch-aba="territorio"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span class="t">Dados territoriais</span><span class="d">População, PIB e infraestrutura cultural</span><span class="go">Acessar →</span></button>
+      <button class="ch-atalho c4" type="button" data-ch-aba="educacao"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg></span><span class="t">Dados educacionais</span><span class="d">Escolas, matrículas e IDEB</span><span class="go">Acessar →</span></button>
+      <button class="ch-atalho c5" type="button" data-ch-aba="boletim"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span class="t">Boletim estratégico</span><span class="d">Gere o documento do território em PDF</span><span class="go">Acessar →</span></button>
+    </div>
     <p class="hint">Selecione um município no mapa ou nos filtros acima: todas as páginas passam a mostrar aquele território. Use "Limpar seleção" para voltar ao Estado.</p>
     <div class="kpis">
       <div class="tile"><div class="lab">População (Censo 2022, hab.)<button class="help" type="button" aria-expanded="false" aria-controls="h-pop" aria-label="Ajuda: população">?</button></div>
@@ -378,6 +395,7 @@
   </section>
 
   <section id="criativa" role="tabpanel" aria-label="Ecossistema Criativo" hidden>
+    <header class="ch-sec-cab" data-vis="charlie" hidden><div class="ch-eyebrow"><span class="ch-pill">Território</span><span class="ch-linha">Classificação FIRJAN · CEMPRE · RAIS</span></div><h2 class="ch-h2">Ecossistema <em class="lj">criativo</em></h2><p class="ch-lead">Setores, trabalho, empresas, gasto público e comércio exterior da economia criativa no território.</p></header>
     <nav class="subnav" aria-label="Seções desta aba"><span>Ir para:</span><button type="button" data-ir="eco-setor">Setor criativo</button><button type="button" data-ir="intensidade">Trabalho criativo</button><button type="button" data-ir="empresas">Empresas</button><button type="button" data-ir="gastos">Gasto público</button><button type="button" data-ir="comex">Comércio exterior</button></nav>
     <details class="siglas"><summary>Siglas usadas nesta aba</summary><dl>
       <dt>CEMPRE</dt><dd>Cadastro Central de Empresas do IBGE: estabelecimentos e empregos formais.</dd>
@@ -670,6 +688,7 @@
   </section>
 
   <section id="educacao" role="tabpanel" aria-label="Dados Educacionais" hidden>
+    <header class="ch-sec-cab" data-vis="charlie" hidden><div class="ch-eyebrow"><span class="ch-pill">Território</span><span class="ch-linha">INEP · Censo Escolar · IDEB</span></div><h2 class="ch-h2">Dados <em>educacionais</em></h2><p class="ch-lead">Escolas, matrículas e resultados de aprendizagem, base para pensar a oferta formativa do Senac.</p></header>
     <details class="siglas"><summary>Siglas usadas nesta aba</summary><dl>
       <dt>IDEB</dt><dd>Índice de Desenvolvimento da Educação Básica (INEP), de 0 a 10: aprendizado e aprovação.</dd>
       <dt>INEP</dt><dd>Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira.</dd>
@@ -719,6 +738,7 @@
   </section>
 
   <section id="territorio" role="tabpanel" aria-label="Dados Territoriais" hidden>
+    <header class="ch-sec-cab" data-vis="charlie" hidden><div class="ch-eyebrow"><span class="ch-pill">Território</span><span class="ch-linha">População, economia e infraestrutura</span></div><h2 class="ch-h2">Dados <em>territoriais</em></h2><p class="ch-lead">Quem vive no território, como a economia se distribui e que infraestrutura cultural e educacional está disponível.</p></header>
     <nav class="subnav" aria-label="Seções desta aba"><span>Ir para:</span><button type="button" data-ir="terr-topo">Território</button><button type="button" data-ir="idpec">Potencial (IDPEC-SP)</button><button type="button" data-ir="card-corr">O que explica a concentração</button><button type="button" data-ir="card-gov">Governança cultural</button><button type="button" data-ir="card-pop">População e economia</button><button type="button" data-ir="card-municipios">Municípios</button></nav>
     <details class="siglas"><summary>Siglas usadas nesta aba</summary><dl>
       <dt>IDPEC-SP</dt><dd>Índice de Desenvolvimento Potencial da Economia Criativa, adaptado do índice da ESPM para os 645 municípios paulistas.</dd>
@@ -873,6 +893,7 @@
   </section>
 
   <section id="turismo" role="tabpanel" aria-label="Regiões Turísticas" hidden>
+    <header class="ch-sec-cab" data-vis="charlie" hidden><div class="ch-eyebrow"><span class="ch-pill">Território</span><span class="ch-linha">Setur-SP · Mapa do Turismo 2025</span></div><h2 class="ch-h2">Regiões <em>turísticas</em></h2><p class="ch-lead">A que região turística o território pertence, o peso da economia criativa nela e os setores que podem fortalecer a oferta turística.</p></header>
     <p class="hint">Regionalização do turismo paulista (Setur-SP, mapa de 2025, em diálogo com o Mapa do Turismo Brasileiro 2025). Informação complementar: mostra a que região turística pertence o território e o peso da economia criativa nessa região. Clique em um município no mapa para selecioná-lo, ou escolha uma região na lista.</p>
     <div class="kpis k4">
       <div class="tile"><div class="lab">Região turística</div><div class="v" data-draw="tur-regiao" data-source="territorios">—</div><div class="s" data-draw="tur-regiao-s" data-source="territorios"></div></div>
@@ -958,6 +979,7 @@
   </section>
 
   <section id="comparar" role="tabpanel" aria-label="Comparar territórios" hidden>
+    <header class="ch-sec-cab" data-vis="charlie" hidden><div class="ch-eyebrow"><span class="ch-pill">Ferramentas</span><span class="ch-linha">Lado a lado</span></div><h2 class="ch-h2">Comparar <em>territórios</em></h2><p class="ch-lead">Coloque vários territórios lado a lado nos mesmos indicadores.</p></header>
     <p class="hint">Escolha até 6 territórios (municípios, regiões ou o Estado) para comparar lado a lado. Clique em um nome para removê-lo.</p>
     <div class="card" id="card-cmp-sel">
       <div class="card-ctl"><select class="dash-select" data-draw="cmp-add" data-source="territorios" aria-label="Adicionar território à comparação"></select><button class="btn" id="cmp-atual" type="button">Adicionar o território selecionado</button><button class="btn" id="cmp-limpar" type="button">Limpar comparação</button></div>
@@ -1005,6 +1027,7 @@
   </section>
 
   <section id="boletim" role="tabpanel" aria-label="Boletim estratégico" hidden>
+    <header class="ch-sec-cab" data-vis="charlie" hidden><div class="ch-eyebrow"><span class="ch-pill">Ferramentas</span><span class="ch-linha">Documento para suporte analítico</span></div><h2 class="ch-h2">Boletim <em class="lj">estratégico</em></h2><p class="ch-lead">Uma leitura do território em um documento pronto para apoiar reuniões e decisões sobre a atuação da unidade, seja para conhecer melhor o ecossistema criativo local ou compreender a dinâmica das cadeias produtivas criativas em uma região turística. É só baixar o PDF.</p></header>
     <div class="bol-wrap">
     <div class="bol-bar">
       <div class="bol-modo" role="group" aria-label="Modalidade do boletim"><span class="k">Modalidade</span><button class="bol-mod" type="button" data-bmod="eco" aria-pressed="true">Ecossistema Criativo</button><button class="bol-mod" type="button" data-bmod="rt" aria-pressed="false">Economia Criativa na Região Turística</button></div>
@@ -1240,6 +1263,7 @@
   </section>
 
   <section id="glossario" role="tabpanel" aria-label="Glossário e metodologia" hidden>
+    <header class="ch-sec-cab" data-vis="charlie" hidden><div class="ch-eyebrow"><span class="ch-pill">Ajuda</span><span class="ch-linha">Conceitos e fontes</span></div><h2 class="ch-h2">Glossário &amp; <em>metodologia</em></h2><p class="ch-lead">O que cada indicador significa, de onde vem e como foi calculado.</p></header>
     <div class="prose">
       <h2 class="sec-h">Glossário de indicadores</h2>
       <p>Antes de usar um número para decidir, vale saber de onde ele vem e o que ele consegue (e não consegue) dizer. Esta aba responde a três perguntas: o que cada indicador mede, como ele é calculado e qual a fonte. Todos vêm de bases públicas oficiais; quando o painel faz uma estimativa, isso está dito aqui e no botão “?” do gráfico. Para ver os dados de cada gráfico, use “Ver dados” ou “Copiar dados” logo abaixo dele; as fontes, os períodos e as datas de coleta estão na tabela “Fontes e data de coleta”, mais abaixo nesta aba.</p>
@@ -1336,6 +1360,7 @@
   </section>
 
   <section id="ficha" role="tabpanel" aria-label="Ficha técnica" hidden>
+    <header class="ch-sec-cab" data-vis="charlie" hidden><div class="ch-eyebrow"><span class="ch-pill">Ajuda</span><span class="ch-linha">Créditos</span></div><h2 class="ch-h2">Ficha <em>técnica</em></h2><p class="ch-lead">Quem desenvolveu o painel, versão e licença de uso.</p></header>
     <div class="prose">
       <h2 class="sec-h">Ficha técnica</h2>
       <div class="card" style="max-width:44rem">
@@ -1346,9 +1371,9 @@
           <dt>Técnico responsável</dt><dd>Felipo Abreu</dd>
           <dt>Docentes mediadores</dt><dd>Giovanna Tegani e Filipe Lea Plaza</dd>
           <dt>Apoios de área</dt><dd>Michelle Santos e Simone Gonçalves</dd>
-          <dt>Versão</dt><dd>Beta (em teste) · dezembro de 2026</dd>
+          <dt>Versão</dt><dd>Charlie (Beta, em teste) · dezembro de 2026</dd>
         </dl>
-        <p class="ficha-beta">Esta é a versão Beta do Painel Territórios Criativos SENAC SP: navegação em grupos, frases-síntese, comparação com uma referência à escolha, aba Regiões Turísticas e boletim estratégico em duas modalidades. Sugestões e correções podem ser enviadas à equipe do Programa Territórios que Criam no Senac Sorocaba.</p>
+        <p class="ficha-beta">Esta é a versão Charlie do Painel Territórios Criativos SENAC SP, com nova interface (abertura com a frase-síntese do território, barra fixa de abas com indicadores em movimento, atalhos e cabeçalhos por aba). O visual clássico continua disponível pelo botão no rodapé. A versão reúne as novidades da Beta: navegação em grupos, frases-síntese, comparação com uma referência à escolha, aba Regiões Turísticas e boletim estratégico em duas modalidades. Sugestões e correções podem ser enviadas à equipe do Programa Territórios que Criam no Senac Sorocaba.</p>
       </div>
       <p>O painel reúne bases públicas e oficiais (IBGE, Receita Federal, Ministério do Trabalho, INEP, Ministério da Cultura, Tesouro Nacional, MDIC, FIRJAN, Secretaria de Turismo e Viagens do Estado de São Paulo e Ministério do Turismo, entre outras) e as organiza pelo recorte territorial do Senac SP. As fontes, os períodos e os métodos estão na aba Glossário &amp; Metodologia.</p>
       <p>Licença: Creative Commons CC BY-NC-SA 4.0. O conteúdo pode ser compartilhado e adaptado para fins não comerciais, com crédito ao Programa Territórios que Criam (Senac SP) e mantendo a mesma licença.</p>
@@ -1356,6 +1381,7 @@
   </section>
 
   <section id="comousar" role="tabpanel" aria-label="Como usar" hidden>
+    <header class="ch-sec-cab" data-vis="charlie" hidden><div class="ch-eyebrow"><span class="ch-pill">Ajuda</span><span class="ch-linha">Primeiros passos</span></div><h2 class="ch-h2">Como <em>usar</em> o painel</h2><p class="ch-lead">Um roteiro rápido para navegar, filtrar e interpretar os dados.</p></header>
     <div class="prose">
       <h2 class="sec-h">Como usar o painel</h2>
       <p>Este painel foi pensado para quem decide no dia a dia: gerentes, técnicos e docentes que querem entender a economia criativa do seu território antes de planejar uma oferta. Não é preciso instalar nada nem conhecer estatística. Tudo começa por uma pergunta simples: <b>de qual território você quer falar?</b></p>
@@ -1392,10 +1418,14 @@
       <p><b>Limites conhecidos:</b> o mapa não pode ser percorrido pelo teclado (use o ranking ao lado, que tem os mesmos dados); dicas que aparecem ao passar o mouse sobre barras e pontos não são lidas por leitores de tela (use “Ver dados”); algumas tabelas largas exigem rolagem horizontal em telas pequenas; a verificação foi feita no código e ainda não com usuários de leitores de tela. Encontrou uma barreira? Avise a equipe do Programa Territórios que Criam no Senac Sorocaba.</p>
     </div>
   </section>
+  <footer class="ch-rodape" id="rodape">
+    <span>Painel Territórios Criativos SENAC SP · Programa Territórios que Criam · Senac Sorocaba · CC BY-NC-SA 4.0</span>
+    <span class="ch-rodape-vis"><span data-vis="charlie" hidden>Você está na versão Charlie.</span><span data-vis="classico">Você está no visual clássico.</span><button class="ch-vis" type="button" data-ch-vis="classico" data-vis="charlie" hidden>Ver visual clássico</button><button class="ch-vis" type="button" data-ch-vis="charlie" data-vis="classico">Ver versão Charlie</button></span>
+  </footer>
+  <button class="ch-topo" type="button" data-vis="charlie" hidden aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 </div>
 
 </div>
-<footer class="painel-rodape">Painel Territórios Criativos SENAC SP · Programa Territórios que Criam · Senac Sorocaba · Licença Creative Commons CC BY-NC-SA 4.0</footer>
 <script src="d3.v7.min.js"></script>
 <script src="config.js"></script>
 <script src="dash-shim.js"></script>
@@ -1403,5 +1433,6 @@
 <script src="boletim-dados.js"></script>
 <script src="boletim.js"></script>
 <script src="beta.js"></script>
+<script src="charlie.js"></script>
 </body>
 </html>
