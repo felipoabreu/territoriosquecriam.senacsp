@@ -55,6 +55,24 @@
     document.querySelectorAll('.ch-chrome').forEach((c) => obsBarra.observe(c));
   }
 
+  // setas da faixa de abas: avançam e voltam quando as abas não cabem numa linha
+  document.querySelectorAll('.ch-chrome').forEach((chrome) => {
+    const faixa = chrome.querySelector('.tabs');
+    if (!faixa) return;
+    const marca = () => {
+      const max = faixa.scrollWidth - faixa.clientWidth;
+      chrome.classList.toggle('pode-esq', faixa.scrollLeft > 4);
+      chrome.classList.toggle('pode-dir', max > 4 && faixa.scrollLeft < max - 4);
+    };
+    chrome.querySelectorAll('[data-ch-seta]').forEach((b) => b.addEventListener('click', () => {
+      faixa.scrollBy({left: Number(b.getAttribute('data-ch-seta')) * Math.max(160, faixa.clientWidth * 0.6), behavior: 'smooth'});
+    }));
+    faixa.addEventListener('scroll', marca, {passive: true});
+    faixa.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => t.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: 'smooth'})));
+    if ('ResizeObserver' in window) { const obsFaixa = new ResizeObserver(marca); obsFaixa.observe(faixa); }
+    marca();
+  });
+
   // voltar ao topo: aparece quando a abertura sai da tela
   const topo = document.getElementById('topo');
   document.querySelectorAll('.ch-topo').forEach((b) => {

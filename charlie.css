@@ -63,13 +63,31 @@
 @media (min-width: 1360px) { .pg.charlie .filters { margin-left: auto; margin-right: auto; } }
 .pg.charlie .filters .frow { font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ch-azul); }
 .pg.charlie .filters .btn { border-radius: 999px; }
+/* listas das caixas de busca abrem por cima da barra fixa de abas */
+.pg.charlie .filters:focus-within { z-index: 31; }
+/* Comparar com, Buscar território e os botões: três colunas iguais, alinhadas às linhas de cima */
+.pg.charlie .filters > label, .pg.charlie .filters > label.busca-lab { flex: 1 1 13rem; min-width: min(100%, 13rem); }
+.pg.charlie .filters .f-acoes { flex: 1 1 13rem; justify-content: flex-end; align-self: flex-end; margin-left: 0; min-height: 2.3rem; align-items: center; }
+.pg.charlie .filters .busca-unica { position: relative; }
+.pg.charlie .filters .busca-unica .busca-msg { position: absolute; left: 0; right: 0; top: 100%; margin-top: 2px; }
+.pg.charlie .filters .busca-unica .search, .pg.charlie .filters .cb .search { height: 2.3rem; box-sizing: border-box; }
 
 /* 3. Barra fixa: abas + números em movimento */
 .pg.charlie .ch-chrome { position: sticky; top: 0; z-index: 30; background: var(--ch-navy); box-shadow: 0 6px 20px rgba(4,15,40,.25); margin-bottom: 0; }
-.pg.charlie .ch-chrome .tabs { max-width: 1280px; margin: 0 auto; padding: 0 var(--ch-pad); border: 0; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 1.25rem; overflow: visible; }
-.pg.charlie .ch-chrome .tabs-grp .tg, .pg.charlie .ch-chrome .tabs-grp .tg + .tg, .pg.charlie .ch-chrome .tabs-grp .tg.ajuda { flex: 0 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: stretch; border: 0; margin: 0; padding: 0; }
+.pg.charlie .ch-chrome .tabs { max-width: 1280px; margin: 0 auto; padding: 0 var(--ch-pad); border: 0; display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0 1.25rem; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-behavior: smooth; }
+.pg.charlie .ch-chrome .tabs::-webkit-scrollbar { display: none; }
+.pg.charlie .ch-chrome .tabs-grp .tg, .pg.charlie .ch-chrome .tabs-grp .tg + .tg, .pg.charlie .ch-chrome .tabs-grp .tg.ajuda { flex: none; min-width: 0; display: flex; flex-direction: column; align-items: stretch; border: 0; margin: 0; padding: 0; }
 .pg.charlie .ch-chrome .tg-lab { color: rgba(255,255,255,.45); padding: .5rem .6rem 0; }
-.pg.charlie .ch-chrome .tg-tabs { display: flex; flex-wrap: wrap; gap: 0; }
+.pg.charlie .ch-chrome .tg-tabs { display: flex; flex-wrap: nowrap; gap: 0; }
+/* setas nas extremidades da faixa de abas: aparecem só quando há abas escondidas daquele lado */
+.ch-seta { display: none; }
+.pg.charlie .ch-seta { display: grid; place-items: center; position: absolute; top: 0; bottom: 2.2rem; z-index: 2; width: 2.75rem; border: 0; padding: 0; cursor: pointer; color: #fff; transition: opacity .2s ease; }
+.pg.charlie .ch-seta span { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--ch-azul-vivo); box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 1.1rem; line-height: 1; }
+.pg.charlie .ch-seta:hover span { background: var(--ch-ciano); color: var(--ch-navy); }
+.pg.charlie .ch-seta:focus-visible span { outline: 2px solid #fff; outline-offset: 2px; }
+.pg.charlie .ch-seta-esq { left: 0; background: linear-gradient(90deg, var(--ch-navy) 55%, rgba(11,31,77,0)); }
+.pg.charlie .ch-seta-dir { right: 0; background: linear-gradient(270deg, var(--ch-navy) 55%, rgba(11,31,77,0)); }
+.pg.charlie .ch-chrome:not(.pode-esq) .ch-seta-esq, .pg.charlie .ch-chrome:not(.pode-dir) .ch-seta-dir { opacity: 0; pointer-events: none; }
 .pg.charlie .ch-chrome .tab { color: rgba(255,255,255,.78); white-space: nowrap; font-size: .84rem; padding: .5rem .6rem .65rem; border-bottom: 3px solid transparent; display: inline-flex; align-items: center; gap: .4rem; }
 .pg.charlie .ch-chrome .tab::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.35); }
 .pg.charlie .ch-chrome .tab:hover { color: #fff; }
@@ -92,7 +110,9 @@
 /* celular: grupos empilhados, abas em pílulas, barra não fixa para não cobrir a tela */
 @media (max-width: 760px) {
   .pg.charlie .ch-chrome { position: relative; }
-  .pg.charlie .ch-chrome .tabs { padding: .35rem var(--ch-pad) .6rem; gap: 0; }
+  .pg.charlie .ch-chrome .tabs { padding: .35rem var(--ch-pad) .6rem; gap: 0; flex-wrap: wrap; overflow: visible; }
+  .pg.charlie .ch-chrome .tg-tabs { flex-wrap: wrap; }
+  .pg.charlie .ch-seta { display: none; }
   .pg.charlie .ch-chrome .tabs-grp .tg, .pg.charlie .ch-chrome .tabs-grp .tg + .tg, .pg.charlie .ch-chrome .tabs-grp .tg.ajuda { flex: 1 1 100%; }
   .pg.charlie .ch-chrome .tabs-grp .tg + .tg { border-top: 1px solid rgba(255,255,255,.1); margin-top: .35rem; }
   .pg.charlie .ch-chrome .tg-lab { padding: .45rem 0 .3rem; }

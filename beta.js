@@ -86,7 +86,7 @@
     }
     if (has(r.idpec)) parts.push('O potencial para desenvolvê-la (IDPEC-SP) é ', mk('territorios', 'idpec', r.cod, F.d1(r.idpec)), ' de 100' + (r.nivel === 'Município' && has(r.idpec_rank) ? ', ' + N0.format(r.idpec_rank) + 'º entre os 645 municípios' : '') + (r.idpec_faixa ? ' (faixa ' + String(r.idpec_faixa).toLowerCase() + ').' : '.'));
     const aba = (id, txt) => lk(txt, () => document.querySelectorAll('.tab[data-tab="' + id + '"]').forEach((b) => { b.click(); b.focus(); }), 'Abrir a aba ' + txt);
-    parts.push(' Siga para ', aba('criativa', 'Ecossistema Criativo'), ' para o detalhe, ou para o ', aba('boletim', 'Boletim estratégico'), ' para a síntese de oferta.');
+    parts.push(' Siga para ', aba('criativa', 'Ecossistema Criativo'), ' para o detalhe ou para o ', aba('boletim', 'Boletim estratégico'), ' para a síntese das informações.');
     if (r.nivel === 'Município' && r.cod_rgi && REF() !== String(r.cod_rgi)) {
       const rg = terr(r.cod_rgi);
       if (rg) parts.push(' Quer ver como ' + nome(r) + ' se sai entre os vizinhos? ', lk('Comparar com a região imediata de ' + nome(rg), () => dash.setParams({ref: String(r.cod_rgi)})), '.');
