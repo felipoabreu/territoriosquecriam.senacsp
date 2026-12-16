@@ -445,7 +445,7 @@
   });
 
   // ===== Onda 3: busca única de território e código curto do recorte =====
-  const ABAS = ['visao', 'criativa', 'territorio', 'educacao', 'comparar', 'boletim', 'comousar', 'glossario', 'ficha'];
+  const ABAS = ['visao', 'criativa', 'cultura', 'territorio', 'educacao', 'comparar', 'boletim', 'comousar', 'glossario', 'ficha'];
   const semAc = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   dash.draw('busca-unica', (el) => {
     const all = rowsOf('territorios'); if (!all) { el.replaceChildren(); return; }
@@ -862,15 +862,16 @@
   });
 
   // ===== Boletim · Economia Criativa na Região Turística (modalidade 2 da aba Boletim estratégico) =====
-  const BM = () => (String(dash.params().bmod ?? '') === 'rt' ? 'rt' : 'eco');
+  const BM = () => { const v = String(dash.params().bmod ?? ''); return v === 'rt' || v === 'cult' ? v : 'eco'; };
   // troca de modalidade: só escuta e liga/desliga hidden e aria-pressed
-  document.querySelectorAll('[data-bmod]').forEach((b) => b.addEventListener('click', () => dash.setParams({bmod: b.dataset.bmod === 'rt' ? 'rt' : ''})));
+  document.querySelectorAll('[data-bmod]').forEach((b) => b.addEventListener('click', () => dash.setParams({bmod: b.dataset.bmod === 'rt' || b.dataset.bmod === 'cult' ? b.dataset.bmod : ''})));
   const syncBM = () => {
     const m = BM();
     document.querySelectorAll('[data-bmod]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.bmod === m)));
-    document.querySelectorAll('#bol-doc').forEach((e) => { if (e.hidden !== (m === 'rt')) e.hidden = m === 'rt'; });
+    document.querySelectorAll('#bol-doc').forEach((e) => { if (e.hidden !== (m !== 'eco')) e.hidden = m !== 'eco'; });
+    document.querySelectorAll('#bol-doc-cult').forEach((e) => { if (e.hidden !== (m !== 'cult')) e.hidden = m !== 'cult'; });
     document.querySelectorAll('#bol-doc-rt').forEach((e) => { if (e.hidden !== (m !== 'rt')) e.hidden = m !== 'rt'; });
-    document.querySelectorAll('[data-bm-so]').forEach((e) => { const h = e.dataset.bmSo !== m; if (e.hidden !== h) e.hidden = h; });
+    document.querySelectorAll('[data-bm-so]').forEach((e) => { const h = !e.dataset.bmSo.split(' ').includes(m); if (e.hidden !== h) e.hidden = h; });
   };
   dash.onData(syncBM); syncBM();
 
@@ -1338,6 +1339,9 @@
     'card-idpec-ind': IDPEC, 'card-idpec-disp': IDPEC + '; IBGE, CEMPRE 2024', 'card-idpec-tab': IDPEC,
     'card-corr': 'Cálculo do painel com IDPEC-SP, IBGE (CEMPRE 2024) e Censo 2022', 'card-gov': 'Ministério da Cultura, Sistema Nacional de Cultura (2026); IBGE, MUNIC 2024 e 2018',
     'card-pop': 'IBGE, Censo 2022 e estimativas de população', 'card-pib': 'IBGE, PIB dos Municípios 2019–2023', 'card-va': 'IBGE, PIB dos Municípios 2021', 'card-ifdm': 'FIRJAN, IFDM edição 2025 (anos-base 2013–2023)',
+    'card-eco-retrato': CEMPRE + ' 2022–2024; Receita Federal, CNPJ (jan/2026); IDPEC-SP; percentis calculados pelo painel', 'card-eco-destaque': CEMPRE + ' 2024; quociente locacional calculado pelo painel',
+    'card-cult-c2': 'Ministério da Cultura, Portal CultBR: PAR habilitados e editais da PNAB (coleta de 15/12/2026)',
+    'card-par-parcelas': 'Ministério da Cultura, painel da PNAB: tabela do PAR do Ciclo 2 (15/12/2026)', 'card-par-metas': 'Ministério da Cultura, painel da PNAB: metas do PAR, parcela 1 (15/12/2026)', 'card-par-cv': 'Ministério da Cultura, painel da PNAB: atividades de Cultura Viva, parcela 1 (15/12/2026)', 'card-par-det': 'Ministério da Cultura, painel da PNAB: detalhamento das atividades, parcela 1 (15/12/2026)',
     'card-municipios': 'IBGE, INEP e FIRJAN', 'card-cmp-tab': 'IBGE, INEP, FIRJAN, MinC e IDPEC-SP', 'card-cmp-bar': 'IBGE, INEP, FIRJAN, MinC e IDPEC-SP',
   };
   document.querySelectorAll('#pular').forEach((b) => b.addEventListener('click', () => {

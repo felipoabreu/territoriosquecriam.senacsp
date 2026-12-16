@@ -195,3 +195,37 @@ details.siglas dd { margin: 0; }
 .pg abbr[title] { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
 .tile .lab > span { min-width: 0; }
 details.siglas > summary:focus-visible, details.conferir > summary:focus-visible { outline: 2px solid var(--senac-laranja); outline-offset: 2px; }
+
+/* Economia da Cultura */
+.cult-goto { display:flex; flex-wrap:wrap; align-items:center; gap:var(--cds-gap-sm); }
+.linkbtn { font:inherit; font-weight:var(--cds-font-weight-medium); color:var(--color-accent, #005594); background:none; border:1px solid currentColor; border-radius:999px; padding:2px 12px; cursor:pointer; }
+.linkbtn:hover { background:color-mix(in srgb, currentColor 10%, transparent); }
+.cult-lead { font-size:var(--cds-font-size-heading, 1.1rem); line-height:1.5; margin:0 0 var(--cds-gap-md); max-width:60rem; }
+.cult-quad-txt .card-n { margin-top:var(--cds-gap-sm); }
+
+/* Perspectiva para o Senac: chamada de reflexão nos panoramas */
+.leitura-senac { display:block; margin-top:.85rem; padding:.7rem 1rem .75rem; border-left:4px solid #D9730A; background:rgba(217,115,10,.09); border-radius:0 10px 10px 0; font-size:.94em; line-height:1.55; }
+.leitura-senac .ls-tag { display:block; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:#B45F06; margin-bottom:.2rem; }
+.leitura-senac .ls-tag::before { content:'◆ '; }
+
+/* PNAB Ciclo 2: parcelas do município */
+.par-chips { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; margin:.4rem 0 .2rem; }
+.par-chip { border:1px solid rgba(0,0,0,.08); border-top:4px solid #D5DBE1; border-radius:10px; padding:.6rem .7rem; background:rgba(255,255,255,.6); }
+.par-chip .pc-h { font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; font-weight:700; opacity:.75; }
+.par-chip .pc-s { font-weight:700; margin:.15rem 0; }
+.par-chip .pc-v { font-size:.85rem; opacity:.85; }
+.par-chip.par-ne .pc-s { opacity:.7; }
+@media (max-width:640px){ .par-chips { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* Boletim · Economia da Cultura: mesma base do boletim da região turística, com acento próprio */
+.bol-cult .rt-reg { color:#8FD3C7; }
+.bol-cult .rt-faixa span:first-child { background:#1F9E8F; }
+.bol-cult .rt-dupla { align-items:start; }
+.bol-cult .rt-dupla .rt-tab { margin:0; }
+.bol-cult .rt-sint-c .leitura-senac { background:rgba(243,146,0,.12); color:inherit; margin-top:3mm; }
+.bol-cult .rt-sint-c .leitura-senac .ls-tag { color:#B45F06; }
+.bol-cult .rt-dupla .rt-bv { white-space:nowrap; }
+/* Boletim Economia da Cultura: coluna em destaque com contraste de leitura (texto branco sobre azul Senac) */
+.bol-cult .rt-tab th.rt-hl { background:#005594; color:#fff; font-weight:800; }
+.bol-cult .rt-tab td.rt-hl { background:#EAF3FB; color:#002E5D; font-weight:700; }
+.bol-cult .rt-tab td.rt-hl .rt-bv { color:#002E5D; }
