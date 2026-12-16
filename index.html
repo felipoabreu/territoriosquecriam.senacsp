@@ -1043,6 +1043,10 @@
   <section id="turismo" role="tabpanel" aria-label="Regiões Turísticas" hidden>
     <header class="ch-sec-cab" data-vis="charlie" hidden><div class="ch-eyebrow"><span class="ch-pill">Território</span><span class="ch-linha">Setur-SP · Mapa do Turismo 2025</span></div><h2 class="ch-h2">Regiões <em>turísticas</em></h2><p class="ch-lead">A que região turística o território pertence, o peso da economia criativa nela e os setores que podem fortalecer a oferta turística.</p></header>
     <p class="hint">Regionalização do turismo paulista (Setur-SP, mapa de 2025, em diálogo com o Mapa do Turismo Brasileiro 2025). Informação complementar: mostra a que região turística pertence o território e o peso da economia criativa nessa região. Clique em um município no mapa para selecioná-lo, ou escolha uma região na lista.</p>
+    <h2 class="sec-h" id="tur-panorama">Panorama da região turística</h2>
+    <p class="lead cult-lead" data-draw="tur-sintese" data-source="territorios governanca segmentos">—</p>
+    <div class="parasaber ps-off" data-draw="tur-parasaber" data-source="territorios gasto_hist intens_setor_mun" role="note" aria-label="Para saber: o que mudou nesta atualização"></div>
+    <div class="persp-slot" data-persp-for="tur-sintese"></div>
     <div class="kpis k4">
       <div class="tile"><div class="lab">Região turística</div><div class="v" data-draw="tur-regiao" data-source="territorios">—</div><div class="s" data-draw="tur-regiao-s" data-source="territorios"></div></div>
       <div class="tile"><div class="lab">Municípios na região</div><div class="v" data-draw="tur-n" data-source="territorios">—</div><div class="s" data-draw="tur-n-s" data-source="territorios"></div></div>
@@ -1061,7 +1065,6 @@
         <p class="helptext" id="h-tur-senac" hidden>Unidade cuja área de atuação inclui mais municípios da região (desempate pela população). Fonte: “Área de atuação das unidades” das GO1, GO2 e GO3 (Senac SP, 26/6/2026). O quadro Cobertura Senac, abaixo, mostra todas as unidades e o percentual de cada uma.</p>
         <div class="v" data-draw="tur-senac" data-source="territorios">—</div><div class="s" data-draw="tur-senac-s" data-source="territorios"></div></div>
     </div>
-    <p class="sintese" data-draw="tur-sintese" data-source="territorios governanca segmentos">—</p>
     <div class="grid wide">
       <div class="card" id="card-tur-mapa">
         <div class="card-h"><h2 class="card-t">Mapa das regiões turísticas</h2><button class="help" type="button" aria-expanded="false" aria-controls="h-tur-mapa" aria-label="Ajuda: mapa das regiões turísticas">?</button></div>
@@ -1180,12 +1183,13 @@
     <div class="bol-bar">
       <div class="bol-modo" role="group" aria-label="Modalidade do boletim"><span class="k">Modalidade</span><button class="bol-mod" type="button" data-bmod="eco" aria-pressed="true">Ecossistema Criativo</button><button class="bol-mod" type="button" data-bmod="cult" aria-pressed="false">Economia da Cultura</button><button class="bol-mod" type="button" data-bmod="rt" aria-pressed="false">Economia Criativa na Região Turística</button></div>
       <div class="bol-modo" data-bm-so="eco cult" role="group" aria-label="Recorte do boletim"><span class="k">Recorte</span><button class="bol-mod" type="button" data-bun="" aria-pressed="true">Unidade Senac</button><span class="cb" data-draw="bol-un-sel" data-source="territorios"></span><button class="bol-mod" type="button" data-bun="cid" aria-pressed="false">Municípios atendidos pela unidade Senac</button><span class="k cid">Cidade</span><span class="cb" data-draw="bol-un-cidade" data-source="territorios"></span><span class="bol-un-nota" data-draw="bol-un-nota" data-source="territorios"></span></div>
+      <div class="bol-modo" data-bm-so="rt" hidden role="group" aria-label="Região turística do boletim"><span class="k">Região turística</span><span class="cb" data-draw="bolrt-sel" data-source="territorios"></span><span class="bol-un-nota" data-draw="bolrt-sel-nota" data-source="territorios"></span></div>
       <div class="bol-tt" data-bm-so="eco"><span class="k">Boletim estratégico do recorte escolhido</span><b data-draw="bol-titulo" data-source="bol_ficha">—</b></div>
       <div class="bol-tt" data-bm-so="cult" hidden><span class="k">Boletim Economia da Cultura do recorte escolhido</span><b data-draw="bolc-titulo" data-source="territorios">—</b></div>
-      <div class="bol-tt" data-bm-so="rt" hidden><span class="k">Boletim da região turística em foco (aba Regiões Turísticas)</span><b data-draw="bolrt-titulo" data-source="territorios">—</b></div>
+      <div class="bol-tt" data-bm-so="rt" hidden><span class="k">Boletim da região turística escolhida</span><b data-draw="bolrt-titulo" data-source="territorios">—</b></div>
       <button class="bol-btn" id="bol-pdf" type="button" aria-label="Baixar o boletim em PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>Baixar PDF</button>
       <button class="bol-btn sec" id="bol-print" type="button">Imprimir</button>
-      <p class="bol-nota">O boletim é refeito a cada troca de recorte nos filtros. Ao clicar em Baixar PDF, o navegador abre a janela de impressão: escolha “Salvar como PDF”, papel A4, sem margens e com gráficos de fundo. Nome sugerido: <span data-draw="bol-pdf-nome" data-source="bol_ficha">—</span>.</p>
+      <p class="bol-nota">O boletim é refeito a cada troca de recorte nos filtros. Ao clicar em Baixar PDF, o navegador abre a janela de impressão: escolha “Salvar como PDF”, papel A4, sem margens e com gráficos de fundo. Nome sugerido: <span data-bm-so="eco" data-draw="bol-pdf-nome" data-source="bol_ficha">—</span><span data-bm-so="cult" hidden data-draw="bolc-pdf-nome" data-source="territorios">—</span><span data-bm-so="rt" hidden data-draw="bolrt-pdf-nome" data-source="territorios">—</span>.</p>
       <p class="bol-nota" id="bol-pdf-status" role="status" hidden></p>
     </div>
 
@@ -1358,7 +1362,7 @@
 
     <div id="bol-doc-cult-slot" hidden></div>
     <div class="bol-doc bol-rt" id="bol-doc-rt" hidden>
-      <div data-draw="bolrt-aviso" data-source="territorios"></div>
+      
       <section class="bol-page rt-capa" id="bolrt-p1">
         <div class="rt-hero">
           <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -1543,7 +1547,7 @@
       <li><b>Pergunte ao próprio painel</b>Todo título diz a unidade e o ano. Quando aparecer o botão “?”, clique: ele explica, em linguagem direta, o que o indicador mede e como ler. Passe o mouse sobre barras, pontos e linhas para ver o detalhe; nos ofícios criativos, por exemplo, o balão explica o quociente locacional (QL) de cada ofício como “quantos profissionais há para cada 100 que a média paulista levaria a esperar”.</li>
       <li><b>Leia as relações com cuidado</b>Nos Quadros 1 e 2 de <i>Dados Territoriais</i>, a correlação de Spearman mostra o quanto cada componente do IDPEC-SP acompanha a concentração criativa entre os municípios. Ela indica regularidades, não causas. Um município sozinho não tem correlação própria: por isso o Quadro 2 repete a correlação do Estado como referência para ler a posição do município.</li>
       <li><b>Compare territórios</b>Em <i>Comparar territórios</i>, junte até seis municípios, regiões, GOs ou unidades e veja tabela e gráfico lado a lado. É o jeito mais rápido de responder “estamos acima ou abaixo dos vizinhos?”. Para comparar com um único território em todo o painel, use “Comparar com”, no alto: cartões, frases-síntese e gráficos passam a usar essa referência (laranja) ao lado do território (azul), e o quadro Território × referência, na Visão geral, mostra os dois lado a lado.</li>
-      <li><b>Leve a conversa para a equipe</b>A aba <i>Boletim estratégico</i> tem três modalidades. <b>Ecossistema Criativo</b> transforma os dados do território selecionado em um documento de dez páginas: panorama, setores com mais potencial, pontos de ancoragem da oferta e caminhos para começar. <b>Economia Criativa na Região Turística</b> gera uma síntese de quatro páginas da região turística em foco (a do município escolhido ou a escolhida na aba Regiões Turísticas): números da região comparados ao Estado, municípios, cultura, presença Senac e setores criativos que podem apoiar o turismo. O botão “Baixar PDF” abre a impressão do navegador; escolha “Salvar como PDF” para levar à reunião. <b>Economia da Cultura</b> reúne, em quatro páginas, Sistema Nacional de Cultura, financiamento público, PNAB Ciclo 2 (parcelas, editais e Cultura Viva) e a perspectiva para o Senac, no mesmo recorte do Ecossistema Criativo. O boletim muda sempre que o recorte muda.</li>
+      <li><b>Leve a conversa para a equipe</b>A aba <i>Boletim estratégico</i> tem três modalidades. <b>Ecossistema Criativo</b> transforma os dados do território selecionado em um documento de dez páginas: panorama, setores com mais potencial, pontos de ancoragem da oferta e caminhos para começar. <b>Economia Criativa na Região Turística</b> gera uma síntese de quatro páginas da região turística escolhida no próprio boletim (ou a do município selecionado): números da região comparados ao Estado, municípios, cultura, presença Senac e setores criativos que podem apoiar o turismo. O botão “Baixar PDF” abre a impressão do navegador; escolha “Salvar como PDF” para levar à reunião. <b>Economia da Cultura</b> reúne, em sete páginas, Sistema Nacional de Cultura, financiamento público, PNAB Ciclo 2 (parcelas, editais e Cultura Viva), a perspectiva para o Senac, os pontos de ancoragem para a estratégia local e os caminhos possíveis para iniciar a atuação, no mesmo recorte do Ecossistema Criativo. O boletim muda sempre que o recorte muda.</li>
       <li><b>Confira a origem de cada número</b>Abaixo de cada gráfico, “Ver dados” abre a tabela do território e “Copiar dados” leva os números para uma planilha. A aba <i>Glossário &amp; Metodologia</i> explica cada indicador e lista fontes, períodos e datas de coleta.</li>
     </ol>
     <div class="prose">

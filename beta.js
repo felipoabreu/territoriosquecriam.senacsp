@@ -948,12 +948,29 @@
   const cel = (tag, cls, kids) => mkEl(tag, cls, kids);
   const vazioRT = (e) => e.replaceChildren();
 
-  dash.draw('bolrt-aviso', (e) => {
-    if (!rtMapa()) return vazioRT(e);
-    const f = regRT();
-    if (f) return vazioRT(e);
-    e.replaceChildren(mkEl('p', 'rt-aviso', ['Para emitir este boletim, escolha um município que faça parte de uma região turística nos filtros do topo, ou escolha a região na aba ', mkEl('b', null, ['Regiões Turísticas']), ' (lista do mapa). O boletim usa a região em foco.']));
-  });
+
+  // PDF da modalidade Região Turística: nome do arquivo com a região escolhida e impressão só deste documento
+  window.BOL_RT_ARQ = () => { const f = regRT(); return f ? 'Boletim_Regiao_Turistica_' + String(f.nome).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/&/g, 'e').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '') + '_' + new Date().toISOString().slice(0, 10) + '.pdf' : null; };
+  dash.draw('bolrt-pdf-nome', (e) => { e.textContent = window.BOL_RT_ARQ() || 'escolha uma região turística'; });
+  const rtPrint = (arq) => {
+    const a = document.getElementById('bol-doc-rt'); if (!a || a.hidden) return;
+    const o = document.title; document.title = arq.replace(/\.pdf$/, '');
+    const marks = [];
+    for (let x = a; x && x.parentElement && x !== document.body; x = x.parentElement) { x.classList.add('bol-cadeia'); marks.push([x, 'bol-cadeia']); [...x.parentElement.children].forEach((s) => { if (s !== x) { s.classList.add('bol-oculto'); marks.push([s, 'bol-oculto']); } }); }
+    document.documentElement.classList.add('bol-imprimindo');
+    let done = false; const fim = () => { if (done) return; done = true; document.title = o; document.documentElement.classList.remove('bol-imprimindo'); marks.forEach(([x, k]) => x.classList.remove(k)); window.removeEventListener('afterprint', fim); };
+    window.addEventListener('afterprint', fim);
+    try { window.print(); } catch (err) { fim(); document.querySelectorAll('#bol-pdf-status').forEach((s) => { s.hidden = false; s.textContent = 'A impressão foi bloqueada neste ambiente. Abra o painel no site (GitHub Pages) para baixar o PDF.'; }); return; }
+    setTimeout(fim, 60000);
+  };
+  document.querySelectorAll('#bol-pdf, #bol-print').forEach((b) => b.addEventListener('click', (ev) => {
+    if (BM() !== 'rt') return;
+    ev.stopImmediatePropagation();
+    const arq = window.BOL_RT_ARQ();
+    if (!arq) { document.querySelectorAll('#bol-pdf-status').forEach((s) => { s.hidden = false; s.textContent = 'Escolha uma região turística no campo acima para emitir o boletim.'; }); return; }
+    document.querySelectorAll('#bol-pdf-status').forEach((s) => { s.hidden = true; });
+    rtPrint(arq);
+  }, true));
   dash.draw('bolrt-titulo', (e) => { const f = regRT(); e.textContent = f ? 'Região turística ' + f.nome : 'Nenhuma região turística em foco'; });
   dash.draw('bolrt-nome', (e) => { const f = regRT(); e.textContent = f ? f.nome : '—'; if (f) e.dataset.tam = f.nome.length > 30 ? 'p' : f.nome.length > 18 ? 'm' : 'g'; });
   dash.draw('bolrt-folio', (e) => { const f = regRT(); e.textContent = 'Economia Criativa na Região Turística' + (f ? ' · ' + f.nome : ''); });
@@ -1045,11 +1062,61 @@
     e.replaceChildren(mkEl('p', null, [t.join('').trim()]));
   });
 
+
+  // ===== Regiões turísticas: Perspectiva para o Senac e #ParaSaber =====
+  const lsTur = (txt) => { if (!txt) return null; const s = document.createElement('span'); s.className = 'leitura-senac'; const t = document.createElement('strong'); t.className = 'ls-tag'; t.textContent = 'Perspectiva para o Senac'; const b = document.createElement('span'); b.className = 'ls-txt'; b.textContent = txt; s.append(t, b); return s; };
+  const slotTur = (el) => { const s = document.querySelector('[data-persp-for="tur-sintese"]'); if (!s) return; s.replaceChildren(); const l = el.querySelector('.leitura-senac'); if (l) s.append(l); };
+  const perspTur = (f, sp) => {
+    const onde = f.nome ? 'na região ' + f.nome : 'nas regiões turísticas do território';
+    const sg = segTur(f.muns) || [], b = sg.filter((x) => x.tipo === 'base').slice(0, 3), e = sg.filter((x) => x.tipo === 'estimular' || x.tipo === 'criar').slice(0, 2);
+    let t = b.length ? 'A oportunidade está em desenvolver competências em ' + listaE(b.map((x) => x.seg.toLowerCase())) + ', orientadas à experiência do visitante ' + onde + ', como ' + b[0].papel + '.'
+      : 'A oportunidade está em desenvolver competências criativas orientadas à experiência do visitante ' + onde + ', em rede com os municípios que compartilham roteiros e governança turística.';
+    const extra = [];
+    if (e.length) extra.push(' Para completar a oferta, ' + listaE(e.map((x) => x.seg.toLowerCase())) + (e.length === 1 ? ', ainda pouco presente, pode ser estimulado' : ', ainda pouco presentes, podem ser estimulados') + ' com ofertas de entrada, em frentes como ' + e[0].papel + '.');
+    const gq = gastoReg(f.muns), cq = cpfReg(f.muns);
+    if (sp && has(gq.pc) && has(sp.gc_mun_pc_2025) && gq.pc < sp.gc_mun_pc_2025 * 0.95) extra.push(' Com gasto cultural abaixo da média paulista, formação em elaboração de projetos e captação de recursos ajuda a financiar a programação cultural do destino.');
+    else if (cq.n && cq.comp / cq.n < 0.5) extra.push(' Como menos da metade dos municípios comprova o CPF da cultura completo, a gestão pública da cultura também é uma frente de formação.');
+    return t + extra.slice(0, 2).join('');
+  };
+  const psTurIt = (dir, tone, txt) => ({dir, tone, txt});
+  const psTurVar = (p) => (p > 0 ? '+' : '−') + N1.format(Math.abs(p)) + '%';
+  dash.draw('tur-parasaber', (el) => {
+    const off = () => { el.classList.add('ps-off'); el.replaceChildren(); };
+    const M = rtMapa(); if (!M) return off();
+    const f = rtFoco(), a = rtAlvo(), ms = a.muns; if (!ms.length) return off();
+    const it = [], dirOf = (p, tol) => (Math.abs(p) < tol ? 'eq' : p > 0 ? 'up' : 'down');
+    const ids = new Set(ms.map((x) => String(x.cod)));
+    const p25 = ms.reduce((s, x) => s + (x.pop_2025 || 0), 0), p26 = ms.reduce((s, x) => s + (x.pop_2026 || 0), 0);
+    const gh = rowsOf('gasto_hist');
+    if (gh) {
+      const G = new Map(); gh.forEach((x) => { if (x.esfera !== 'Prefeituras' || !ids.has(String(x.cod)) || (x.ano !== 2024 && x.ano !== 2025)) return; const o = G.get(String(x.cod)) || {}; o[x.ano] = x.cultura_real; G.set(String(x.cod), o); });
+      let g4 = 0, g5 = 0, q4 = 0, q5 = 0, nn = 0;
+      ms.forEach((x) => { const o = G.get(String(x.cod)); if (!o || !has(o[2024]) || !has(o[2025]) || !x.pop_2024 || !x.pop_2025) return; nn++; g4 += o[2024]; g5 += o[2025]; q4 += x.pop_2024; q5 += x.pop_2025; });
+      const gr = gastoReg(ms);
+      if (q4 && q5 && g4 > 0) { const a4 = g4 / q4, a5 = nn === gr.n && has(gr.pc) ? gr.pc : g5 / q5, p = (a5 - a4) / a4 * 100, d = dirOf(p, 1); it.push(psTurIt(d, d === 'eq' ? 'eq' : d === 'up' ? 'pos' : 'neg', d === 'eq' ? 'O gasto das prefeituras com cultura manteve-se em torno de ' + F.brl2(a5) + ' por habitante em 2025.' : 'O gasto das prefeituras com cultura ' + (d === 'up' ? 'subiu' : 'caiu') + ' de ' + F.brl2(a4) + ' por habitante em 2024 para ' + F.brl2(a5) + ' em 2025 (' + psTurVar(p) + ', já descontada a inflação).')); }
+    }
+    const is = rowsOf('intens_setor_mun');
+    if (is) {
+      let v4 = 0, v5 = 0; is.forEach((x) => { if (String(x.setor) !== 'TOTAL' || !ids.has(String(x.cod))) return; v5 += x.rais_vinc || 0; v4 += x.rais_vinc_2024 || 0; });
+      if (v4 > 0) { const p = (v5 - v4) / v4 * 100, d = dirOf(p, 1); it.push(psTurIt(d, d === 'eq' ? 'eq' : d === 'up' ? 'pos' : 'neg', d === 'eq' ? 'O emprego formal nos setores criativos ficou estável: ' + F.int(v5) + ' vínculos em 2025.' : 'O emprego formal nos setores criativos ' + (d === 'up' ? 'cresceu' : 'diminuiu') + ' de ' + F.int(v4) + ' vínculos em 2024 para ' + F.int(v5) + ' em 2025 (' + psTurVar(p) + ').')); }
+    }
+    if (p25 > 0 && p26 > 0) { const p = (p26 - p25) / p25 * 100, d = dirOf(p, 0.1); it.push(psTurIt(d, d === 'eq' ? 'eq' : 'neu', d === 'eq' ? 'A população estimada manteve-se em ' + F.int(p26) + ' habitantes em 2026.' : 'A população estimada ' + (d === 'up' ? 'cresceu' : 'diminuiu') + ' de ' + F.int(p25) + ' (2025) para ' + F.int(p26) + ' habitantes (2026), ' + psTurVar(p) + '.')); }
+    if (!it.length) return off();
+    el.classList.remove('ps-off');
+    const h = document.createElement('div'); h.className = 'ps-h';
+    const tag = document.createElement('strong'); tag.className = 'ps-tag'; tag.textContent = '#ParaSaber';
+    const sub = document.createElement('span'); sub.className = 'ps-sub'; sub.textContent = 'o que mudou ' + (f ? 'na região ' + f.nome : (terr() && terr().nivel === 'Estado') ? 'nos municípios das regiões turísticas' : 'nos municípios turísticos do território') + ' na atualização de dezembro de 2026';
+    h.append(tag, sub);
+    const ul = document.createElement('ul'); ul.className = 'ps-list';
+    it.forEach((x) => { const li = document.createElement('li'); li.className = 'ps-' + x.tone; const ic = document.createElement('span'); ic.className = 'ps-ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = {up: '▲', down: '▼', eq: '●'}[x.dir]; const t = document.createElement('span'); t.textContent = x.txt; li.append(ic, t); ul.append(li); });
+    el.replaceChildren(h, ul);
+  });
   dash.draw('tur-sintese', (el) => {
+    { const s0 = document.querySelector('[data-persp-for="tur-sintese"]'); if (s0) s0.replaceChildren(); }
     const M = rtMapa(); if (!M) return el.replaceChildren();
     const f = rtFoco(), r = terr(), sp = terr('35');
     const est = sp && has(sp.cri_part_emp) ? ' (Estado: ' + F.pct2(sp.cri_part_emp) + ')' : '';
-    if (f) { put(el, textoRegiao(f, r, M, sp)); return; }
+    if (f) { put(el, [...textoRegiao(f, r, M, sp).slice(0, 4).map((s, i) => (i === 0 ? s.replace(/ habitantes/, ' habitantes (Censo 2022)') : s)), lsTur(perspTur(f, sp))]); slotTur(el); return; }
     if (!r || r.nivel === 'Estado') {
       put(el, ['O turismo paulista está organizado em ' + N0.format(M.regs.length) + ' regiões turísticas, que reúnem ' + N0.format(M.munReg.size) + ' dos ' + N0.format(M.nMun) + ' municípios do Estado. Ao escolher um município ou uma região na lista do mapa, esta página mostra quem faz parte da região, o peso da economia criativa, o apoio público à cultura, a presença do Senac e os setores criativos que podem fortalecer a oferta turística.']);
       return;
@@ -1057,7 +1124,8 @@
     if (r.nivel === 'Município') { put(el, [nome(r) + ' não aparece em nenhuma das regiões turísticas desta base. Isso pode significar que o município não aderiu à regionalização do turismo ou que a lista ainda precisa ser atualizada; o quadro “Para quem quer conferir”, no fim da página, explica a origem dos dados. Os vizinhos podem ser vistos no mapa, que mostra as regiões ao redor.']); return; }
     const z = rtNoTerr();
     if (!z.regs.length) { put(el, [lugar(r) + ', nenhum município faz parte das regiões turísticas desta base.']); return; }
-    put(el, [lugar(r) + ', ' + N0.format(z.muns.length) + ' dos ' + N0.format(z.total) + ' municípios fazem parte de ' + (z.regs.length === 1 ? 'uma região turística, ' + z.regs[0].nome : N0.format(z.regs.length) + ' regiões turísticas, como ' + listaE(z.regs.slice(0, 3).map((x) => x.nome)) + (z.regs.length > 3 ? ' e outras' : '')) + '. Os quadros abaixo somam esses municípios; para ler uma região inteira, inclusive os municípios fora deste recorte, escolha-a na lista do mapa.']);
+    const zl = lsTur(perspTur({nome: null, muns: z.muns}, sp));
+    put(el, [zl, lugar(r) + ', ' + N0.format(z.muns.length) + ' dos ' + N0.format(z.total) + ' municípios fazem parte de ' + (z.regs.length === 1 ? 'uma região turística, ' + z.regs[0].nome : N0.format(z.regs.length) + ' regiões turísticas, como ' + listaE(z.regs.slice(0, 3).map((x) => x.nome)) + (z.regs.length > 3 ? ' e outras' : '')) + '. Os quadros abaixo somam esses municípios; para ler uma região inteira, inclusive os municípios fora deste recorte, escolha-a na lista do mapa.']); slotTur(el);
   });
 
   dash.draw('tur-sel', (el) => {

@@ -2486,10 +2486,41 @@
         <div class="rt-sec"><span class="rt-ic ac">✦</span><div><h3 data-draw="bolc-h4" data-source="territorios">Quem compõe o recorte</h3><p class="rt-sub2" data-draw="bolc-h4s" data-source="territorios">—</p></div></div>
         <table class="rt-tab" data-draw="bolc-tab4" data-source="territorios governanca par_c2 cultbr"></table>
         <p class="rt-cap" data-draw="bolc-cap4" data-source="territorios">—</p>
-        <div class="rt-sintese"><div class="rt-sint-h"><span class="rt-ic">✦</span><h3>Síntese</h3><div class="bol-logo rt-sint-logo" role="img" aria-label="Senac"></div></div><div class="rt-sint-c" data-draw="bolc-sintese" data-source="territorios governanca pnab par_c2 cultbr"></div>
-          <div class="rt-fecho"><div><b>Boletim · Economia da Cultura.</b> Gerado pelo Painel de Dados do Programa Territórios que Criam | Senac SP.<br>Elaboração: Senac Sorocaba&nbsp;&nbsp;|&nbsp;&nbsp;TDP responsável: Felipo Abreu</div><span class="bol-cc" role="img" aria-label="Licença Creative Commons CC BY-NC-SA"></span></div>
-        </div>
         <div class="bol-folio"><span data-draw="bolc-folio" data-source="territorios">—</span><span>4</span></div>
+      </section>
+      <section class="bol-page rt-pg" id="bolc-p5">
+        <div class="bol-logo" role="img" aria-label="Senac"></div>
+        <div class="rt-sec"><span class="rt-ic az">✦</span><div><h3>Pontos de ancoragem para a estratégia local</h3><p class="rt-sub2">Onde a política cultural do recorte oferece base para a atuação do Senac</p></div></div>
+        <table class="rt-tab rt-anc" data-draw="bolc-anc" data-source="territorios governanca pnab par_c2 par_det cultbr"></table>
+        <h4 class="rt-h4">Públicos para começar</h4>
+        <div class="rt-cards" data-draw="bolc-pub" data-source="territorios governanca par_c2 cultbr"></div>
+        <p class="rt-cap">Cada âncora parte de um dado já apresentado nas páginas anteriores (Sistema Nacional de Cultura, PNAB, painel do PAR e Portal CultBR) e indica onde a formação do Senac pode se apoiar. São pontos de partida para a conversa da equipe, não metas.</p>
+        <div class="bol-folio"><span data-draw="bolc-folio" data-source="territorios">—</span><span>5</span></div>
+      </section>
+      <section class="bol-page rt-pg" id="bolc-p6">
+        <div class="bol-logo" role="img" aria-label="Senac"></div>
+        <div class="rt-sec"><span class="rt-ic lj">✦</span><div><h3>Caminhos possíveis para iniciar a atuação</h3><p class="rt-sub2">Perspectivas estratégicas e primeiros passos</p></div></div>
+        <div class="rt-dupla" data-draw="bolc-cam" data-source="territorios governanca pnab par_c2 par_det cultbr"></div>
+        <h4 class="rt-h4">Perguntas para a conversa da equipe</h4>
+        <ul class="rt-perg" data-draw="bolc-perg" data-source="territorios par_det"></ul>
+        <div class="rt-sintese"><div class="rt-sint-h"><span class="rt-ic">✦</span><h3>Síntese</h3><div class="bol-logo rt-sint-logo" role="img" aria-label="Senac"></div></div><div class="rt-sint-c" data-draw="bolc-sintese" data-source="territorios governanca pnab par_c2 cultbr"></div>
+        </div>
+        <div class="bol-folio"><span data-draw="bolc-folio" data-source="territorios">—</span><span>6</span></div>
+      </section>
+      <section class="bol-page rt-pg" id="bolc-p7">
+        <div class="bol-logo" role="img" aria-label="Senac"></div>
+        <div class="rt-sec"><span class="rt-ic ac">✦</span><div><h3>Caminhos possíveis para iniciar a atuação</h3><p class="rt-sub2">Primeiros passos</p></div></div>
+        <ol class="rt-passos" data-draw="bolc-passos" data-source="territorios governanca pnab par_c2 par_det cultbr"></ol>
+        <p class="rt-cap">Os caminhos combinam os dados do recorte com a lógica de atuação do Senac: ofertas regulares onde a demanda já é visível e pilotos com escuta onde ela ainda precisa ser confirmada. Revise-os sempre que o painel for atualizado, em especial a cada nova parcela da PNAB.</p>
+        <h4 class="rt-h4">Fontes e notas de leitura</h4>
+        <div class="rt-fontes">
+          <p><b>Sistema Nacional de Cultura:</b> Ministério da Cultura, cadastro até fev/2026; CPF da Cultura completo exige conselho e fundo em lei e plano vigente comprovados.</p>
+          <p><b>Financiamento:</b> Tesouro Nacional, Siconfi/DCA 2025 (despesa empenhada na função Cultura); PNAB Ciclos 1 e 2 (Ministério da Cultura, dados abertos); Lei Rouanet captada por proponentes do recorte, 2019–2025 (SALIC).</p>
+          <p><b>PNAB Ciclo 2:</b> painel de dados da PNAB (tabela do PAR, 15/12/2026; execução do objeto, 11/12/2026) e Portal CultBR (editais, coleta de 15/12/2026).</p>
+          <p><b>Notas de cautela:</b> parte da PNAB também aparece no orçamento municipal, por isso as fontes são comparadas, não somadas; dados de identificação pessoal não são usados.</p>
+        </div>
+        <div class="rt-sintese rt-fim"><div class="rt-fecho"><div><b>Boletim · Economia da Cultura.</b> Gerado pelo Painel de Dados do Programa Territórios que Criam | Senac SP.<br>Elaboração: Senac Sorocaba&nbsp;&nbsp;|&nbsp;&nbsp;TDP responsável: Felipo Abreu</div><span class="bol-cc" role="img" aria-label="Licença Creative Commons CC BY-NC-SA"></span></div></div>
+        <div class="bol-folio"><span data-draw="bolc-folio" data-source="territorios">—</span><span>7</span></div>
       </section>
     </div>`;
   document.querySelectorAll('#bol-doc-cult-slot').forEach((s) => { if (!document.getElementById('bol-doc-cult')) s.insertAdjacentHTML('afterend', BOLC_HTML); });
@@ -2687,5 +2718,87 @@
     ev.stopImmediatePropagation();
     const arq = window.BOL_CULT_ARQ && window.BOL_CULT_ARQ(); if (arq) bcPrint(arq);
   }, true));
+
+  // ===== Boletim · Economia da Cultura: pontos de ancoragem e caminhos para iniciar a atuação =====
+  const bcBase = (r) => {
+    const sp = cur('35'), mun = r.nivel === 'Município', ms = bcMuns(r).map((x) => x.cod), n = ms.length, c = degCount(ms);
+    const p = parOf(r.cod), cb = cbOf(r.cod), d = dash.data('par_det');
+    const prev = p ? ['2', '3', '4'].reduce((s, k) => s + (p['p' + k + '_v_prev'] || 0) + (p['p' + k + '_v_anl'] || 0), 0) : 0;
+    let segs = [];
+    if (d.status === 'ok') {
+      const row = (Array.isArray(d.data) ? d.data : []).find((x) => String(x.cod) === String(r.cod) && x.esfera === 'M');
+      let m = row ? row.seg || {} : {}; if (typeof m === 'string') { try { m = JSON.parse(m); } catch (x) { m = {}; } }
+      segs = Object.entries(m).map(([k, v]) => [k, Number(v) || 0]).filter((x) => x[1] > 0 && !/^(Outros|Não se aplica)$/.test(x[0])).sort((a, b) => b[1] - a[1]).slice(0, 3).map((x) => x[0]);
+    }
+    const dg = mun ? degrau(govOf(r.cod)) : null, gap = mun ? dg < 4 : c[4] < n, semAd = c[0] + c[1];
+    const ex = r.pnab_c1_exec_pct, exs = sp ? sp.pnab_c1_exec_pct : null, exBaixa = has(ex) && has(exs) && ex < exs - 10;
+    const gBaixo = has(r.gc_mun_pc_2025) && sp && has(sp.gc_mun_pc_2025) && r.gc_mun_pc_2025 < sp.gc_mun_pc_2025 * 0.95;
+    const cv = p ? (p.cv_pontos_n || 0) + (p.cv_pontoes_n || 0) : 0, cvPr = p ? (p.cv_premio_n || 0) : 0;
+    return {sp, mun, n, c, p, cb, prev, segs, dg, gap, semAd, ex, exs, exBaixa, gBaixo, cv, cvPr, nm: bNome(r)};
+  };
+  const bLE = (l) => (l.length <= 1 ? (l[0] || '') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1]);
+  const lsl = (l) => l.map((s) => s.toLowerCase());
+  dash.draw('bolc-anc-lead', (e) => {
+    const r = bcR(); if (!r) return e.replaceChildren();
+    e.replaceChildren(bQuote('az', 'Conhecido o retrato da cultura ' + (r.nivel === 'Município' ? 'em ' + nomeL(r) : 'no recorte') + ', a pergunta muda: em que pontos a política cultural já em curso pode sustentar ofertas do Senac? Cada âncora abaixo liga um dado a uma oportunidade de formação.'));
+  });
+  dash.draw('bolc-anc', (tb) => {
+    const r = bcR(); if (!r || !rowsOf('governanca') || !rowsOf('par_c2')) return tb.replaceChildren();
+    const b = bcBase(r), rows = [];
+    rows.push(['Gestão pública da cultura', b.mun ? DEG[b.dg] + ' no Sistema Nacional de Cultura.' : F.int(b.c[4]) + ' de ' + F.int(b.n) + ' municípios com CPF da Cultura completo' + (b.semAd ? '; ' + F.int(b.semAd) + ' ainda sem adesão publicada.' : '.'),
+      b.gap ? 'Formação de gestores e conselheiros municipais de cultura para completar conselho, plano e fundo, condição para os repasses fundo a fundo.' : 'Qualificação da gestão de fundos, editais e conselhos, para consolidar o sistema já instalado.']);
+    if (b.p) rows.push(['Recursos da PNAB em circulação', 'Ciclo 2: ' + F.brl2(r.pnab_c2_anual_pc) + ' por habitante ao ano' + (b.prev ? '; as parcelas 2 a 4 somam ' + F.brlc(b.prev) + ' a liberar.' : '.'),
+      'Oficinas de elaboração de projetos, orçamento e prestação de contas antes de cada nova parcela, para que agentes culturais locais acessem os recursos.']);
+    if (b.cb || has(b.ex)) rows.push(['Editais e execução', (b.cb ? (b.cb.ed_n ? F.int(b.cb.ed_n) + (b.cb.ed_n === 1 ? ' edital' : ' editais') + ' registrados no CultBR' + (b.cb.ed_abertos ? ', ' + F.int(b.cb.ed_abertos) + ' abertos' : '') : 'Nenhum edital registrado no CultBR') : '') + (has(b.ex) ? (b.cb ? '; ' : '') + 'Ciclo 1 executado em ' + F.pct1(b.ex) + (b.mun || r.nivel !== 'Estado' ? ' (Estado: ' + F.pct1(b.exs) + ')' : '') : '') + '.',
+      b.cb && !b.cb.ed_n && b.cb.par_hab ? 'Apoio à elaboração de chamadas públicas e ao desenho de editais, para que o plano habilitado chegue aos agentes culturais.' : b.exBaixa ? 'Gestão de projetos e prestação de contas de recursos públicos, para elevar a execução no novo ciclo.' : 'Acompanhamento dos projetos contemplados: produção cultural, gestão de carreiras e circulação.']);
+    if (b.cv || b.cvPr) rows.push(['Cultura Viva e redes comunitárias', F.int(b.cv) + (b.cv === 1 ? ' Ponto ou Pontão de Cultura' : ' Pontos e Pontões de Cultura') + ' e ' + F.int(b.cvPr) + ' prêmios planejados na parcela 1.',
+      'Formação de gestores de Pontos de Cultura em gestão, comunicação e sustentabilidade financeira das iniciativas de base comunitária.']);
+    if (b.segs.length) rows.push(['Linguagens priorizadas no plano', bLE(b.segs) + (b.segs.length === 1 ? ' é o segmento mais citado' : ' são os segmentos mais citados') + ' nas atividades da parcela 1.',
+      'Cursos livres e técnicos nessas linguagens, conectados às atividades que a PNAB vai financiar no território.']);
+    if (has(r.gc_mun_pc_2025) && r.nivel !== 'Estado') rows.push(['Orçamento próprio da cultura', F.brl2(r.gc_mun_pc_2025) + ' por habitante em 2025 (média das prefeituras paulistas: ' + F.brl2(b.sp.gc_mun_pc_2025) + ').',
+      b.gBaixo ? 'Captação de recursos e articulação de parcerias, para ampliar o financiamento da programação cultural além do orçamento municipal.' : 'Programação cultural com orçamento próprio relevante: espaço para parcerias com a prefeitura em formação continuada de artistas e produtores.']);
+    tb.replaceChildren(bHead([['Âncora'], ['O que os dados mostram'], ['Onde o Senac pode se apoiar']]), bEl('tbody', null, rows.slice(0, 6).map(([a, x, y]) => bEl('tr', null, [bTd('rt-nm', [a]), bTd(null, [x]), bTd('rt-op', [y])]))));
+  });
+  dash.draw('bolc-pub', (e) => {
+    const r = bcR(); if (!r || !rowsOf('governanca') || !rowsOf('par_c2')) return e.replaceChildren();
+    const b = bcBase(r), cards = [];
+    cards.push(bCard('az', 'Gestores e conselheiros', b.mun ? (b.gap ? 'Prioridade' : 'Consolidação') : F.int(b.n - b.c[4]), b.mun ? (b.gap ? 'o município ainda não comprova o CPF da Cultura completo' : 'CPF da Cultura completo: foco em qualificar fundos e editais') : 'municípios sem CPF da Cultura completo', null, null));
+    cards.push(bCard('lj', 'Agentes e proponentes culturais', b.prev ? F.brlc(b.prev) : (b.cb ? F.int(b.cb.ed_n) : '—'), b.prev ? 'nas parcelas 2 a 4 da PNAB, ainda a liberar' : 'editais da PNAB registrados no CultBR', b.cb && b.cb.ed_abertos ? F.int(b.cb.ed_abertos) + ' editais abertos' : null, null));
+    cards.push(bCard('ac', 'Pontos de Cultura', F.int(b.cv), (b.cv === 1 ? 'Ponto ou Pontão planejado' : 'Pontos e Pontões planejados') + ' na parcela 1', b.cvPr ? F.int(b.cvPr) + ' prêmios Cultura Viva' : null, null));
+    e.replaceChildren(...cards);
+  });
+  dash.draw('bolc-cam', (e) => {
+    const r = bcR(); if (!r || !rowsOf('governanca') || !rowsOf('par_c2')) return e.replaceChildren();
+    const b = bcBase(r);
+    const amp = ['Elaboração de projetos culturais e captação de recursos (PNAB, Lei Rouanet e editais estaduais)', 'Produção cultural e gestão de carreiras e negócios culturais'];
+    if (b.segs.length) amp.push('Cursos em ' + bLE(lsl(b.segs.slice(0, 2))) + ', linguagens priorizadas no plano');
+    if (b.cb && b.cb.ed_n) amp.push('Acompanhamento dos contemplados nos ' + F.int(b.cb.ed_n) + ' editais: execução, comunicação e prestação de contas');
+    const esc = [];
+    if (b.gap) esc.push('Turma piloto para gestores e conselheiros municipais de cultura');
+    if (b.cv) esc.push('Encontro com os Pontos de Cultura para mapear demandas de gestão e comunicação');
+    if (b.cb && !b.cb.ed_n && b.cb.par_hab) esc.push('Oficina com a secretaria de cultura para desenhar as próximas chamadas públicas');
+    if (b.exBaixa) esc.push('Clínica de prestação de contas para quem executou recursos no Ciclo 1');
+    if (b.gBaixo) esc.push('Roda de conversa sobre captação e parcerias para a programação cultural');
+    if (esc.length < 2) esc.push('Escuta com coletivos e agentes culturais para confirmar interesses e horários');
+    const col = (tit, sub, l, cor) => bEl('table', 'rt-tab rt-cam ' + cor, [bHead([[tit + ' · ' + sub]]), bEl('tbody', null, l.slice(0, 4).map((x) => bEl('tr', null, [bTd(null, [x])])))]);
+    e.replaceChildren(col('Onde ampliar', 'ofertas regulares', amp, 'az'), col('Onde escutar', 'pilotos e escuta', esc, 'lj'));
+  });
+  dash.draw('bolc-passos', (e) => {
+    const r = bcR(); if (!r || !rowsOf('governanca') || !rowsOf('par_c2')) return e.replaceChildren();
+    const b = bcBase(r), quem = b.mun ? 'a secretaria de cultura e o conselho municipal de ' + nomeL(r) : 'as secretarias de cultura e os conselhos dos municípios do recorte', l = [];
+    l.push(['Aproximar-se de quem faz a política.', ' Conversar com ' + quem + ' para conhecer o calendário das próximas parcelas da PNAB' + (b.prev ? ' (' + F.brlc(b.prev) + ' previstos)' : '') + ' e os editais em preparação.']);
+    l.push(['Oferecer uma primeira oficina.', b.cb && b.cb.ed_abertos ? ' Aproveitar os ' + F.int(b.cb.ed_abertos) + ' editais abertos com uma oficina curta de inscrição e elaboração de propostas.' : ' Programar uma oficina curta de elaboração de projetos antes da abertura dos próximos editais.']);
+    if (b.cv) l.push(['Chegar às redes comunitárias.', ' Visitar ou reunir os Pontos de Cultura do recorte para ouvir demandas de gestão e comunicação.']);
+    else if (b.gap) l.push(['Apoiar a estrutura da política.', ' Propor uma formação para conselheiros e gestores, ligada a completar o CPF da Cultura.']);
+    if (b.segs.length) l.push(['Testar uma linguagem.', ' Abrir uma turma em ' + b.segs[0].toLowerCase() + ', segmento mais citado no plano, e medir a procura.']);
+    l.push(['Acompanhar e ajustar.', ' Voltar ao painel a cada atualização para acompanhar parcelas, editais e execução, e revisar as ofertas.']);
+    e.replaceChildren(...l.slice(0, 5).map(([h, t]) => bEl('li', null, [bEl('b', null, [h]), t])));
+  });
+  dash.draw('bolc-perg', (e) => {
+    const r = bcR(); if (!r) return e.replaceChildren();
+    const b = bcBase(r);
+    const q = ['Quais agentes e coletivos culturais ' + (b.mun ? 'de ' + nomeL(r) : 'do recorte') + ' já procuram a unidade, e para quê?', 'Que parceiros (secretaria, conselho, Pontos de Cultura) podem co-organizar a primeira ação?', b.segs.length ? 'Como as ofertas em ' + bLE(lsl(b.segs.slice(0, 2))) + ' conversam com o que a unidade já oferece?' : 'Que linguagens artísticas a unidade já atende e quais faltam no território?'];
+    e.replaceChildren(...q.map((x) => bEl('li', null, [x])));
+  });
   dash.draw('bolc-pdf-nome', (e) => { e.textContent = (window.BOL_CULT_ARQ && window.BOL_CULT_ARQ()) || '—'; });
 })();

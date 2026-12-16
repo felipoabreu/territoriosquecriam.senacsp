@@ -254,3 +254,29 @@ details.siglas > summary:focus-visible, details.conferir > summary:focus-visible
 .cult-lead + .parasaber { margin-top:.9rem; margin-bottom:.9rem; }
 .persp-slot .leitura-senac { margin-top:0; margin-bottom:1.1rem; }
 .persp-slot:empty { display:none; }
+
+/* Panorama, #ParaSaber e Perspectiva com a mesma largura */
+.cult-lead { max-width:none; }
+.cult-lead, .parasaber, .persp-slot .leitura-senac { box-sizing:border-box; width:100%; }
+
+/* Boletim Economia da Cultura: âncoras e caminhos */
+.bol-cult .rt-anc td { vertical-align:top; line-height:1.4; }
+.bol-cult .rt-anc td.rt-nm { width:24%; border-left:1.2mm solid var(--ac, #5FB4E5); }
+.bol-cult .rt-anc tr:nth-child(2n) td.rt-nm { border-left-color:var(--lj, #F39200); }
+.bol-cult .rt-anc td.rt-op { width:40%; color:var(--bz-esc, #002E5D); background:#F5F9FD; }
+.bol-cult .rt-dupla .rt-cam td { line-height:1.4; }
+.bol-cult .rt-cam.lj th { background:var(--lj, #F39200); }
+.bol-cult .rt-passos { list-style:none; counter-reset:passo; margin:0 0 3mm; padding:0; display:grid; gap:1.6mm; }
+.bol-cult .rt-passos li { counter-increment:passo; position:relative; padding:2.2mm 3mm 2.2mm 11mm; background:#fff; border-radius:3mm; box-shadow:0 .5mm 2mm rgba(0,46,93,.07); font-size:8.4pt; line-height:1.45; color:var(--tinta, #1d2b3a); }
+.bol-cult .rt-passos li::before { content:counter(passo); position:absolute; left:3mm; top:2mm; width:5.6mm; height:5.6mm; border-radius:50%; background:var(--lj, #F39200); color:#fff; font-weight:800; font-size:8pt; display:flex; align-items:center; justify-content:center; }
+.bol-cult .rt-passos li b { color:var(--bz-esc, #002E5D); }
+.bol-cult .rt-perg { margin:0 0 3mm; padding:0 0 0 5mm; font-size:8.4pt; line-height:1.5; color:var(--bz-esc, #002E5D); }
+.bol-cult .rt-perg li { margin-bottom:1mm; }
+.bol-cult .rt-dupla .rt-cam { font-size:7.8pt; }
+.bol-cult .rt-dupla .rt-cam td { font-size:7.8pt; padding:1.6mm 2.2mm; }
+.bol-cult #bolc-p6 .rt-sintese + .rt-cap { margin-top:2mm; }
+.bol-cult .rt-fontes { font-size:7.6pt; line-height:1.45; color:var(--tinta,#1d2b3a); margin:0 0 4mm; }
+.bol-cult .rt-fontes p { margin:0 0 1.4mm; }
+.bol-cult .rt-fontes b { color:var(--bz-esc,#002E5D); }
+.bol-cult .rt-sintese.rt-fim { padding-top:4mm; }
+.bol-cult .rt-sintese.rt-fim .rt-fecho { margin-top:0; }
