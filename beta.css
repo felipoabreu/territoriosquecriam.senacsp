@@ -280,3 +280,11 @@ details.siglas > summary:focus-visible, details.conferir > summary:focus-visible
 .bol-cult .rt-fontes b { color:var(--bz-esc,#002E5D); }
 .bol-cult .rt-sintese.rt-fim { padding-top:4mm; }
 .bol-cult .rt-sintese.rt-fim .rt-fecho { margin-top:0; }
+
+/* Quem empreende no território */
+.emp-lead { margin-top:var(--cds-gap-md, .9rem); }
+.emp-persp .leitura-senac { margin-top:0; margin-bottom:1.1rem; }
+.card.emp-cult { margin:0 0 var(--cds-gap-lg, 1.4rem); }
+.card.emp-cult .kpis { margin:.6rem 0; }
+.sintese.emp-sint { max-width:none; margin-top:var(--cds-gap-md, .9rem); }
+#territorio .emp-persp .leitura-senac { margin-top:0; }

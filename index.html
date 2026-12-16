@@ -893,7 +893,7 @@
 
   <section id="territorio" role="tabpanel" aria-label="Dados Territoriais" hidden>
     <header class="ch-sec-cab" data-vis="charlie" hidden><div class="ch-eyebrow"><span class="ch-pill">Território</span><span class="ch-linha">População, economia e infraestrutura</span></div><h2 class="ch-h2">Dados <em>territoriais</em></h2><p class="ch-lead">Quem vive no território, como a economia se distribui e que infraestrutura cultural e educacional está disponível.</p></header>
-    <nav class="subnav" aria-label="Seções desta aba"><span>Ir para:</span><button type="button" data-ir="terr-topo">Território</button><button type="button" data-ir="idpec">Potencial (IDPEC-SP)</button><button type="button" data-ir="card-corr">O que explica a concentração</button><button type="button" data-ir="card-pop">População e economia</button><button type="button" data-ir="card-municipios">Municípios</button></nav>
+    <nav class="subnav" aria-label="Seções desta aba"><span>Ir para:</span><button type="button" data-ir="terr-topo">Território</button><button type="button" data-ir="emp-sec">Quem empreende</button><button type="button" data-ir="idpec">Potencial (IDPEC-SP)</button><button type="button" data-ir="card-corr">O que explica a concentração</button><button type="button" data-ir="card-pop">População e economia</button><button type="button" data-ir="card-municipios">Municípios</button></nav>
     <details class="siglas"><summary>Siglas usadas nesta aba</summary><dl>
       <dt>IDPEC-SP</dt><dd>Índice de Desenvolvimento Potencial da Economia Criativa, adaptado do índice da ESPM para os 645 municípios paulistas.</dd>
       <dt>QL</dt><dd>Quociente locacional: concentração do território comparada à do Estado (1 = igual ao Estado).</dd>
@@ -914,6 +914,7 @@
       <div class="tile"><div class="lab">Porte populacional (2022)</div><div class="v" data-draw="kvn" data-source="territorios" data-k="porte" data-f="porte">—</div><div class="s">Faixas do Censo 2022, para comparar municípios de tamanho parecido</div></div>
       <div class="tile"><div class="lab">IFDM | Emprego &amp; Renda (2023)</div><div class="v" data-draw="kvn" data-source="territorios" data-k="ifdm_emprego_renda_2023" data-f="d3">—</div><div class="s">IFDM Saúde: <span data-draw="kv" data-source="territorios" data-k="ifdm_saude_2023" data-f="d3">—</span></div></div>
     </div>
+    <div id="emp-slot" hidden></div>
     <h2 class="sec-h" id="idpec">Índice de Desenvolvimento Potencial da Economia Criativa (IDPEC-SP)</h2>
     <p class="hint">Adaptação municipal do IDPEC da ESPM: 9 indicadores em 3 dimensões, cada um convertido para 0 a 100 entre os 645 municípios paulistas. Dimensões e índice são médias simples (pesos iguais). Quanto maior, maior o potencial do território para desenvolver a economia criativa.</p>
     <div class="kpis">
@@ -1406,10 +1407,27 @@
         <div class="rt-sec"><span class="rt-ic ac">✦</span><div><h3>Setores criativos e turismo</h3><p class="rt-sub2">Participação de cada segmento nos estabelecimentos criativos: região × Estado</p></div></div>
         <table class="rt-tab rt-seg" data-draw="bolrt-seg" data-source="territorios segmentos"></table>
         <p class="rt-cap">Estabelecimentos criativos de 2024 (IBGE, CEMPRE, sem sigilo). Base para ampliar: peso na região pelo menos 10% maior que no Estado e ao menos 5 estabelecimentos; a estimular: peso pelo menos 10% menor. O papel no turismo é uma sugestão de leitura para a equipe e os parceiros locais.</p>
-        <div class="rt-sintese"><div class="rt-sint-h"><span class="rt-ic">✦</span><h3>Síntese</h3><div class="bol-logo rt-sint-logo" role="img" aria-label="Senac"></div></div><div class="rt-sint-c" data-draw="bolrt-sintese" data-source="territorios governanca segmentos"></div>
-          <div class="rt-fecho"><div><b>Boletim · Economia Criativa na Região Turística.</b> Gerado pelo Painel de Dados do Programa Territórios que Criam | Senac SP.<br>Elaboração: Senac Sorocaba&nbsp;&nbsp;|&nbsp;&nbsp;TDP responsável: Felipo Abreu</div><span class="bol-cc" role="img" aria-label="Licença Creative Commons CC BY-NC-SA"></span></div>
-        </div>
         <div class="bol-folio"><span data-draw="bolrt-folio" data-source="territorios">—</span><span>4</span></div>
+      </section>
+      <section class="bol-page rt-pg" id="bolrt-p5">
+        <div class="bol-logo" role="img" aria-label="Senac"></div>
+        <div class="rt-sintese"><div class="rt-sint-h"><span class="rt-ic">✦</span><h3>Síntese</h3><div class="bol-logo rt-sint-logo" role="img" aria-label="Senac"></div></div><div class="rt-sint-c" data-draw="bolrt-sintese" data-source="territorios governanca segmentos"></div>
+          
+        </div>
+        <div class="bol-tag small" style="margin-top:3mm">Fontes e notas de leitura</div>
+        <div class="bol-fontes">
+          <p><b>Regiões turísticas:</b> Secretaria de Turismo e Viagens do Estado de São Paulo (Setur-SP), regionalização do turismo paulista, mapa de 2025, em diálogo com o Mapa do Turismo Brasileiro 2025.</p>
+          <p><b>População:</b> IBGE, Censo Demográfico 2022, soma dos municípios da região.</p>
+          <p><b>Emprego e segmentos criativos:</b> IBGE, Cadastro Central de Empresas (CEMPRE) 2024, classificação FIRJAN; segmentos medidos por estabelecimentos, sem sigilo.</p>
+          <p><b>Gasto com cultura:</b> Tesouro Nacional, Siconfi/DCA 2025, função 13 (Cultura) das prefeituras da região, por habitante.</p>
+          <p><b>CPF da Cultura:</b> Ministério da Cultura, Sistema Nacional de Cultura, cadastro até fev/2026 (conselho, plano e fundo comprovados).</p>
+          <p><b>Presença Senac:</b> Senac SP, áreas de atuação das unidades das GO1, GO2 e GO3 (26/6/2026).</p>
+          <p><b>Notas de cautela:</b> o papel de cada segmento no turismo é uma sugestão de leitura para a equipe e os parceiros locais; estabelecimentos e empregos são unidades diferentes e não devem ser somados. Dados de identificação pessoal não são usados.</p>
+        </div>
+        <div class="bol-fecho"><b>Boletim Estratégico - Territórios que Criam | Economia Criativa na Região Turística.</b><br>Gerado a partir do Painel de Dados do Programa Territórios que Criam | Senac SP com os dados disponíveis em <span data-draw="bolx-carga" data-source="fontes">—</span>. Revise-o sempre que as bases do painel forem atualizadas.
+          <div class="fio"><div><b>Painel de dados | Programa Territórios que Criam - SENAC SP</b><br>Elaboração: Senac Sorocaba&nbsp;&nbsp;|&nbsp;&nbsp;TDP responsável: Felipo Abreu</div><span class="bol-cc" role="img" aria-label="Licença Creative Commons CC BY-NC-SA"></span></div>
+        </div>
+        <div class="bol-folio"><span data-draw="bolrt-folio" data-source="territorios">—</span><span>5</span></div>
       </section>
     </div>
     </div>
@@ -1547,7 +1565,7 @@
       <li><b>Pergunte ao próprio painel</b>Todo título diz a unidade e o ano. Quando aparecer o botão “?”, clique: ele explica, em linguagem direta, o que o indicador mede e como ler. Passe o mouse sobre barras, pontos e linhas para ver o detalhe; nos ofícios criativos, por exemplo, o balão explica o quociente locacional (QL) de cada ofício como “quantos profissionais há para cada 100 que a média paulista levaria a esperar”.</li>
       <li><b>Leia as relações com cuidado</b>Nos Quadros 1 e 2 de <i>Dados Territoriais</i>, a correlação de Spearman mostra o quanto cada componente do IDPEC-SP acompanha a concentração criativa entre os municípios. Ela indica regularidades, não causas. Um município sozinho não tem correlação própria: por isso o Quadro 2 repete a correlação do Estado como referência para ler a posição do município.</li>
       <li><b>Compare territórios</b>Em <i>Comparar territórios</i>, junte até seis municípios, regiões, GOs ou unidades e veja tabela e gráfico lado a lado. É o jeito mais rápido de responder “estamos acima ou abaixo dos vizinhos?”. Para comparar com um único território em todo o painel, use “Comparar com”, no alto: cartões, frases-síntese e gráficos passam a usar essa referência (laranja) ao lado do território (azul), e o quadro Território × referência, na Visão geral, mostra os dois lado a lado.</li>
-      <li><b>Leve a conversa para a equipe</b>A aba <i>Boletim estratégico</i> tem três modalidades. <b>Ecossistema Criativo</b> transforma os dados do território selecionado em um documento de dez páginas: panorama, setores com mais potencial, pontos de ancoragem da oferta e caminhos para começar. <b>Economia Criativa na Região Turística</b> gera uma síntese de quatro páginas da região turística escolhida no próprio boletim (ou a do município selecionado): números da região comparados ao Estado, municípios, cultura, presença Senac e setores criativos que podem apoiar o turismo. O botão “Baixar PDF” abre a impressão do navegador; escolha “Salvar como PDF” para levar à reunião. <b>Economia da Cultura</b> reúne, em sete páginas, Sistema Nacional de Cultura, financiamento público, PNAB Ciclo 2 (parcelas, editais e Cultura Viva), a perspectiva para o Senac, os pontos de ancoragem para a estratégia local e os caminhos possíveis para iniciar a atuação, no mesmo recorte do Ecossistema Criativo. O boletim muda sempre que o recorte muda.</li>
+      <li><b>Leve a conversa para a equipe</b>A aba <i>Boletim estratégico</i> tem três modalidades. <b>Ecossistema Criativo</b> transforma os dados do território selecionado em um documento de dez páginas: panorama, setores com mais potencial, pontos de ancoragem da oferta e caminhos para começar. <b>Economia Criativa na Região Turística</b> gera uma síntese de cinco páginas da região turística escolhida no próprio boletim (ou a do município selecionado): números da região comparados ao Estado, municípios, cultura, presença Senac e setores criativos que podem apoiar o turismo. O botão “Baixar PDF” abre a impressão do navegador; escolha “Salvar como PDF” para levar à reunião. <b>Economia da Cultura</b> reúne, em sete páginas, Sistema Nacional de Cultura, financiamento público, PNAB Ciclo 2 (parcelas, editais e Cultura Viva), a perspectiva para o Senac, os pontos de ancoragem para a estratégia local e os caminhos possíveis para iniciar a atuação, no mesmo recorte do Ecossistema Criativo. O boletim muda sempre que o recorte muda.</li>
       <li><b>Confira a origem de cada número</b>Abaixo de cada gráfico, “Ver dados” abre a tabela do território e “Copiar dados” leva os números para uma planilha. A aba <i>Glossário &amp; Metodologia</i> explica cada indicador e lista fontes, períodos e datas de coleta.</li>
     </ol>
     <div class="prose">
@@ -1589,5 +1607,6 @@
 <script src="boletim.js"></script>
 <script src="beta.js"></script>
 <script src="charlie.js"></script>
+<script src="empreend.js"></script>
 </body>
 </html>

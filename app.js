@@ -2512,14 +2512,20 @@
         <div class="rt-sec"><span class="rt-ic ac">✦</span><div><h3>Caminhos possíveis para iniciar a atuação</h3><p class="rt-sub2">Primeiros passos</p></div></div>
         <ol class="rt-passos" data-draw="bolc-passos" data-source="territorios governanca pnab par_c2 par_det cultbr"></ol>
         <p class="rt-cap">Os caminhos combinam os dados do recorte com a lógica de atuação do Senac: ofertas regulares onde a demanda já é visível e pilotos com escuta onde ela ainda precisa ser confirmada. Revise-os sempre que o painel for atualizado, em especial a cada nova parcela da PNAB.</p>
-        <h4 class="rt-h4">Fontes e notas de leitura</h4>
-        <div class="rt-fontes">
-          <p><b>Sistema Nacional de Cultura:</b> Ministério da Cultura, cadastro até fev/2026; CPF da Cultura completo exige conselho e fundo em lei e plano vigente comprovados.</p>
-          <p><b>Financiamento:</b> Tesouro Nacional, Siconfi/DCA 2025 (despesa empenhada na função Cultura); PNAB Ciclos 1 e 2 (Ministério da Cultura, dados abertos); Lei Rouanet captada por proponentes do recorte, 2019–2025 (SALIC).</p>
-          <p><b>PNAB Ciclo 2:</b> painel de dados da PNAB (tabela do PAR, 15/12/2026; execução do objeto, 11/12/2026) e Portal CultBR (editais, coleta de 15/12/2026).</p>
-          <p><b>Notas de cautela:</b> parte da PNAB também aparece no orçamento municipal, por isso as fontes são comparadas, não somadas; dados de identificação pessoal não são usados.</p>
+        <div class="bol-tag small" style="margin-top:3mm">Fontes e notas de leitura</div>
+        <div class="bol-fontes">
+          <p><b>Sistema Nacional de Cultura:</b> Ministério da Cultura, cadastro do SNC atualizado até fev/2026 (adesão, conselho, plano e fundo de cultura). Componentes só declarados na MUNIC 2018 (IBGE) não contam como comprovados.</p>
+          <p><b>Orçamento municipal com cultura:</b> Tesouro Nacional, Siconfi/DCA 2025, despesa empenhada na função 13 (Cultura) das prefeituras; por habitante com a estimativa de população do IBGE.</p>
+          <p><b>PNAB Ciclos 1 e 2:</b> Ministério da Cultura, dados abertos da Política Nacional Aldir Blanc. Ciclo 1: 2023–2025, execução com extratos até 12/10/2025. Ciclo 2: plano 2025–2028, média anual por habitante.</p>
+          <p><b>PAR do Ciclo 2:</b> painel de dados da PNAB (tabela do PAR, 15/12/2026): situação das parcelas 1 a 4, metas, Cultura Viva e atividades da parcela 1. Parcelas 2 a 4: um quarto do plano de 4 anos.</p>
+          <p><b>Editais:</b> Portal CultBR, editais da PNAB Ciclo 2 registrados no CultBR e no Mapas da Cultura (coleta de 15/12/2026); valor informado é piso.</p>
+          <p><b>Lei Rouanet:</b> Ministério da Cultura, SALIC, valor captado por proponentes com sede no recorte, projetos de 2019 a 2025.</p>
+          <p><b>População e recortes:</b> IBGE, Censo 2022 e estimativas de população; Senac SP, áreas de atuação das unidades (26/6/2026).</p>
+          <p><b>Notas de cautela:</b> parte da PNAB também aparece no orçamento municipal, por isso as fontes são comparadas, não somadas; cada fonte tem seu período. Âncoras, caminhos e passos são sugestões para a conversa da equipe e não foram conferidos no portfólio vigente. Dados de identificação pessoal não são usados.</p>
         </div>
-        <div class="rt-sintese rt-fim"><div class="rt-fecho"><div><b>Boletim · Economia da Cultura.</b> Gerado pelo Painel de Dados do Programa Territórios que Criam | Senac SP.<br>Elaboração: Senac Sorocaba&nbsp;&nbsp;|&nbsp;&nbsp;TDP responsável: Felipo Abreu</div><span class="bol-cc" role="img" aria-label="Licença Creative Commons CC BY-NC-SA"></span></div></div>
+        <div class="bol-fecho"><b>Boletim Estratégico - Territórios que Criam | Economia da Cultura.</b><br>Gerado a partir do Painel de Dados do Programa Territórios que Criam | Senac SP com os dados disponíveis em <span data-draw="bolx-carga" data-source="fontes">—</span>. Revise-o sempre que as bases do painel forem atualizadas.
+          <div class="fio"><div><b>Painel de dados | Programa Territórios que Criam - SENAC SP</b><br>Elaboração: Senac Sorocaba&nbsp;&nbsp;|&nbsp;&nbsp;TDP responsável: Felipo Abreu</div><span class="bol-cc" role="img" aria-label="Licença Creative Commons CC BY-NC-SA"></span></div>
+        </div>
         <div class="bol-folio"><span data-draw="bolc-folio" data-source="territorios">—</span><span>7</span></div>
       </section>
     </div>`;

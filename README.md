@@ -13,6 +13,8 @@ Painel de dados do Programa Territórios que Criam (Senac SP · Senac Sorocaba),
 
 - Novo box "#ParaSaber" no topo das abas Dados Territoriais, Ecossistema Criativo, Economia da Cultura e Dados Educacionais: mostra, para o território escolhido, o que subiu, caiu ou se manteve nesta atualização.
 
+- Dados Territoriais: nova seção "Quem empreende no território" (donos de negócio, mulheres, pessoas negras, CNPJ e sinal da cultura), com dados do Censo 2022 (SIDRA 10261 e 10262), em empreend.js e empreend.json.
+
 ## Como substituir a versão publicada no GitHub
 1. No repositório, clique em **Add file → Upload files**.
 2. Selecione **todos os arquivos desta pasta** (sem subpastas: todos ficam soltos na raiz) e arraste para a página.

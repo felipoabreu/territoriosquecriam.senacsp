@@ -445,3 +445,57 @@
   .rt-tab { display:block; overflow-x:auto; }
   .rt-h1 { font-size:26pt; }
 }
+/* ===== v13 · Ecossistema Criativo na mesma linguagem visual do boletim Economia da Cultura ===== */
+/* títulos de seção: subtítulo em linha azul abaixo do título (como .rt-sub2), sem pílula */
+#bol-doc .bol-sec { flex-direction:column; align-items:flex-start; gap:.6mm; }
+#bol-doc .bol-sec .sub { background:none; border-radius:0; padding:0 0 0 14mm; color:var(--az-vivo); font-size:8.8pt; font-weight:400; }
+#bol-doc .bol-sec .sub::first-letter { text-transform:uppercase; }
+/* subtítulos internos (Destaques, Perspectivas estratégicas, Táticas possíveis) no estilo dos subtítulos da Economia da Cultura */
+#bol-doc .bol-tag.small.laranja, #bol-doc .capa .bol-tag.small { background:none; color:var(--bz-esc); font-family:var(--bol-cond); font-weight:800; font-size:12pt; letter-spacing:0; padding:0; border-radius:0; margin:3.5mm 0 2mm; }
+#bol-doc .capa .corpo > p:nth-child(2) { font-size:12pt; margin-top:4mm; }
+/* texto corrido do panorama em cartão branco, como as citações e tabelas */
+#bol-doc .bol-txt { background:#fff; border-radius:3mm; padding:3.6mm 4.6mm .6mm; box-shadow:0 .5mm 2.4mm rgba(0,46,93,.08); }
+/* caixas laterais (Dados que sustentam, Critérios de escolha) como cartões com faixa superior */
+#bol-doc .bol-evid { border-left:0; border-top:2.2mm solid var(--lj); border-radius:3mm; box-shadow:0 .6mm 2.6mm rgba(0,46,93,.1); }
+#bol-doc .bol-evid .h { font-family:inherit; color:var(--az-vivo); font-size:7.6pt; font-weight:700; letter-spacing:1px; }
+/* âncoras: rótulo claro com barra lateral alternada, como a tabela de âncoras da Economia da Cultura */
+#bol-doc .bol-anc .lab { background:#fff; color:var(--bz-esc); border-left:1.2mm solid var(--ac); justify-content:flex-start; text-align:left; font-size:9pt; padding:3mm 3mm 3mm 3.6mm; align-items:flex-start; }
+#bol-doc .bol-anc .row:nth-child(2n) .lab { border-left-color:var(--lj); }
+#bol-doc .bol-anc .row { border-bottom:1px solid #E6ECF3; }
+#bol-doc .bol-anc .txt { background:#F8FBFE; }
+/* Onde ampliar / Onde escutar com faixa de cabeçalho, como as tabelas */
+#bol-doc .bol-dois > div { padding:0 0 2.6mm; border-top:0; border-radius:3mm; overflow:hidden; box-shadow:0 .5mm 2.4mm rgba(0,46,93,.08); }
+#bol-doc .bol-dois .h { background:var(--bz-esc); color:#fff; font-size:10.5pt; padding:1.8mm 3.6mm; }
+#bol-doc .bol-dois .esc .h { background:var(--lj); color:#fff; }
+#bol-doc .bol-dois .d, #bol-doc .bol-dois .l { padding:0 3.6mm; }
+#bol-doc .bol-dois .d { margin-top:1.8mm; }
+/* perguntas em cartão com a mesma borda das citações */
+#bol-doc .bol-perg { border-left-color:var(--lj); border-radius:0 3mm 3mm 0; box-shadow:0 .5mm 2mm rgba(0,46,93,.07); }
+/* táticas: marcadores na cor dos primeiros passos da Economia da Cultura */
+#bol-doc .bol-acoes .ic { background:var(--lj); }
+/* cartões de diferenciação e destaques com cantos arredondados e faixa superior */
+#bol-doc .bol-difs > p:not(:first-child) { border-top-width:2.2mm; border-radius:3mm; box-shadow:0 .6mm 2.6mm rgba(0,46,93,.1); }
+#bol-doc .bol-dest { border-left:0; border-top:2.2mm solid var(--lj); border-radius:3mm; }
+#bol-doc .bol-oficio, #bol-doc .bol-ader { border-radius:0 3mm 3mm 0; }
+/* páginas 9 e 10 mais compactas para caber a síntese e o fecho */
+#bol-p9 .bol-tag.small.laranja, #bol-p10 .bol-tag.small.laranja { margin:1.5mm 0 1.5mm; }
+#bol-p9 [data-draw="bol-s41"] p { font-size:8.7pt !important; line-height:1.4 !important; margin-bottom:1.6mm; }
+#bol-p9 .bol-dois { margin:1.6mm 0; }
+#bol-p9 .bol-dois .l, #bol-p9 .bol-dois .d { font-size:8.2pt; }
+#bol-p9 .bol-dois .h { padding:1.4mm 3.6mm; font-size:10pt; }
+#bol-p9 .bol-perg { padding:2mm 4mm; margin:1.6mm 0 2mm; }
+#bol-p9 .bol-perg div { font-size:8.3pt; margin:.6mm 0; }
+#bol-doc #bol-p9 .bol-sint-eco .rt-sint-c p { font-size:8.5pt; line-height:1.4; }
+#bol-p9 .bol-sint-eco { padding:3mm 4.6mm 3mm; }
+#bol-p10 .bol-acoes li { margin:0 0 1.3mm; grid-template-columns:9mm 1fr; gap:2.6mm; }
+#bol-p10 .bol-acoes .ic { width:9mm; height:9mm; }
+#bol-p10 .bol-acoes .ic svg { width:5mm; height:5mm; }
+#bol-p10 .bol-acoes .tt { font-size:9pt; }
+#bol-p10 .bol-acoes .ds { font-size:8.3pt; line-height:1.35; }
+#bol-p10 .bol-fontes { font-size:6.8pt; }
+#bol-p10 .bol-fontes p { line-height:1.35; }
+#bol-doc .bol-txt { padding:2.8mm 4mm .1mm; }
+#bol-doc #bol-p2 .bol-stats { margin-bottom:4mm; }
+/* capa: "Use-o para" com o mesmo ícone dos títulos de seção */
+#bol-doc .capa .corpo > p:nth-child(2) { display:flex; align-items:center; gap:3mm; font-size:15pt; }
+#bol-doc .capa .corpo > p:nth-child(2)::before { content:"✦"; flex:none; width:9mm; height:8mm; display:flex; align-items:center; justify-content:center; background:var(--lj); color:#fff; font-size:11pt; clip-path:polygon(18% 0,100% 0,82% 100%,0 100%); }

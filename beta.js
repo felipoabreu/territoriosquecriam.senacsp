@@ -971,6 +971,15 @@
     document.querySelectorAll('#bol-pdf-status').forEach((s) => { s.hidden = true; });
     rtPrint(arq);
   }, true));
+  dash.draw('bolx-carga', (e) => { const r = rowsOf('fontes'); if (!r || !r.length) { e.textContent = '—'; return; } const m = r.map((x) => String(x.coletado_em || '')).filter(Boolean).sort().pop(); const [y, mo, d] = m.split('-'); e.textContent = d + '/' + mo + '/' + y; });
+  dash.draw('bolrt-sel', (el) => {
+    const M = rtMapa(); if (!M) return el.replaceChildren();
+    combo(el, {id: 'bolrt-sel', label: 'Região turística do boletim', items: M.regs.map((r) => ({lab: r.nome, cod: r.nome})), value: String(dash.params().rt ?? ''), vazio: {lab: 'Região do município selecionado', cod: ''}, pick: (c) => dash.setParams({rt: c})});
+  });
+  dash.draw('bolrt-sel-nota', (el) => {
+    const M = rtMapa(); if (!M) return el.replaceChildren();
+    const f = regRT(); el.textContent = f ? N0.format(f.muns.length) + (f.muns.length === 1 ? ' município' : ' municípios') + ' · a mesma escolha vale para a aba Regiões Turísticas' : 'Escolha uma das ' + N0.format(M.regs.length) + ' regiões turísticas do mapa de 2025 (Setur-SP) para emitir o boletim';
+  });
   dash.draw('bolrt-titulo', (e) => { const f = regRT(); e.textContent = f ? 'Região turística ' + f.nome : 'Nenhuma região turística em foco'; });
   dash.draw('bolrt-nome', (e) => { const f = regRT(); e.textContent = f ? f.nome : '—'; if (f) e.dataset.tam = f.nome.length > 30 ? 'p' : f.nome.length > 18 ? 'm' : 'g'; });
   dash.draw('bolrt-folio', (e) => { const f = regRT(); e.textContent = 'Economia Criativa na Região Turística' + (f ? ' · ' + f.nome : ''); });
@@ -1058,7 +1067,7 @@
   });
   dash.draw('bolrt-sintese', (e) => {
     const f = regRT(); if (!f) return vazioRT(e);
-    const t = textoRegiao(f, terr(), rtMapa(), terr('35')).map((s) => s.replace(/ O quadro “Setores criativos e turismo”, abaixo, detalha o papel de cada um\./, ' A tabela acima detalha o papel possível de cada segmento.'));
+    const t = textoRegiao(f, terr(), rtMapa(), terr('35')).map((s) => s.replace(/ O quadro “Setores criativos e turismo”, abaixo, detalha o papel de cada um\./, ' A tabela da página anterior detalha o papel possível de cada segmento.'));
     e.replaceChildren(mkEl('p', null, [t.join('').trim()]));
   });
 
