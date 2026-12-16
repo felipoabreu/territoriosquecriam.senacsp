@@ -98,20 +98,20 @@ details.conferir > .kpis { margin: var(--cds-gap-sm); }
 .pg #card-pnab::after { content: "Fonte: Ministério da Cultura, PNAB: execução oficial (01/11/2025) e extratos bancários (até 12/10/2025)"; }
 .pg #card-tridente::after { content: "Fonte: IBGE, PNAD Contínua (4 trimestres até o 2º tri. de 2026) e CEMPRE 2024; estimativa do painel"; }
 .pg #card-mtc-grupos::after { content: "Fonte: IBGE, CEMPRE 2024 e PNAD Contínua; estimativa do painel"; }
-.pg #card-intens-setores::after { content: "Fonte: IBGE, PNAD Contínua; Ministério do Trabalho, RAIS 2024 (via Base dos Dados)"; }
+.pg #card-intens-setores::after { content: "Fonte: IBGE, PNAD Contínua; Ministério do Trabalho, RAIS 2025 (via Base dos Dados)"; }
 .pg #card-mtc-serie::after { content: "Fonte: IBGE, CEMPRE 2022–2024 e PNAD Contínua; estimativa do painel"; }
 .pg #card-emp-grupo::after, .pg #card-emp-porte::after, .pg #card-emp-ano-grupo::after, .pg #card-emp-ano::after, .pg #card-emp-mes::after { content: "Fonte: Receita Federal, cadastro de CNPJ (retrato de 11/01/2026); perímetro SCEIC/Fundação Seade"; }
 .pg #card-emp-ponte::after { content: "Fonte: Receita Federal, CNPJ (jan/2026) e IBGE, Cadastro Central de Empresas (CEMPRE) 2024"; }
 .pg #card-emp-mort::after { content: "Fonte: Receita Federal, CNPJ (jan/2026); métrica de sobrevivência do Sebrae"; }
 .pg #card-emp-ref::after { content: "Fonte: Secretaria da Cultura, Economia e Indústria Criativas e Fundação Seade, Panorama (14/10/2026); Receita Federal"; }
-.pg #card-gasto-serie::after { content: "Fonte: Tesouro Nacional, Siconfi/DCA 2014–2024; IBGE, IPCA e estimativas de população"; }
-.pg #card-gasto-sub::after { content: "Fonte: Tesouro Nacional, Siconfi/DCA 2024 (função 13 e subfunção 23.695)"; }
+.pg #card-gasto-serie::after { content: "Fonte: Tesouro Nacional, Siconfi/DCA 2014–2025; IBGE, IPCA e estimativas de população"; }
+.pg #card-gasto-sub::after { content: "Fonte: Tesouro Nacional, Siconfi/DCA 2025 (função 13 e subfunção 23.695)"; }
 .pg #card-comex-serie::after { content: "Fonte: MDIC, Comex Stat (2023–2025)"; }
 .pg #card-comex-grupos::after, .pg #card-comex-blocos::after { content: "Fonte: MDIC, Comex Stat (2025)"; }
 .pg #card-comex-blocos-mun::after { content: "Fonte: MDIC, Comex Stat por município e bloco (2025)"; }
-.pg #card-ideb::after { content: "Fonte: INEP, IDEB 2015–2023"; }
-.pg #card-fluxo::after { content: "Fonte: INEP, Censo Escolar e Indicadores de Rendimento 2024"; }
-.pg #card-infra::after { content: "Fonte: INEP, microdados do Censo Escolar 2024"; }
+.pg #card-ideb::after { content: "Fonte: INEP, IDEB 2015–2025"; }
+.pg #card-fluxo::after { content: "Fonte: INEP, Censo Escolar e Indicadores de Rendimento 2025"; }
+.pg #card-infra::after { content: "Fonte: INEP, microdados do Censo Escolar 2025"; }
 .pg #card-idpec-ind::after, .pg #card-idpec-tab::after { content: "Fonte: IDPEC-SP, cálculo do painel com IBGE, INEP, Siconfi, DATASUS, ANATEL, REGIC, MinC (SNC) e MUNIC"; }
 .pg #card-idpec-disp::after { content: "Fonte: IDPEC-SP, cálculo do painel com IBGE, INEP, Siconfi, DATASUS, ANATEL, REGIC, MinC (SNC) e MUNIC; IBGE, CEMPRE 2024"; }
 .pg #card-corr::after { content: "Fonte: Cálculo do painel com IDPEC-SP, IBGE (CEMPRE 2024) e Censo 2022"; }
@@ -128,7 +128,7 @@ details.conferir > .kpis { margin: var(--cds-gap-sm); }
 .card-ctl .cb .bu-wrap::after { content: "▾"; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--color-fg-muted); font-size: .8rem; }
 #turismo .tile .v { overflow-wrap: anywhere; }
 #card-tur-muns .tbl-wrap, #card-tur-regs .tbl-wrap { max-height: 30rem; }
-.pg #card-tur-mapa::after, .pg #card-tur-muns::after, .pg #card-tur-regs::after { display: block; margin-top: var(--cds-gap-sm); padding-top: var(--cds-gap-xs); border-top: 1px solid var(--cds-chart-grid); font-size: .72rem; line-height: 1.4; color: var(--color-fg-muted); content: "Fonte: Setur-SP, mapa das regiões turísticas (2025), e Ministério do Turismo, Mapa do Turismo Brasileiro 2025 (base inicial a validar); IBGE, Censo 2022 e CEMPRE 2024; Siconfi 2024; MinC, Sistema Nacional de Cultura (2026); Senac SP, áreas de atuação (26/6/2026)"; }
+.pg #card-tur-mapa::after, .pg #card-tur-muns::after, .pg #card-tur-regs::after { display: block; margin-top: var(--cds-gap-sm); padding-top: var(--cds-gap-xs); border-top: 1px solid var(--cds-chart-grid); font-size: .72rem; line-height: 1.4; color: var(--color-fg-muted); content: "Fonte: Setur-SP, mapa das regiões turísticas (2025), e Ministério do Turismo, Mapa do Turismo Brasileiro 2025 (base inicial a validar); IBGE, Censo 2022 e CEMPRE 2024; Siconfi 2025; MinC, Sistema Nacional de Cultura (2026); Senac SP, áreas de atuação (26/6/2026)"; }
 .pg #card-tur-cob::after { display: block; margin-top: var(--cds-gap-sm); padding-top: var(--cds-gap-xs); border-top: 1px solid var(--cds-chart-grid); font-size: .72rem; line-height: 1.4; color: var(--color-fg-muted); content: "Fonte: Senac SP, GPG – Informações e Análises de Mercado, “Área de atuação das unidades” das GO1, GO2 e GO3 (26/6/2026); IBGE, Censo 2022; regiões turísticas da Setur-SP (2025)"; }
 #card-tur-cob td.leit, #card-tur-seg td.leit { min-width: 18rem; font-weight: 400; }
 .pg #card-tur-seg::after { display: block; margin-top: var(--cds-gap-sm); padding-top: var(--cds-gap-xs); border-top: 1px solid var(--cds-chart-grid); font-size: .72rem; line-height: 1.4; color: var(--color-fg-muted); content: "Fonte: IBGE, Cadastro Central de Empresas (CEMPRE) 2024, classificação FIRJAN dos segmentos criativos; regiões turísticas da Setur-SP (2025); papel no turismo: leitura do painel"; }
@@ -229,3 +229,28 @@ details.siglas > summary:focus-visible, details.conferir > summary:focus-visible
 .bol-cult .rt-tab th.rt-hl { background:#005594; color:#fff; font-weight:800; }
 .bol-cult .rt-tab td.rt-hl { background:#EAF3FB; color:#002E5D; font-weight:700; }
 .bol-cult .rt-tab td.rt-hl .rt-bv { color:#002E5D; }
+
+/* Visão geral: atalho Economia da Cultura e contraste do atalho Regiões turísticas */
+#visao .ch-atalho.c2 { background: linear-gradient(150deg, #A65300, #C96A00); color: #fff; }
+#visao .ch-atalho.c6 { background: linear-gradient(150deg, #8A2F60, #B0457E); color: #fff; }
+@media (min-width: 900px) { #visao .ch-atalhos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* #ParaSaber: variações da atualização, por aba */
+.parasaber { margin:.4rem 0 1.1rem; padding:.75rem 1.05rem .8rem; border-radius:14px; background:linear-gradient(135deg, rgba(0,85,148,.07), rgba(0,85,148,.025)); border:1px solid rgba(0,85,148,.16); font-size:.93em; line-height:1.55; }
+.parasaber .ps-h { display:flex; flex-wrap:wrap; align-items:baseline; gap:.15rem .55rem; margin-bottom:.35rem; }
+.parasaber .ps-tag { color:#005594; font-weight:800; letter-spacing:.01em; }
+.parasaber .ps-sub { color:#5A6B78; font-size:.85em; }
+.parasaber .ps-list { list-style:none; margin:0; padding:0; display:grid; gap:.25rem; }
+.parasaber .ps-list li { display:flex; gap:.55rem; align-items:baseline; }
+.parasaber .ps-ic { flex:0 0 auto; font-size:.72em; width:1.15rem; text-align:center; position:relative; top:-.05em; }
+.parasaber .ps-pos .ps-ic { color:#1E8E5A; }
+.parasaber .ps-neg .ps-ic { color:#C2410C; }
+.parasaber .ps-neu .ps-ic { color:#005594; }
+.parasaber .ps-eq .ps-ic { color:#8A99A6; }
+
+.parasaber.ps-off { display:none; }
+@media print { .parasaber { break-inside:avoid; } }
+
+.cult-lead + .parasaber { margin-top:.9rem; margin-bottom:.9rem; }
+.persp-slot .leitura-senac { margin-top:0; margin-bottom:1.1rem; }
+.persp-slot:empty { display:none; }

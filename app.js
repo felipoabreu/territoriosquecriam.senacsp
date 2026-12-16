@@ -44,8 +44,8 @@
     ideb_ai: {lab: 'IDEB anos iniciais', f: F.d1, hi: true},
     ideb_af: {lab: 'IDEB anos finais', f: F.d1, hi: true},
     ideb_em: {lab: 'IDEB ensino médio', f: F.d1, hi: true},
-    afd_ai_2024: {lab: 'Docentes com formação adequada (AI)', f: F.pct1, hi: true},
-    abandono_em_2024: {lab: 'Abandono no ensino médio', f: F.pct1, hi: false},
+    afd_ai_2025: {lab: 'Docentes com formação adequada (AI)', f: F.pct1, hi: true},
+    abandono_em_2025: {lab: 'Abandono no ensino médio', f: F.pct1, hi: false},
     ifdm_geral_2023: {lab: 'IFDM geral', f: F.d3, hi: true},
     pib_pc_2023: {lab: 'PIB per capita', f: F.brl, hi: true},
     densidade: {lab: 'Densidade demográfica', f: F.d1, hi: true},
@@ -216,7 +216,7 @@
     title: 'Ranking dos municípios por indicador',
     description: 'Para cada indicador do mapa, ordena os 645 municípios (1º = melhor; no abandono, menor é melhor).',
     fn: (territorios) => {
-      const inds = {mtc_intens_emprego_pct: 1, mtc_ql_especializados: 1, c3_governanca_cultural: 1, gc_mun_pc_2024: 1, cx_part_export_pct: 1, idpec: 1, d1_capacidades_humanas: 1, d2_atratividade_conectividade: 1, d3_ambiente_cultural_empreend: 1, ql_criativo_2024: 1, pib_criativo_part_pct: 1, cri_part_emp: 1, cri_emp: 1, cri_ul_10mil: 1, cri_rem_media: 1, rou_pc: 1, ideb_ai: 1, ideb_af: 1, ideb_em: 1, afd_ai_2024: 1, abandono_em_2024: -1, ifdm_geral_2023: 1, pib_pc_2023: 1};
+      const inds = {mtc_intens_emprego_pct: 1, mtc_ql_especializados: 1, c3_governanca_cultural: 1, gc_mun_pc_2025: 1, cx_part_export_pct: 1, idpec: 1, d1_capacidades_humanas: 1, d2_atratividade_conectividade: 1, d3_ambiente_cultural_empreend: 1, ql_criativo_2024: 1, pib_criativo_part_pct: 1, cri_part_emp: 1, cri_emp: 1, cri_ul_10mil: 1, cri_rem_media: 1, rou_pc: 1, ideb_ai: 1, ideb_af: 1, ideb_em: 1, afd_ai_2025: 1, abandono_em_2025: -1, ifdm_geral_2023: 1, pib_pc_2023: 1};
       const muns = territorios.filter((r) => r.nivel === 'Município');
       const out = [];
       for (const [ind, dir] of Object.entries(inds)) {
@@ -1064,7 +1064,7 @@
     mtc_intens_emprego_pct: {lab: 'Intensidade criativa do emprego formal', f: F.pct2, hi: true},
     mtc_ql_especializados: {lab: 'QL dos especializados criativos', f: F.d2, hi: true},
     c3_governanca_cultural: {lab: 'Governança cultural e municipal (0 a 100)', f: F.d1, hi: true},
-    gc_mun_pc_2024: {lab: 'Gasto municipal com cultura por habitante', f: F.brl2, hi: true},
+    gc_mun_pc_2025: {lab: 'Gasto municipal com cultura por habitante', f: F.brl2, hi: true},
     cx_part_export_pct: {lab: 'Bens criativos nas exportações', f: F.pct2, hi: true},
   });
   const pair = (el, groups, fmt, names, colors) => {
@@ -1181,19 +1181,19 @@
       groups.push({label, vals, txts, extra, bold, sep: bold});
     };
     mk('Conjunto dos 14 setores', totBR, totSP, st ? st.rais_int : null, pick(lt), lt, [
-      'RAIS: ' + F.int(st ? st.rais_vinc : null) + ' vínculos ativos em 31/12/2024 em ' + rn + (!isSt && lt ? '; ' + F.int(lt.rais_vinc) + ' em ' + nome : ''),
+      'RAIS: ' + F.int(st ? st.rais_vinc : null) + ' vínculos ativos em 31/12/2025 em ' + rn + (!isSt && lt ? '; ' + F.int(lt.rais_vinc) + ' em ' + nome : ''),
       !isSt && lt && has(lt.rais_int) && st ? 'Diferença para ' + rn + ' na mesma base (RAIS): ' + (lt.rais_int - st.rais_int >= 0 ? '+' : '') + N1.format(lt.rais_int - st.rais_int) + ' p.p.' : '',
-      !isSt && lt && has(lt.rais_int_2023) ? 'Mesmo indicador em 2023: ' + F.pct1(lt.rais_int_2023) : ''].filter(Boolean), true);
+      !isSt && lt && has(lt.rais_int_2024) ? 'Mesmo indicador em 2024: ' + F.pct1(lt.rais_int_2024) : ''].filter(Boolean), true);
     [...r].sort((a, b) => b.intens_br_pct - a.intens_br_pct).forEach((x) => {
       const k = String(x.setor), l = L.get(k), s = S.get(k), p = PB.get(k) || {};
       const ex = ['PNAD SP só com empregados formais: ' + F.pct1(p.pnad_sp_formal) + (p.n_cri_formal < 30 ? ' (amostra pequena: ' + F.int(p.n_cri_formal) + ' casos criativos)' : ''), 'Conta própria e empregadores no setor em SP: ' + F.pct1(p.pct_autonomo) + ' dos ocupados (fora da RAIS)'];
-      if (!isSt) ex.push(l && l.rais_vinc ? nome + ': ' + F.int(l.rais_vinc) + ' vínculos, ' + F.int(l.rais_cri) + ' em ocupações criativas' + (has(l.rais_ql) ? ' · QL ' + N2.format(l.rais_ql) + ' (1 = Estado)' : '') + (has(l.rais_int_2023) ? ' · 2023: ' + F.pct1(l.rais_int_2023) : '') : nome + ': nenhum vínculo formal no setor em 2024');
+      if (!isSt) ex.push(l && l.rais_vinc ? nome + ': ' + F.int(l.rais_vinc) + ' vínculos, ' + F.int(l.rais_cri) + ' em ocupações criativas' + (has(l.rais_ql) ? ' · QL ' + N2.format(l.rais_ql) + ' (1 = Estado)' : '') + (has(l.rais_int_2024) ? ' · 2024: ' + F.pct1(l.rais_int_2024) : '') : nome + ': nenhum vínculo formal no setor em 2025');
       if (!isSt && l && has(l.intens_pct)) ex.push('Estimativa anterior (PNAD aplicada ao CEMPRE): ' + F.pct1(l.intens_pct));
       mk(x.nome + (x.fonte_intens.includes('Brasil') ? ' *' : ''), x.intens_br_pct, x.intens_sp_pct, s ? s.rais_int : null, pick(l), l, ex, false);
     });
     barsN(el, groups, F.pct1, series);
     const n = document.createElement('div'); n.className = 'legend';
-    const comp = !isSt && lt && st && has(lt.rais_int) ? ` No conjunto dos setores, ${nome} tem ${F.pct1(lt.rais_int)} dos empregados formais em ocupações criativas, contra ${F.pct1(st.rais_int)} em ${rn} (RAIS 2024).` : (!isSt ? ` ${nome} tem menos de 30 vínculos formais nos setores criativos: a intensidade não é exibida.` : '');
+    const comp = !isSt && lt && st && has(lt.rais_int) ? ` No conjunto dos setores, ${nome} tem ${F.pct1(lt.rais_int)} dos empregados formais em ocupações criativas, contra ${F.pct1(st.rais_int)} em ${rn} (RAIS 2025).` : (!isSt ? ` ${nome} tem menos de 30 vínculos formais nos setores criativos: a intensidade não é exibida.` : '');
     n.append(mark('span', 'intens_setor_mun', 'rais_int', where({cod: t, setor: 'TOTAL'}), 'Compare barras da mesma fonte: PNAD com PNAD, RAIS com RAIS. A RAIS mede só empregados com vínculo formal; a PNAD inclui conta própria e informais, que chegam a ser maioria em artes e audiovisual.' + comp + ' * setor em que a PNAD usa a amostra nacional.'));
     el.append(n);
   });
@@ -1210,8 +1210,8 @@
   dash.draw('gasto-sub', (el) => {
     const r = byCod('gastocult');
     if (!r) { el.replaceChildren(); return; }
-    const x = r.find((q) => q.esfera === 'Prefeituras' && q.ano === 2024) || r.find((q) => q.ano === 2024);
-    if (!x || !x.cultura) return noData(el, 'Sem despesa em cultura registrada em 2024.');
+    const x = r.find((q) => q.esfera === 'Prefeituras' && q.ano === 2025) || r.find((q) => q.ano === 2025);
+    if (!x || !x.cultura) return noData(el, 'Sem despesa em cultura registrada em 2025 (ou balanço não entregue).');
     const items = [['Difusão cultural (13.392)', x.cult_difusao], ['Patrimônio histórico, artístico e arqueológico (13.391)', x.cult_patrimonio], ['Outras subfunções (administração, etc.)', x.cult_outras]]
       .map(([l, v], i) => ({label: l, value: (v || 0) / x.cultura * 100, txt: F.pct1((v || 0) / x.cultura * 100), color: dash.colors[i], extra: ['Valor: ' + F.brlc(v)]}));
     hbars(el, items, F.pct1, {max: 100});
@@ -1517,7 +1517,7 @@
     el.replaceChildren();
     const esf = [...new Set(all.map((x) => x.esfera))];
     const cols2 = {'Prefeituras': dash.colors[0], 'Governo do Estado': dash.colors[2]};
-    const yrs = d3.range(2014, 2025);
+    const yrs = d3.range(2014, 2026);
     const h = 284, top = 48, bot = h - 26;
     const {svg, w} = svgIn(el, h);
     const refPts = R() === T() ? [] : (rowsOf('gasto_hist') || []).filter((q) => String(q.cod) === R() && q.esfera === 'Prefeituras' && has(q.cult_pc_real)).sort((a, b) => a.ano - b.ano);
@@ -1542,7 +1542,7 @@
       g.append('path').datum(pts).attr('fill', 'none').attr('stroke', c).attr('stroke-width', 2).attr('d', d3.line((q) => x(q.ano), (q) => y(q.cult_pc_real)));
       g.selectAll(null).data(pts).join('circle').attr('cx', (q) => x(q.ano)).attr('cy', (q) => y(q.cult_pc_real)).attr('r', 4)
         .attr('fill', (q) => (q.cobertura_pct ?? 100) < 95 ? css('--color-panel') : c).attr('stroke', c).attr('stroke-width', 1.5)
-        .on('mousemove', (ev, q) => showTip(el, tip, ev, e + ' · ' + q.ano, [[c, 'Por habitante: ' + F.brl2(q.cult_pc_real) + ' (R$ de 2024)'], [null, 'Valor da época: ' + F.brl2(q.cult_pc_nom) + ' por habitante'], [null, 'Total: ' + F.brlc(q.cultura_real) + ' (R$ de 2024) · ' + F.brlc(q.cultura_nom) + ' nominais'], [null, 'Cultura no orçamento: ' + F.pct2(q.pct_orc)], ...(has(q.n_mun) ? [[null, 'Municípios com balanço no Siconfi: ' + F.int(q.n_com_dca) + ' de ' + F.int(q.n_mun) + ' (' + F.pct1(q.cobertura_pct) + ' da população)']] : [])]))
+        .on('mousemove', (ev, q) => showTip(el, tip, ev, e + ' · ' + q.ano, [[c, 'Por habitante: ' + F.brl2(q.cult_pc_real) + ' (R$ de 2025)'], [null, 'Valor da época: ' + F.brl2(q.cult_pc_nom) + ' por habitante'], [null, 'Total: ' + F.brlc(q.cultura_real) + ' (R$ de 2025) · ' + F.brlc(q.cultura_nom) + ' nominais'], [null, 'Cultura no orçamento: ' + F.pct2(q.pct_orc)], ...(has(q.n_mun) ? [[null, 'Municípios com balanço no Siconfi: ' + F.int(q.n_com_dca) + ' de ' + F.int(q.n_mun) + ' (' + F.pct1(q.cobertura_pct) + ' da população)']] : [])]))
         .on('mouseleave', () => { tip.hidden = true; });
       const l = pts[pts.length - 1];
       if (l) fins.push({x: x(l.ano) + 8, y: y(l.cult_pc_real) + 4, c, t: e === 'Prefeituras' ? 'Prefeituras' : 'Gov. Estado'});
@@ -1550,7 +1550,7 @@
     if (refPts.length) {
       g.append('path').datum(refPts).attr('fill', 'none').attr('stroke', CR).attr('stroke-width', 2).attr('stroke-dasharray', '6 4').attr('d', d3.line((q) => x(q.ano), (q) => y(q.cult_pc_real)));
       g.selectAll(null).data(refPts).join('circle').attr('cx', (q) => x(q.ano)).attr('cy', (q) => y(q.cult_pc_real)).attr('r', 3).attr('fill', CR)
-        .on('mousemove', (ev, q) => showTip(el, tip, ev, nomeR() + ' · ' + q.ano, [[CR, 'Prefeituras, por habitante: ' + F.brl2(q.cult_pc_real) + ' (R$ de 2024)']]))
+        .on('mousemove', (ev, q) => showTip(el, tip, ev, nomeR() + ' · ' + q.ano, [[CR, 'Prefeituras, por habitante: ' + F.brl2(q.cult_pc_real) + ' (R$ de 2025)']]))
         .on('mouseleave', () => { tip.hidden = true; });
       const l = refPts[refPts.length - 1];
       fins.push({x: x(l.ano) + 8, y: y(l.cult_pc_real) + 4, c: CR, t: 'Referência'});
@@ -1560,10 +1560,10 @@
     fins.forEach((f) => g.append('text').attr('class', 'lbl').attr('x', f.x).attr('y', f.y).style('fill', f.c).text(f.t));
     legend(el, [...esf.map((e) => [cols2[e] || dash.colors[1], e]), ...(refPts.length ? [[CR, nomeR() + ' · prefeituras (tracejado)']] : []), [css('--cds-chart-muted'), 'Ponto vazado: balanços de menos de 95% da população']]);
     const p = all.filter((q) => q.esfera === 'Prefeituras').sort((a, b) => a.ano - b.ano);
-    const a = p.find((q) => q.ano === 2014), b = p.find((q) => q.ano === 2024), c19 = p.find((q) => q.ano === 2019);
+    const a = p.find((q) => q.ano === 2014), b = p.find((q) => q.ano === 2025), c19 = p.find((q) => q.ano === 2019);
     if (a && b && has(a.cult_pc_real) && has(b.cult_pc_real)) {
       const n = document.createElement('div'); n.className = 'legend';
-      n.append(mark('span', 'gasto_hist', 'cult_pc_real', where({cod: T(), esfera: 'Prefeituras', ano: 2024}), 'Prefeituras, em R$ de 2024: ' + F.brl2(a.cult_pc_real) + ' por habitante em 2014, ' + (c19 && has(c19.cult_pc_real) ? F.brl2(c19.cult_pc_real) + ' em 2019, ' : '') + F.brl2(b.cult_pc_real) + ' em 2024 (' + (b.cult_pc_real >= a.cult_pc_real ? '+' : '') + N1.format((b.cult_pc_real / a.cult_pc_real - 1) * 100) + '% reais em 10 anos).'));
+      n.append(mark('span', 'gasto_hist', 'cult_pc_real', where({cod: T(), esfera: 'Prefeituras', ano: 2025}), 'Prefeituras, em R$ de 2025: ' + F.brl2(a.cult_pc_real) + ' por habitante em 2014, ' + (c19 && has(c19.cult_pc_real) ? F.brl2(c19.cult_pc_real) + ' em 2019, ' : '') + F.brl2(b.cult_pc_real) + ' em 2025 (' + (b.cult_pc_real >= a.cult_pc_real ? '+' : '') + N1.format((b.cult_pc_real / a.cult_pc_real - 1) * 100) + '% reais em 11 anos).'));
       el.append(n);
     }
   });
@@ -1799,6 +1799,8 @@
   const degCount = (cods) => { const c = [0, 0, 0, 0, 0]; cods.forEach((k) => { const g = govOf(k); if (g) c[degrau(g)] += 1; }); return c; };
   const pctOf = (a, b) => (b ? a / b * 100 : null);
 
+  // a Perspectiva para o Senac sai do parágrafo do Panorama e vai para o espaço abaixo do #ParaSaber
+  const perspSlot = (el) => { const s = document.querySelector('[data-persp-for="' + el.dataset.draw + '"]'); if (!s) return; s.replaceChildren(); const l = el.querySelector('.leitura-senac'); if (l) s.append(l); };
   const leitura = (txt) => { const s = document.createElement('span'); s.className = 'leitura-senac'; const t = document.createElement('strong'); t.className = 'ls-tag'; t.textContent = 'Perspectiva para o Senac'; const b = document.createElement('span'); b.className = 'ls-txt'; b.textContent = txt.charAt(0).toUpperCase() + txt.slice(1); s.append(t, b); return s; };
   // leitura para o Senac na cultura: institucionalidade (degraus do SNC) e momento da PNAB Ciclo 2 (CultBR)
   const cbRow = (cod) => { const rows = rowsOf('cultbr'); return rows ? rows.find((x) => String(x.cod) === String(cod)) : null; };
@@ -1833,7 +1835,7 @@
       parts.push(nm + ', a política cultural está no degrau “', mark('b', 'governanca', 'snc_situacao', where({cod: r.cod}), DEG[d].replace(/^(?!CPF)./, (c) => c.toLowerCase())), '” do Sistema Nacional de Cultura');
       if (p && p.aderiu_c2) parts.push(' e o município recebe, pela Política Nacional Aldir Blanc, ', mark('b', 'pnab', 'pc_c2_anual', where({cod: r.cod, esfera: 'Prefeituras'}), F.brl2(p.pc_c2_anual)), ' por habitante ao ano no Ciclo 2');
       else parts.push('; o município não aderiu ao Ciclo 2 da Política Nacional Aldir Blanc');
-      if (r.gc_mun_pc_2024 > 0) parts.push('. O orçamento próprio da prefeitura destinou ', mark('b', 'territorios', 'gc_mun_pc_2024', where({cod: r.cod}), F.brl2(r.gc_mun_pc_2024)), ' por habitante à cultura em 2024.'); else if (r.gc_mun_pc_2024 === 0) parts.push('. A prefeitura não registrou despesa na função Cultura em 2024 (Siconfi).'); else parts.push('.');
+      if (r.gc_mun_pc_2025 > 0) parts.push('. O orçamento próprio da prefeitura destinou ', mark('b', 'territorios', 'gc_mun_pc_2025', where({cod: r.cod}), F.brl2(r.gc_mun_pc_2025)), ' por habitante à cultura em 2025.'); else if (r.gc_mun_pc_2025 === 0) parts.push('. A prefeitura não registrou despesa na função Cultura em 2025 (Siconfi).'); else parts.push('.');
     } else {
       const ms = munsIn(String(r.cod)).map((x) => x.cod), c = degCount(ms), n = ms.length;
       parts.push(nm + ', ', mark('b', 'governanca', 'snc_situacao', where({cod: r.cod}), F.int(c[2] + c[3] + c[4])), ' dos ' + F.int(n) + ' municípios têm adesão publicada ao Sistema Nacional de Cultura, mas só ', mark('b', 'governanca', 'snc_plano_vigente', where({cod: r.cod}), F.int(c[4])), ' completaram o CPF da Cultura (conselho, plano e fundo).');
@@ -1842,6 +1844,7 @@
     const lt = leituraCult(r);
     if (lt) parts.push(leitura(lt));
     el.replaceChildren(...parts.map((p) => (typeof p === 'string' ? document.createTextNode(p) : p)));
+    perspSlot(el);
   });
 
   dash.draw('cult-kpis', (el) => {
@@ -1861,7 +1864,7 @@
       tiles.push(tile('Com CPF da Cultura completo', mark('span', 'governanca', 'snc_plano_vigente', where({cod: r.cod}), F.pct1(pctOf(c[4], n))), [F.int(c[4]) + ' municípios; parcial: ' + F.int(c[3])]));
     }
     tiles.push(tile('PNAB Ciclo 2, por habitante/ano', mark('span', 'territorios', 'pnab_c2_anual_pc', where({cod: r.cod}), F.brl2(r.pnab_c2_anual_pc)), ['Plano 2025–2028: ', mark('span', 'territorios', 'pnab_c2_total', where({cod: r.cod}), F.brlc(r.pnab_c2_total))]));
-    tiles.push(tile('Orçamento municipal com cultura, por hab.', mark('span', 'territorios', 'gc_mun_pc_2024', where({cod: r.cod}), F.brl2(r.gc_mun_pc_2024)), ['2024 · média paulista: ', mark('span', 'territorios', 'gc_mun_pc_2024', where({cod: 35}), F.brl2(sp.gc_mun_pc_2024))]));
+    tiles.push(tile('Orçamento municipal com cultura, por hab.', mark('span', 'territorios', 'gc_mun_pc_2025', where({cod: r.cod}), F.brl2(r.gc_mun_pc_2025)), ['2025 · média paulista: ', mark('span', 'territorios', 'gc_mun_pc_2025', where({cod: 35}), F.brl2(sp.gc_mun_pc_2025))]));
     tiles.push(tile('Lei Rouanet captada, por hab.', mark('span', 'territorios', 'rou_pc', where({cod: r.cod}), F.brl2(r.rou_pc)), ['Projetos 2019–2025 · total: ', mark('span', 'territorios', 'rou_captado', where({cod: r.cod}), F.brlc(r.rou_captado))]));
     el.replaceChildren(...tiles);
   });
@@ -1883,7 +1886,7 @@
   dash.draw('cult-fontes', (el) => {
     const r = cur(), sp = cur('35');
     if (!r || !sp) { el.replaceChildren(); return; }
-    const G = [['Orçamento municipal (2024)', 'gc_mun_pc_2024'], ['PNAB Ciclo 1 (recursos de 2023)', 'pnab_c1_pc'], ['PNAB Ciclo 2 (média anual 2025–2028)', 'pnab_c2_anual_pc'], ['Lei Rouanet captada (2019–2025)', 'rou_pc']];
+    const G = [['Orçamento municipal (2025)', 'gc_mun_pc_2025'], ['PNAB Ciclo 1 (recursos de 2023)', 'pnab_c1_pc'], ['PNAB Ciclo 2 (média anual 2025–2028)', 'pnab_c2_anual_pc'], ['Lei Rouanet captada (2019–2025)', 'rou_pc']];
     const nome = r.nivel === 'Estado' ? 'Estado de SP' : String(r.nome).replace(/^RGI(nt)? /, '');
     pair(el, G.map(([l, k]) => ({label: l, a: r[k] || 0, b: sp[k] || 0})), F.brl2, [nome, 'Estado de SP'], [dash.colors[0], css('--cds-chart-muted')]);
   });
@@ -2131,6 +2134,7 @@
       parts.push(leitura((sp ? 'no conjunto do Estado, ' : 'na comparação com os municípios paulistas, ') + LEIT[hq && hi ? 'est' : hi ? 'pot' : hq ? 'fra' : 'bas']));
     }
     el.replaceChildren(...parts.map((p) => (typeof p === 'string' ? document.createTextNode(p) : p)));
+    perspSlot(el);
   });
 
   dash.draw('eco-kpis', (el) => {
@@ -2294,6 +2298,145 @@
     hbars(el, items, F.int);
   });
 
+  // ===== PNAB Ciclo 2 · execução do objeto (editais vinculados ao PAR) =====
+  const exOf = (cod) => { const rows = rowsOf('par_exec'); return rows ? rows.find((x) => String(x.cod) === String(cod)) : null; };
+  const EXF = [['ex_tec', 'Execução cultural e fomento'], ['ex_premio', 'Premiação'], ['ex_cv', 'Cultura Viva'], ['ex_bolsa', 'Bolsas e subsídio a espaços'], ['ex_contr', 'Contratação (Lei 14.133)'], ['ex_nd', 'Forma não informada']];
+  dash.draw('par-exec', (el) => {
+    if (dash.data('par_exec').status === 'error') return failLine(el);
+    const r = cur(), e = r && exOf(r.cod);
+    if (!e) { el.replaceChildren(); return; }
+    const w = where({cod: r.cod}), mun = r.nivel === 'Município';
+    const t = [ptile('Editais vinculados ao PAR', mark('span', 'par_exec', 'ex_n', w, F.int(e.ex_n)), [mun ? (e.ex_n ? 'cadastrados pela prefeitura' : 'nenhum cadastrado até 11/12/2026') : F.int(e.ex_mun) + ' de ' + F.int(e.n_mun) + ' municípios'])];
+    t.push(ptile('Valor informado', mark('span', 'par_exec', 'ex_valor', w, e.ex_n_valor ? brlS(e.ex_valor) : '—'), [e.ex_n ? F.int(e.ex_n_valor) + ' de ' + F.int(e.ex_n) + ' editais informam valor' : 'Sem editais vinculados']));
+    t.push(ptile('Por parcela', mark('span', 'par_exec', 'ex_p1', w, F.int(e.ex_p1) + ' · ' + F.int(e.ex_p2)), ['parcela 1 · parcela 2']));
+    if (String(r.cod) === '35') t.push(ptile('Governo do Estado', mark('span', 'par_exec', 'ge_ex_valor', w, brlS(e.ge_ex_valor)), [F.int(e.ge_ex_n) + ' editais estaduais, fora da soma municipal']));
+    el.replaceChildren(...t);
+  });
+  dash.draw('par-exec-forma', (el) => {
+    if (dash.data('par_exec').status === 'error') return failLine(el);
+    const r = cur(), e = r && exOf(r.cod);
+    if (!e) { el.replaceChildren(); return; }
+    if (!e.ex_n) return noData(el, r.nivel === 'Município' ? 'Nenhum edital vinculado ao PAR cadastrado pela prefeitura até 11/12/2026.' : 'Nenhum edital vinculado ao PAR no recorte até 11/12/2026.');
+    const items = EXF.filter(([k]) => e[k] > 0).map(([k, lab]) => ({label: lab, value: e[k], txt: F.int(e[k]), color: k === 'ex_nd' ? '#B9C3C9' : CT, extra: [F.pct1(e[k] / e.ex_n * 100) + ' dos editais vinculados']}));
+    hbars(el, items, F.int);
+  });
+  dash.draw('par-exec-txt', (el) => {
+    const r = cur(), e = r && exOf(r.cod), c = r && cbRow(r.cod);
+    if (!e) { el.textContent = ''; return; }
+    const mun = r.nivel === 'Município', parts = [];
+    if (e.ex_n) {
+      const top = EXF.filter(([k]) => k !== 'ex_nd' && e[k] > 0).sort((a, b) => e[b[0]] - e[a[0]])[0];
+      parts.push((mun ? 'A prefeitura vinculou ' : 'As prefeituras ' + deL(r) + ' vincularam ') + F.int(e.ex_n) + (e.ex_n === 1 ? ' edital' : ' editais') + ' ao plano de aplicação' + (top ? ', com predomínio de ' + top[1].toLowerCase() : '') + '. ');
+      if (e.ex_p2) parts.push(F.int(e.ex_p2) + (e.ex_p2 === 1 ? ' já está ligado' : ' já estão ligados') + ' à parcela 2. ');
+    }
+    if (c && c.ed_n !== e.ex_n) parts.push('No levantamento do CultBR de 15/12/2026 aparecem ' + F.int(c.ed_n) + (c.ed_n === 1 ? ' edital' : ' editais') + ' da PNAB Ciclo 2' + (mun ? '' : ' em ' + F.int(c.mun_com_edital) + ' municípios') + '; a diferença são editais cadastrados sem vínculo com o PAR e a data de cada extração. Os dois números são mostrados como publicados.');
+    el.textContent = parts.join('');
+  });
+
+  // ===== #ParaSaber: o que mudou na atualização de dez/2026, por aba =====
+  const psFmt1 = (v) => N1.format(v), psPct = (a, b) => (b - a) / a * 100;
+  const psItem = (dir, tone, txt) => ({dir, tone, txt});
+  const psJoin = (v) => (v.length < 2 ? v.join('') : v.slice(0, -1).join(', ') + ' e ' + v[v.length - 1]);
+  const psDir = (d, tol) => (Math.abs(d) < tol ? 'eq' : d > 0 ? 'up' : 'down');
+  const psTone = (dir, bomSobe) => (dir === 'eq' ? 'eq' : bomSobe === null ? 'neu' : (dir === 'up') === bomSobe ? 'pos' : 'neg');
+  const psVar = (p) => (p > 0 ? '+' : '−') + N1.format(Math.abs(p)) + '%';
+  const psNo = (r) => (r.nivel === 'Município' ? 'em ' + nomeL(r) : noL(r));
+  const PSB = {
+    edu: (r) => {
+      const it = [], rows = rowsOf('ideb') || [], g = (et, a) => { const x = rows.find((y) => String(y.cod) === String(r.cod) && y.etapa === et && Number(y.ano) === a); return x && has(x.ideb) ? Number(x.ideb) : null; };
+      const ET = [['ai', 'nos anos iniciais'], ['af', 'nos anos finais'], ['em', 'no ensino médio']], grp = {up: [], eq: [], down: []};
+      ET.forEach(([k, lab]) => { const a = g(k, 2023), b = g(k, 2025); if (a === null || b === null) return; grp[psDir(Math.round((b - a) * 10) / 10, 0.05)].push([lab, a, b]); });
+      if (grp.up.length) it.push(psItem('up', 'pos', 'O IDEB avançou ' + psJoin(grp.up.map(([l, a, b]) => l + ' (de ' + psFmt1(a) + ' para ' + psFmt1(b) + ')')) + ', na comparação entre 2023 e 2025.'));
+      if (grp.eq.length) it.push(psItem('eq', 'eq', (grp.up.length ? 'Manteve-se ' : 'O IDEB manteve-se ') + psJoin(grp.eq.map(([l, a]) => l + ', em ' + psFmt1(a))) + '.'));
+      if (grp.down.length) it.push(psItem('down', 'neg', (grp.up.length || grp.eq.length ? 'Recuou ' : 'O IDEB recuou ') + psJoin(grp.down.map(([l, a, b]) => l + ' (de ' + psFmt1(a) + ' para ' + psFmt1(b) + ')')) + '.'));
+      if (has(r.matriculas_2024) && has(r.matriculas_2025) && r.matriculas_2024 > 0) {
+        const p = psPct(r.matriculas_2024, r.matriculas_2025), d = psDir(p, 1);
+        it.push(psItem(d, d === 'eq' ? 'eq' : 'neu', (d === 'eq' ? 'As matrículas na educação básica ficaram estáveis: ' + F.int(r.matriculas_2025) + ' em 2025 (' + psVar(p) + ' sobre 2024).' : 'As matrículas na educação básica passaram de ' + F.int(r.matriculas_2024) + ' em 2024 para ' + F.int(r.matriculas_2025) + ' em 2025 (' + psVar(p) + ').') + (p < -1 ? ' Vale lembrar que o Censo Escolar 2025 registra queda de 13,6% nas matrículas de ensino médio em todo o Estado.' : '')));
+      }
+      if (has(r.abandono_em_2024) && has(r.abandono_em_2025)) {
+        const d = psDir(r.abandono_em_2025 - r.abandono_em_2024, 0.3);
+        it.push(psItem(d, psTone(d, false), d === 'eq' ? 'O abandono no ensino médio manteve-se próximo de ' + F.pct1(r.abandono_em_2025) + '.' : 'O abandono no ensino médio ' + (d === 'up' ? 'subiu' : 'caiu') + ' de ' + F.pct1(r.abandono_em_2024) + ' para ' + F.pct1(r.abandono_em_2025) + '.'));
+      }
+      return it;
+    },
+    cult: (r) => {
+      const rows = rowsOf('gasto_hist') || [], g = (a) => rows.find((x) => String(x.cod) === String(r.cod) && Number(x.ano) === a && x.esfera === 'Prefeituras');
+      const a = g(2024), b = g(2025);
+      if (!a || !b || !has(a.cult_pc_real) || !has(b.cult_pc_real) || !(a.cult_pc_real > 0)) return [];
+      const p = psPct(a.cult_pc_real, b.cult_pc_real), d = psDir(p, 1), quem = r.nivel === 'Município' ? 'da prefeitura' : 'das prefeituras ' + deL(r);
+      const it = [psItem(d, psTone(d, true), d === 'eq' ? 'O gasto ' + quem + ' com cultura manteve-se em torno de ' + F.brl2(b.cult_pc_real) + ' por habitante em 2025.' : 'O gasto ' + quem + ' com cultura ' + (d === 'up' ? 'subiu' : 'caiu') + ' de ' + F.brl2(a.cult_pc_real) + ' por habitante em 2024 para ' + F.brl2(b.cult_pc_real) + ' em 2025 (' + psVar(p) + ', já descontada a inflação).')];
+      if (has(a.cobertura_pct) && has(b.cobertura_pct) && b.cobertura_pct < a.cobertura_pct - 5) it[0].txt += ' Em 2025, menos prefeituras do recorte entregaram o balanço, o que pesa na comparação.';
+      return it;
+    },
+    eco: (r) => {
+      const rows = rowsOf('intens_setor_mun') || [], x = rows.find((y) => String(y.cod) === String(r.cod) && String(y.setor) === 'TOTAL');
+      if (!x || !has(x.rais_vinc) || !has(x.rais_vinc_2024) || !(x.rais_vinc_2024 > 0)) return [];
+      const it = [], p = psPct(x.rais_vinc_2024, x.rais_vinc), d = psDir(p, 1);
+      it.push(psItem(d, psTone(d, true), d === 'eq' ? 'O emprego formal nos 14 setores criativos ficou estável ' + psNo(r) + ': ' + F.int(x.rais_vinc) + ' vínculos em 2025.' : 'O emprego formal nos 14 setores criativos ' + (d === 'up' ? 'cresceu' : 'diminuiu') + ' ' + psNo(r) + ': de ' + F.int(x.rais_vinc_2024) + ' vínculos em 2024 para ' + F.int(x.rais_vinc) + ' em 2025 (' + psVar(p) + ').'));
+      if (has(x.rais_int) && has(x.rais_int_2024)) {
+        const dd = psDir(x.rais_int - x.rais_int_2024, 0.3);
+        it.push(psItem(dd, psTone(dd, true), dd === 'eq' ? 'A parcela desses empregos em ocupações criativas manteve-se em torno de ' + F.pct1(x.rais_int) + '.' : 'A parcela desses empregos em ocupações criativas ' + (dd === 'up' ? 'subiu' : 'recuou') + ' de ' + F.pct1(x.rais_int_2024) + ' para ' + F.pct1(x.rais_int) + '.'));
+      }
+      return it;
+    },
+    terr: (r) => {
+      if (!has(r.pop_2025) || !has(r.pop_2026) || !(r.pop_2025 > 0)) return [];
+      const p = psPct(r.pop_2025, r.pop_2026), d = psDir(p, 0.1);
+      return [psItem(d, d === 'eq' ? 'eq' : 'neu', d === 'eq' ? 'A população estimada manteve-se em ' + F.int(r.pop_2026) + ' habitantes em 2026.' : 'A população estimada ' + (d === 'up' ? 'cresceu' : 'diminuiu') + ' de ' + F.int(r.pop_2025) + ' (2025) para ' + F.int(r.pop_2026) + ' habitantes (2026), ' + psVar(p) + '.')];
+    },
+  };
+  const PSI = {up: '▲', down: '▼', eq: '●'};
+  dash.draw('parasaber', (el) => {
+    const r = cur(), f = PSB[el.dataset.ps];
+    let it = [];
+    try { it = r && f ? f(r) : []; } catch (e) { it = []; }
+    if (!it.length) { el.classList.add('ps-off'); el.replaceChildren(); return; }
+    el.classList.remove('ps-off');
+    const h = document.createElement('div'); h.className = 'ps-h';
+    const tag = document.createElement('strong'); tag.className = 'ps-tag'; tag.textContent = '#ParaSaber';
+    const sub = document.createElement('span'); sub.className = 'ps-sub'; sub.textContent = 'o que mudou ' + psNo(r) + ' na atualização de dezembro de 2026';
+    h.append(tag, sub);
+    const ul = document.createElement('ul'); ul.className = 'ps-list';
+    it.forEach((x) => { const li = document.createElement('li'); li.className = 'ps-' + x.tone; const ic = document.createElement('span'); ic.className = 'ps-ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = PSI[x.dir]; const t = document.createElement('span'); t.textContent = x.txt; li.append(ic, t); ul.append(li); });
+    el.replaceChildren(h, ul);
+  });
+
+  // ===== Panorama da educação no território (aba Dados Educacionais) =====
+  const infOf = (cod, item) => { const rows = rowsOf('infra'); return rows ? rows.find((x) => String(x.cod) === String(cod) && x.item === item) : null; };
+  const leituraEdu = (r, sp) => {
+    const mun = r.nivel === 'Município', est = r.nivel === 'Estado', nm = mun ? nomeL(r) : null;
+    const lab = infOf(r.cod, 'Laboratório de informática'), labS = infOf(35, 'Laboratório de informática');
+    const art = infOf(r.cod, 'Ateliê de artes'), artS = infOf(35, 'Ateliê de artes');
+    let t;
+    const emBaixo = has(r.ideb_em) && has(sp.ideb_em) && !est && r.ideb_em <= sp.ideb_em - 0.2;
+    const abAlto = has(r.abandono_em_2025) && has(sp.abandono_em_2025) && !est && r.abandono_em_2025 >= sp.abandono_em_2025 + 0.5;
+    if (emBaixo || abAlto) t = 'A oportunidade está em desenvolver competências técnicas e socioemocionais orientadas à permanência dos jovens no ensino médio' + (mun ? ' de ' + nm : ' ' + deL(r)) + ': ' + (emBaixo && abAlto ? 'com IDEB abaixo da média paulista e abandono acima dela' : emBaixo ? 'com IDEB do ensino médio abaixo da média paulista' : 'com abandono acima da média paulista') + ', itinerários de formação técnica e profissional articulados às escolas podem dar sentido à trajetória escolar e encurtar o caminho até o trabalho.';
+    else if (has(r.ideb_em) && has(sp.ideb_em) && !est && r.ideb_em >= sp.ideb_em + 0.2) t = 'Com o ensino médio acima da média paulista no IDEB, a oportunidade está em desenvolver competências técnicas e criativas mais avançadas, orientadas a itinerários de formação técnica e profissional e à transição dos concluintes para o trabalho qualificado.';
+    else t = 'A oportunidade está em desenvolver competências técnicas e profissionais orientadas aos concluintes do ensino médio' + (mun ? ' de ' + nm : est ? ' paulista' : ' ' + deL(r)) + ', em diálogo com as redes de ensino para que os itinerários de formação técnica e profissional cheguem a quem está terminando a educação básica.';
+    if (lab && labS && !est && lab.pct <= labS.pct - 10) t += ' Com laboratório de informática em ' + F.pct1(lab.pct) + ' das escolas públicas (Estado: ' + F.pct1(labS.pct) + '), ofertas que levem estrutura digital ao estudante, como unidades móveis e parcerias com as redes, ampliam o alcance.';
+    else if (art && artS && art.pct < 5) t += ' Como poucas escolas públicas têm ateliê de artes (' + F.pct1(art.pct) + '), a formação em linguagens criativas encontra espaço para complementar a escola.';
+    return t;
+  };
+  dash.draw('edu-takeaway', (el) => {
+    const r = cur(), sp = cur('35');
+    if (!r || !sp) { el.textContent = '—'; return; }
+    const w = where({cod: r.cod}), mun = r.nivel === 'Município', est = r.nivel === 'Estado', parts = [];
+    const lugar = mun ? 'Em ' + nomeL(r) : up1(noL(r));
+    parts.push(lugar + ', a educação básica reúne ', mark('b', 'territorios', 'matriculas_2025', w, F.int(r.matriculas_2025)), ' matrículas em ', mark('b', 'territorios', 'escolas_2025', w, F.int(r.escolas_2025)), ' escolas em atividade' + (!mun && !est ? ', em ' + F.int(munsIn(String(r.cod)).length) + ' municípios' : '') + ' (Censo Escolar 2025). ');
+    if (has(r.ideb_ai) && has(r.ideb_af) && has(r.ideb_em)) {
+      parts.push('O IDEB da rede pública é ', mark('b', 'territorios', 'ideb_ai', w, F.d1(r.ideb_ai)), ' nos anos iniciais, ', mark('b', 'territorios', 'ideb_af', w, F.d1(r.ideb_af)), ' nos anos finais e ', mark('b', 'territorios', 'ideb_em', w, F.d1(r.ideb_em)), ' no ensino médio');
+      if (!est && has(sp.ideb_em)) { const d = r.ideb_em - sp.ideb_em; parts.push(Math.abs(d) < 0.05 ? ', igual à média paulista nesta etapa (' + F.d1(sp.ideb_em) + ')' : ', ' + (d > 0 ? 'acima' : 'abaixo') + ' da média paulista nesta etapa (' + F.d1(sp.ideb_em) + ')'); }
+      parts.push('. ');
+    } else if (!mun && !est) parts.push('O IDEB é publicado por município: escolha um para ver a qualidade do ensino. ');
+    if (has(r.abandono_em_2025)) parts.push('No ensino médio, etapa que alimenta a educação profissional, o abandono foi de ', mark('b', 'territorios', 'abandono_em_2025', w, F.pct1(r.abandono_em_2025)), ' em 2025' + (!est && has(sp.abandono_em_2025) ? ' (Estado: ' + F.pct1(sp.abandono_em_2025) + ')' : '') + '. ');
+    const bib = infOf(r.cod, 'Biblioteca ou sala de leitura'), lab = infOf(r.cod, 'Laboratório de informática');
+    if (bib && lab) parts.push('Nas ', mark('span', 'infra', 'escolas', where({cod: r.cod, item: 'Laboratório de informática'}), F.int(lab.escolas)), ' escolas públicas, ', mark('b', 'infra', 'pct', where({cod: r.cod, item: 'Biblioteca ou sala de leitura'}), F.pct1(bib.pct)), ' têm biblioteca ou sala de leitura e ', mark('b', 'infra', 'pct', where({cod: r.cod, item: 'Laboratório de informática'}), F.pct1(lab.pct)), ' laboratório de informática.');
+    const lt = leituraEdu(r, sp);
+    if (lt) parts.push(leitura(lt));
+    el.replaceChildren(...parts.map((p) => (typeof p === 'string' ? document.createTextNode(p) : p)));
+    perspSlot(el);
+  });
+
   // ===== Boletim · Economia da Cultura (modalidade 3 da aba Boletim estratégico) =====
   const BOLC_HTML = `<div class="bol-doc bol-rt bol-cult" id="bol-doc-cult" hidden>
       <section class="bol-page rt-capa" id="bolc-p1">
@@ -2307,7 +2450,7 @@
           <span class="rt-pill">Síntese de dados</span>
           <h2 class="rt-h1">Economia<br>da cultura</h2>
           <div class="rt-reg" data-draw="bolc-nome" data-source="territorios">—</div>
-          <div class="rt-src">Fontes: Ministério da Cultura (Sistema Nacional de Cultura, PNAB, painel do PAR e Portal CultBR), Tesouro Nacional (Siconfi 2024), SALIC (Lei Rouanet), IBGE e Senac SP (áreas de atuação)</div>
+          <div class="rt-src">Fontes: Ministério da Cultura (Sistema Nacional de Cultura, PNAB, painel do PAR e Portal CultBR), Tesouro Nacional (Siconfi 2025), SALIC (Lei Rouanet), IBGE e Senac SP (áreas de atuação)</div>
           <div class="rt-faixa" aria-hidden="true"><span></span><span></span></div>
         </div>
         <div class="rt-corpo">
@@ -2324,7 +2467,7 @@
         <p class="rt-cap">Ministério da Cultura, Sistema Nacional de Cultura (cadastro até fev/2026). CPF da Cultura completo: conselho e fundo criados em lei e plano de cultura vigente, comprovados no cadastro; componentes só declarados na MUNIC 2018 não contam.</p>
         <h4 class="rt-h4">Financiamento público da cultura</h4>
         <table class="rt-tab" data-draw="bolc-fin" data-source="territorios pnab"></table>
-        <p class="rt-cap">Reais por habitante, cada fonte com seu período: orçamento das prefeituras (Siconfi 2024), PNAB Ciclo 1 recebido e executado, PNAB Ciclo 2 (média anual do plano 2025–2028) e Lei Rouanet captada por proponentes do recorte (2019–2025). Parte da PNAB aparece também no orçamento municipal: compare as fontes, não as some.</p>
+        <p class="rt-cap">Reais por habitante, cada fonte com seu período: orçamento das prefeituras (Siconfi 2025), PNAB Ciclo 1 recebido e executado, PNAB Ciclo 2 (média anual do plano 2025–2028) e Lei Rouanet captada por proponentes do recorte (2019–2025). Parte da PNAB aparece também no orçamento municipal: compare as fontes, não as some.</p>
         <div data-draw="bolc-q2" data-source="territorios pnab"></div>
         <div class="bol-folio"><span data-draw="bolc-folio" data-source="territorios">—</span><span>2</span></div>
       </section>
@@ -2386,8 +2529,8 @@
       out.push(em + ', ' + F.int(c[2] + c[3] + c[4]) + ' dos ' + F.int(n) + ' municípios têm adesão publicada ao Sistema Nacional de Cultura, mas só ' + F.int(c[4]) + ' completaram o CPF da Cultura. ');
       if (has(r.pnab_mun_aderiu_c2)) out.push(F.int(r.pnab_mun_aderiu_c2) + ' aderiram ao Ciclo 2 da Política Nacional Aldir Blanc, com ' + F.brl2(r.pnab_c2_anual_pc) + ' por habitante ao ano. ');
     }
-    if (r.gc_mun_pc_2024 > 0) { const w = bCmp(r.gc_mun_pc_2024, sp.gc_mun_pc_2024); out.push((mun ? 'A prefeitura' : 'As prefeituras') + ' aplicaram em cultura ' + F.brl2(r.gc_mun_pc_2024) + ' por habitante em 2024' + (r.nivel === 'Estado' ? '.' : w === 'linha' ? ', em linha com a média paulista.' : ', ' + w + ' da média paulista (' + F.brl2(sp.gc_mun_pc_2024) + ').')); }
-    else if (r.gc_mun_pc_2024 === 0) out.push('A prefeitura não registrou despesa na função Cultura em 2024 (Siconfi).');
+    if (r.gc_mun_pc_2025 > 0) { const w = bCmp(r.gc_mun_pc_2025, sp.gc_mun_pc_2025); out.push((mun ? 'A prefeitura' : 'As prefeituras') + ' aplicaram em cultura ' + F.brl2(r.gc_mun_pc_2025) + ' por habitante em 2025' + (r.nivel === 'Estado' ? '.' : w === 'linha' ? ', em linha com a média paulista.' : ', ' + w + ' da média paulista (' + F.brl2(sp.gc_mun_pc_2025) + ').')); }
+    else if (r.gc_mun_pc_2025 === 0) out.push('A prefeitura não registrou despesa na função Cultura em 2025 (Siconfi).');
     return out.join('').replace('aplicaram em cultura', mun ? 'aplicou em cultura' : 'aplicaram em cultura');
   };
 
@@ -2397,10 +2540,10 @@
     let c1;
     if (r.nivel === 'Município') { const d = degrau(govOf(r.cod)); c1 = bCard('az', 'Sistema Nacional de Cultura', d >= 4 ? 'CPF completo' : d === 3 ? 'CPF parcial' : d === 2 ? 'Aderiu' : d === 1 ? 'Em adesão' : 'Sem adesão', DEG[d] + ' (cadastro até fev/2026)', 'Estado: ' + F.pct1(spPc) + ' com CPF completo', null); }
     else { const ms = bcMuns(r).map((x) => x.cod), c = degCount(ms), n = ms.length; c1 = bCard('az', 'Adesão ao Sistema de Cultura', F.pct1(pctOf(c[2] + c[3] + c[4], n)), 'dos ' + F.int(n) + ' municípios com adesão publicada', 'CPF completo: ' + F.int(c[4]) + ' (' + F.pct1(pctOf(c[4], n)) + ')', 'Estado: ' + F.pct1(spPc) + ' com CPF completo'); }
-    const w2 = bCmp(r.pnab_c2_anual_pc, sp.pnab_c2_anual_pc), w3 = bCmp(r.gc_mun_pc_2024, sp.gc_mun_pc_2024);
+    const w2 = bCmp(r.pnab_c2_anual_pc, sp.pnab_c2_anual_pc), w3 = bCmp(r.gc_mun_pc_2025, sp.gc_mun_pc_2025);
     e.replaceChildren(c1,
       bCard('lj', 'PNAB Ciclo 2 por habitante', F.brl2(r.pnab_c2_anual_pc), 'ao ano, média do plano 2025–2028', r.nivel === 'Estado' ? null : 'Estado: ' + F.brl2(sp.pnab_c2_anual_pc), r.nivel === 'Estado' ? null : bLei(w2)),
-      bCard('ac', 'Orçamento municipal com cultura', F.brl2(r.gc_mun_pc_2024), 'por habitante, prefeituras (Siconfi 2024)', r.nivel === 'Estado' ? null : 'Média SP: ' + F.brl2(sp.gc_mun_pc_2024), r.nivel === 'Estado' ? null : bLei(w3)));
+      bCard('ac', 'Orçamento municipal com cultura', F.brl2(r.gc_mun_pc_2025), 'por habitante, prefeituras (Siconfi 2025)', r.nivel === 'Estado' ? null : 'Média SP: ' + F.brl2(sp.gc_mun_pc_2025), r.nivel === 'Estado' ? null : bLei(w3)));
   });
   dash.draw('bolc-q1', (e) => { const r = bcR(); if (!r || !rowsOf('governanca') || !rowsOf('pnab')) return e.replaceChildren(); e.replaceChildren(bQuote('lj', bcTexto(r))); });
 
@@ -2421,7 +2564,7 @@
   const finRows = (r) => {
     const sp = cur('35'), p = r.nivel === 'Município' ? pnabMun(r.cod) : null;
     return [
-      ['Orçamento municipal com cultura (2024)', r.gc_mun_pc_2024, sp.gc_mun_pc_2024, F.brl2],
+      ['Orçamento municipal com cultura (2025)', r.gc_mun_pc_2025, sp.gc_mun_pc_2025, F.brl2],
       ['PNAB Ciclo 1: recebido por habitante', r.pnab_c1_pc, sp.pnab_c1_pc, F.brl2],
       ['PNAB Ciclo 1: execução (% do recebido)', r.pnab_c1_exec_pct, sp.pnab_c1_exec_pct, F.pct1],
       ['PNAB Ciclo 2: por habitante ao ano', r.pnab_c2_anual_pc, sp.pnab_c2_anual_pc, F.brl2],
@@ -2438,7 +2581,7 @@
   });
   dash.draw('bolc-q2', (e) => {
     const r = bcR(); if (!r) return e.replaceChildren();
-    if (r.nivel === 'Estado') { e.replaceChildren(bQuote('az', 'No conjunto do Estado, as prefeituras aplicaram ' + F.brl2(r.gc_mun_pc_2024) + ' por habitante em cultura em 2024, a PNAB soma ' + F.brl2(r.pnab_c2_anual_pc) + ' por habitante ao ano no Ciclo 2 e a Lei Rouanet captou ' + F.brl2(r.rou_pc) + ' por habitante entre 2019 e 2025, concentrada nos grandes centros.')); return; }
+    if (r.nivel === 'Estado') { e.replaceChildren(bQuote('az', 'No conjunto do Estado, as prefeituras aplicaram ' + F.brl2(r.gc_mun_pc_2025) + ' por habitante em cultura em 2025, a PNAB soma ' + F.brl2(r.pnab_c2_anual_pc) + ' por habitante ao ano no Ciclo 2 e a Lei Rouanet captou ' + F.brl2(r.rou_pc) + ' por habitante entre 2019 e 2025, concentrada nos grandes centros.')); return; }
     const NOMES = ['o orçamento municipal', 'o Ciclo 1 da PNAB', 'o Ciclo 2 da PNAB', 'a Lei Rouanet'];
     const rows = finRows(r).filter((x) => !/execução/.test(x[0])).map((x, i) => ({n: NOMES[i], w: x[4] ? null : bCmp(x[1], x[2])}));
     const lst = (a) => (a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0] || '');
@@ -2489,7 +2632,7 @@
       const lin = [
         ['População (Censo 2022)', cols.map((x) => F.int(x.pop_censo))],
         ['CPF da Cultura completo', cols.map((x, i) => (i === 0 ? (degrau(govOf(x.cod)) === 4 ? 'Sim' : 'Não') : F.pct1(pctOf(degCount(bcMuns(x).map((m) => m.cod))[4], bcMuns(x).length)) + ' dos municípios'))],
-        ['Orçamento com cultura por hab. (2024)', cols.map((x) => F.brl2(x.gc_mun_pc_2024))],
+        ['Orçamento com cultura por hab. (2025)', cols.map((x) => F.brl2(x.gc_mun_pc_2025))],
         ['PNAB Ciclo 2 por hab./ano', cols.map((x) => F.brl2(x.pnab_c2_anual_pc))],
         ['PAR da parcela 1 habilitado', pp.map((x, i) => (i === 0 ? (x.st1 === 'Habilitado' ? 'Sim' : x.st1 || '—') : F.pct1(pctOf(x.p1_hab, x.n_entes)) + ' dos municípios'))],
         ['Editais da PNAB no CultBR', cc.map((x) => F.int(x.ed_n))],
@@ -2499,15 +2642,15 @@
       return;
     }
     const ms = bcMuns(r).slice().sort((a, b) => (b.pop_censo || 0) - (a.pop_censo || 0)).slice(0, 10);
-    const mx = Math.max(0.01, ...ms.map((x) => x.gc_mun_pc_2024 || 0));
-    tb.replaceChildren(bHead([['Município'], ['População', 'n'], ['Degrau no SNC'], ['Cultura por hab. (2024)'], ['PNAB C2 por hab./ano', 'n'], ['PAR parcela 1'], ['Editais', 'n']]), bEl('tbody', null, ms.map((x) => {
+    const mx = Math.max(0.01, ...ms.map((x) => x.gc_mun_pc_2025 || 0));
+    tb.replaceChildren(bHead([['Município'], ['População', 'n'], ['Degrau no SNC'], ['Cultura por hab. (2025)'], ['PNAB C2 por hab./ano', 'n'], ['PAR parcela 1'], ['Editais', 'n']]), bEl('tbody', null, ms.map((x) => {
       const d = degrau(govOf(x.cod)), p = parOf(x.cod) || {}, c = cbOf(x.cod) || {};
-      return bEl('tr', null, [bTd('rt-nm', [x.nome]), bTd('n', [F.int(x.pop_censo)]), bTd(d === 4 ? 'ok' : d <= 1 ? 'bad' : '', [d >= 4 ? 'CPF completo' : d === 3 ? 'CPF parcial' : d === 2 ? 'Aderiu' : d === 1 ? 'Em adesão' : 'Sem adesão']), bTd('rt-bcel', [bEl('span', 'rt-bv', [F.brl2(x.gc_mun_pc_2024)]), bBar(x.gc_mun_pc_2024 || 0, mx)]), bTd('n', [F.brl2(x.pnab_c2_anual_pc)]), bTd(p.st1 === 'Habilitado' ? 'ok' : '', [p.st1 ? PSL[stG(p.st1)].replace('Em análise ou ajuste', 'Em análise') : '—']), bTd('n', [F.int(c.ed_n)])]);
+      return bEl('tr', null, [bTd('rt-nm', [x.nome]), bTd('n', [F.int(x.pop_censo)]), bTd(d === 4 ? 'ok' : d <= 1 ? 'bad' : '', [d >= 4 ? 'CPF completo' : d === 3 ? 'CPF parcial' : d === 2 ? 'Aderiu' : d === 1 ? 'Em adesão' : 'Sem adesão']), bTd('rt-bcel', [bEl('span', 'rt-bv', [F.brl2(x.gc_mun_pc_2025)]), bBar(x.gc_mun_pc_2025 || 0, mx)]), bTd('n', [F.brl2(x.pnab_c2_anual_pc)]), bTd(p.st1 === 'Habilitado' ? 'ok' : '', [p.st1 ? PSL[stG(p.st1)].replace('Em análise ou ajuste', 'Em análise') : '—']), bTd('n', [F.int(c.ed_n)])]);
     })));
   });
   dash.draw('bolc-cap4', (e) => {
     const r = bcR(); if (!r) { e.textContent = ''; return; }
-    if (r.nivel === 'Município') { e.textContent = 'Na região imediata e no Estado, os percentuais se referem aos municípios que os compõem. Fontes: IBGE, Ministério da Cultura (SNC, PNAB, painel do PAR e CultBR) e Tesouro Nacional (Siconfi 2024).'; return; }
+    if (r.nivel === 'Município') { e.textContent = 'Na região imediata e no Estado, os percentuais se referem aos municípios que os compõem. Fontes: IBGE, Ministério da Cultura (SNC, PNAB, painel do PAR e CultBR) e Tesouro Nacional (Siconfi 2025).'; return; }
     const n = bcMuns(r).length; e.textContent = (n > 10 ? 'Os 10 mais populosos dos ' + F.int(n) + ' municípios do recorte. ' : '') + 'Degrau: situação no Sistema Nacional de Cultura (fev/2026). Editais: chamadas da PNAB registradas no CultBR e no Mapas da Cultura (15/12/2026).';
   });
 

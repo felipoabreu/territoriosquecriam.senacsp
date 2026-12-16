@@ -134,10 +134,10 @@
 
   dash.draw('bs-gasto', (el) => {
     const r = terr(), sp = terr(REF()) || terr('35');
-    if (!r || !sp || !has(r.gc_mun_pc_2024)) { el.replaceChildren(); return; }
-    const parts = [lugar(r) + ', as prefeituras aplicaram ', mk('territorios', 'gc_mun_pc_2024', r.cod, F.brl2(r.gc_mun_pc_2024)), ' por habitante em cultura em 2024'];
-    const w = String(r.cod) !== String(sp.cod) ? cmp(r.gc_mun_pc_2024, sp.gc_mun_pc_2024) : null;
-    if (w) parts.push(', ' + daRef(w, sp) + ' (', mk('territorios', 'gc_mun_pc_2024', sp.cod, F.brl2(sp.gc_mun_pc_2024)), ')');
+    if (!r || !sp || !has(r.gc_mun_pc_2025)) { el.replaceChildren(); return; }
+    const parts = [lugar(r) + ', as prefeituras aplicaram ', mk('territorios', 'gc_mun_pc_2025', r.cod, F.brl2(r.gc_mun_pc_2025)), ' por habitante em cultura em 2025'];
+    const w = String(r.cod) !== String(sp.cod) ? cmp(r.gc_mun_pc_2025, sp.gc_mun_pc_2025) : null;
+    if (w) parts.push(', ' + daRef(w, sp) + ' (', mk('territorios', 'gc_mun_pc_2025', sp.cod, F.brl2(sp.gc_mun_pc_2025)), ')');
     parts.push('. Fomento é condição, não garantia de emprego criativo: veja a ', lk('série real', () => irPara('card-gasto-serie'), 'Ir à série do gasto com cultura'), ' e a ', lk('PNAB', () => irPara('card-pnab'), 'Ir à Política Nacional Aldir Blanc'), ' para avaliar a capacidade de investimento local.');
     put(el, parts);
   });
@@ -161,7 +161,7 @@
     if (has(r.ideb_em)) parts.push('O IDEB do ensino médio, etapa que alimenta a educação profissional, é ', mk('territorios', 'ideb_em', r.cod, F.d1(r.ideb_em)));
     if (has(r.ideb_em) && r.nivel === 'Município' && String(r.cod) !== String(sp.cod) && has(sp.ideb_em)) parts.push(' (' + refNome(sp) + ': ', mk('territorios', 'ideb_em', sp.cod, F.d1(sp.ideb_em)), ')');
     if (parts.length) parts.push('. ');
-    if (has(r.abandono_em_2024)) parts.push('O abandono no ensino médio foi de ', mk('territorios', 'abandono_em_2024', r.cod, F.pct1(r.abandono_em_2024)), ' em 2024. ');
+    if (has(r.abandono_em_2025)) parts.push('O abandono no ensino médio foi de ', mk('territorios', 'abandono_em_2025', r.cod, F.pct1(r.abandono_em_2025)), ' em 2025. ');
     parts.push('A infraestrutura escolar para artes, mais abaixo, indica onde a formação criativa encontra base nas escolas.');
     put(el, parts);
   });
@@ -304,10 +304,10 @@
 
   dash.draw('bs-ghist', (el) => {
     const r = byT('gasto_hist'); if (!r) return vazio(el);
-    const p = r.filter((x) => x.esfera === 'Prefeituras' && has(x.cult_pc_real)), a = p.find((x) => x.ano === 2014), b = p.find((x) => x.ano === 2024);
+    const p = r.filter((x) => x.esfera === 'Prefeituras' && has(x.cult_pc_real)), a = p.find((x) => x.ano === 2014), b = p.find((x) => x.ano === 2025);
     if (!a || !b || !a.cult_pc_real) return vazio(el);
     const w = 'esfera=Prefeituras&ano=';
-    put(el, ['Em reais de 2024, o gasto das prefeituras com cultura por habitante foi de ', mk('gasto_hist', 'cult_pc_real', T(), F.brl2(a.cult_pc_real), w + '2014'), ' em 2014 para ', mk('gasto_hist', 'cult_pc_real', T(), F.brl2(b.cult_pc_real), w + '2024'), ' em 2024 (' + F.sig((b.cult_pc_real / a.cult_pc_real - 1) * 100) + ' em termos reais).']);
+    put(el, ['Em reais de 2025, o gasto das prefeituras com cultura por habitante foi de ', mk('gasto_hist', 'cult_pc_real', T(), F.brl2(a.cult_pc_real), w + '2014'), ' em 2014 para ', mk('gasto_hist', 'cult_pc_real', T(), F.brl2(b.cult_pc_real), w + '2025'), ' em 2025 (' + F.sig((b.cult_pc_real / a.cult_pc_real - 1) * 100) + ' em termos reais).']);
   });
 
   dash.draw('bs-cxg', (el) => {
@@ -400,7 +400,7 @@
     ['cri_var_emp', 'Variação do emprego criativo, 2022–2024', 'sig', 'card-serie-cri'],
     ['mtc_intens_emprego_pct', 'Intensidade criativa do emprego formal (2024)', 'pct2', 'intensidade'],
     ['pib_criativo_part_pct', 'PIB criativo no PIB (2023, estimativa)', 'pct2', 'eco-setor'],
-    ['gc_mun_pc_2024', 'Gasto das prefeituras com cultura por habitante (2024)', 'brl2', 'gastos'],
+    ['gc_mun_pc_2025', 'Gasto das prefeituras com cultura por habitante (2025)', 'brl2', 'gastos'],
     ['cx_part_export_pct', 'Bens criativos nas exportações (2025)', 'pct2', 'comex'],
     ['idpec', 'IDPEC-SP, potencial da economia criativa (0 a 100)', 'd1', 'idpec'],
     ['pib_pc_2023', 'PIB per capita (2023)', 'brl', 'card-pib'],
@@ -564,10 +564,10 @@
   });
   dash.draw('tt-gasto', (el) => {
     const r = byT('gasto_hist'); if (!r) return tt(el);
-    const p = r.filter((x) => x.esfera === 'Prefeituras' && has(x.cult_pc_real)), a = p.find((x) => x.ano === 2014), b = p.find((x) => x.ano === 2024);
+    const p = r.filter((x) => x.esfera === 'Prefeituras' && has(x.cult_pc_real)), a = p.find((x) => x.ano === 2014), b = p.find((x) => x.ano === 2025);
     if (!a || !b || !a.cult_pc_real) return tt(el);
     const v = (b.cult_pc_real / a.cult_pc_real - 1) * 100;
-    tt(el, ['Gasto das prefeituras com cultura por habitante ' + (Math.abs(v) < 1 ? 'estável' : (v > 0 ? 'subiu ' : 'caiu ') + N0.format(Math.abs(v)) + '%') + ' em termos reais de 2014 a 2024']);
+    tt(el, ['Gasto das prefeituras com cultura por habitante ' + (Math.abs(v) < 1 ? 'estável' : (v > 0 ? 'subiu ' : 'caiu ') + N0.format(Math.abs(v)) + '%') + ' em termos reais de 2014 a 2025']);
   });
   dash.draw('tt-cxg', (el) => {
     const r = byT('comex_grupos'); if (!r) return tt(el);
@@ -723,8 +723,8 @@
   const rtAlvo = () => { const f = rtFoco(); if (f) return {muns: f.muns, rotulo: f.nome}; const z = rtNoTerr(); return {muns: z.muns, rotulo: null}; };
   const partCri = (ms) => { const c = ms.reduce((s, x) => s + (has(x.cri_emp) ? x.cri_emp : 0), 0), t = ms.reduce((s, x) => s + (has(x.tot_emp) ? x.tot_emp : 0), 0); return {c, p: t > 0 ? c / t * 100 : null}; };
   const td = (v, cls) => { const e = document.createElement('td'); e.textContent = v; if (cls) e.className = cls; return e; };
-  // gasto das prefeituras com cultura por habitante na região (2024): soma do gasto ÷ soma da população do mesmo ano
-  const gastoReg = (ms) => { let g = 0, p = 0, n = 0; ms.forEach((x) => { if (!has(x.gc_mun_2024)) return; n++; g += x.gc_mun_2024; p += has(x.gc_mun_pc_2024) && x.gc_mun_pc_2024 > 0 ? x.gc_mun_2024 / x.gc_mun_pc_2024 : (x.pop_censo || 0); }); return {pc: p > 0 ? g / p : null, total: g, n}; };
+  // gasto das prefeituras com cultura por habitante na região (2025): soma do gasto ÷ soma da população do mesmo ano
+  const gastoReg = (ms) => { let g = 0, p = 0, n = 0; ms.forEach((x) => { if (!has(x.gc_mun_2025)) return; n++; g += x.gc_mun_2025; p += has(x.gc_mun_pc_2025) && x.gc_mun_pc_2025 > 0 ? x.gc_mun_2025 / x.gc_mun_pc_2025 : (x.pop_censo || 0); }); return {pc: p > 0 ? g / p : null, total: g, n}; };
   // CPF da cultura (Conselho, Plano e Fundo) comprovado no Sistema Nacional de Cultura
   let gvIdx = null, gvSrc = null;
   const govM = (cod) => { const r = rowsOf('governanca'); if (!r) return undefined; if (gvSrc !== r) { gvIdx = new Map(r.map((x) => [String(x.cod), x])); gvSrc = r; } return gvIdx.get(String(cod)) || null; };
@@ -827,8 +827,8 @@
     if (has(q.p)) { const w = sp ? cmp(q.p, sp.cri_part_emp) : null; t.push('A economia criativa ocupa ' + F.int(q.c) + ' trabalhadores com carteira assinada, ' + F.pct2(q.p) + ' do emprego formal da região' + (w ? ', ' + daMedia(w) + ' (' + F.pct2(sp.cri_part_emp) + ')' : '') + '. '); }
     const gq = gastoReg(f.muns), cq = cpfReg(f.muns);
     if (has(gq.pc)) {
-      const w = sp ? cmp(gq.pc, sp.gc_mun_pc_2024) : null;
-      let s = 'Na política cultural, as prefeituras aplicaram ' + F.brl2(gq.pc) + ' por habitante em 2024' + (w ? ', ' + (w === 'em linha com' ? 'em linha com' : w + 'a') + ' média das prefeituras paulistas' : '');
+      const w = sp ? cmp(gq.pc, sp.gc_mun_pc_2025) : null;
+      let s = 'Na política cultural, as prefeituras aplicaram ' + F.brl2(gq.pc) + ' por habitante em 2025' + (w ? ', ' + (w === 'em linha com' ? 'em linha com' : w + 'a') + ' média das prefeituras paulistas' : '');
       if (cq.n) s += cq.comp === cq.n ? ', e todos os municípios comprovam o CPF da cultura completo' : cq.comp === 0 ? ', mas nenhum município comprova o CPF da cultura completo, o que restringe o acesso a repasses fundo a fundo' : '; ' + N0.format(cq.comp) + ' de ' + N0.format(cq.n) + ' municípios comprovam o CPF da cultura completo';
       t.push(s + '. ');
     }
@@ -979,17 +979,17 @@
     const f = regRT(); if (!f) return vazioRT(tb);
     const ms = [...f.muns].sort((a, b) => (b.pop_censo || 0) - (a.pop_censo || 0)), sp = terr('35');
     const mx = Math.max(...ms.map((x) => x.cri_part_emp || 0), sp && sp.cri_part_emp || 0, 0.01);
-    const th = mkEl('thead', null, [mkEl('tr', null, [['Município'], ['População', 'n'], ['Empregos criativos', 'n'], ['Participação criativa no emprego'], ['Cultura por hab. (2024)', 'n'], ['CPF da cultura'], ['Unidade Senac']].map(([t, c]) => cel('th', c, [t])))]);
+    const th = mkEl('thead', null, [mkEl('tr', null, [['Município'], ['População', 'n'], ['Empregos criativos', 'n'], ['Participação criativa no emprego'], ['Cultura por hab. (2025)', 'n'], ['CPF da cultura'], ['Unidade Senac']].map(([t, c]) => cel('th', c, [t])))]);
     const linha = (x, cls) => {
       const c = cpf(x.cod);
       return mkEl('tr', cls, [cel('td', 'rt-nm', [x.nome]), cel('td', 'n', [F.int(x.pop_censo)]), cel('td', 'n', [F.int(x.cri_emp)]),
-        cel('td', 'rt-bcel', [mkEl('span', 'rt-bv', [F.pct1(x.cri_part_emp)]), barra(x.cri_part_emp || 0, mx)]), cel('td', 'n', [F.brl2(x.gc_mun_pc_2024)]),
+        cel('td', 'rt-bcel', [mkEl('span', 'rt-bv', [F.pct1(x.cri_part_emp)]), barra(x.cri_part_emp || 0, mx)]), cel('td', 'n', [F.brl2(x.gc_mun_pc_2025)]),
         cel('td', c ? (c.n === 3 ? 'ok' : c.n === 0 ? 'bad' : '') : '', [cpfTxt(c)]),
         cel('td', 'rt-un', [String(x.cod_go) === '900' ? 'Unidades da capital' : x.unidade ? String(x.unidade).replace(/^Senac /, '') : 'Fora das áreas']) ]);
     };
     const q = partCri(f.muns), gq = gastoReg(f.muns), cq = cpfReg(f.muns), pop = f.muns.reduce((s, x) => s + (x.pop_censo || 0), 0);
     const tot = mkEl('tr', 'rt-tot', [cel('td', 'rt-nm', ['Região']), cel('td', 'n', [F.int(pop)]), cel('td', 'n', [F.int(q.c)]), cel('td', 'rt-bcel', [mkEl('span', 'rt-bv', [F.pct1(q.p)]), barra(q.p || 0, mx, 'lj')]), cel('td', 'n', [F.brl2(gq.pc)]), cel('td', null, [cq.n ? N0.format(cq.comp) + ' de ' + N0.format(cq.n) + ' completos' : '—']), cel('td', null, [''])]);
-    const est = sp ? mkEl('tr', 'rt-est', [cel('td', 'rt-nm', ['Estado de SP']), cel('td', 'n', [F.int(sp.pop_censo)]), cel('td', 'n', [F.int(sp.cri_emp)]), cel('td', 'rt-bcel', [mkEl('span', 'rt-bv', [F.pct1(sp.cri_part_emp)]), barra(sp.cri_part_emp || 0, mx, 'cz')]), cel('td', 'n', [F.brl2(sp.gc_mun_pc_2024)]), cel('td', null, ['']), cel('td', null, [''])]) : null;
+    const est = sp ? mkEl('tr', 'rt-est', [cel('td', 'rt-nm', ['Estado de SP']), cel('td', 'n', [F.int(sp.pop_censo)]), cel('td', 'n', [F.int(sp.cri_emp)]), cel('td', 'rt-bcel', [mkEl('span', 'rt-bv', [F.pct1(sp.cri_part_emp)]), barra(sp.cri_part_emp || 0, mx, 'cz')]), cel('td', 'n', [F.brl2(sp.gc_mun_pc_2025)]), cel('td', null, ['']), cel('td', null, [''])]) : null;
     tb.replaceChildren(th, mkEl('tbody', null, [...ms.map((x) => linha(x)), tot, ...(est ? [est] : [])]));
   });
   dash.draw('bolrt-q2', (e) => {
@@ -1007,9 +1007,9 @@
   dash.draw('bolrt-cards2', (e) => {
     const f = regRT(), sp = terr('35'); if (!f) return vazioRT(e);
     const gq = gastoReg(f.muns), cq = cpfReg(f.muns), l = senacReg(f.muns).filter((o) => !o.fora), o = l[0];
-    const w = sp && has(gq.pc) ? cmp(gq.pc, sp.gc_mun_pc_2024) : null;
+    const w = sp && has(gq.pc) ? cmp(gq.pc, sp.gc_mun_pc_2025) : null;
     e.replaceChildren(
-      cartao('az', 'Gasto com cultura por habitante', has(gq.pc) ? F.brl2(gq.pc) : '—', 'aplicado pelas prefeituras da região em 2024', sp ? 'Média SP: ' + F.brl2(sp.gc_mun_pc_2024) : null, w ? (w === 'em linha com' ? 'Em linha com a média' : (w.startsWith('acima') ? 'Acima' : 'Abaixo') + ' da média das prefeituras') : null),
+      cartao('az', 'Gasto com cultura por habitante', has(gq.pc) ? F.brl2(gq.pc) : '—', 'aplicado pelas prefeituras da região em 2025', sp ? 'Média SP: ' + F.brl2(sp.gc_mun_pc_2025) : null, w ? (w === 'em linha com' ? 'Em linha com a média' : (w.startsWith('acima') ? 'Acima' : 'Abaixo') + ' da média das prefeituras') : null),
       cartao('lj', 'CPF da cultura completo', cq.n ? N0.format(cq.comp) + ' de ' + N0.format(cq.n) : '—', 'municípios com Conselho, Plano e Fundo comprovados', cq.n ? N0.format(cq.algum - cq.comp) + ' incompletos · ' + N0.format(cq.n - cq.algum) + ' sem nenhum' : null, null),
       cartao('ac', 'Presença Senac', o ? F.pct1(o.pm) : '—', o ? 'dos municípios atendidos por ' + o.un + ' (' + o.go + ')' : 'nenhum município nas áreas de atuação', l.length ? (l.length === 1 ? 'Única unidade na região' : N0.format(l.length) + ' unidades na região') : null, o ? F.pct1(o.pp) + ' da população da região' : null));
   });
@@ -1074,8 +1074,8 @@
     if (!rtMapa()) return el.replaceChildren();
     const a = rtAlvo(), q = gastoReg(a.muns), sp = terr('35');
     if (!a.muns.length || !has(q.pc)) return el.replaceChildren();
-    const w = sp ? cmp(q.pc, sp.gc_mun_pc_2024) : null;
-    el.textContent = 'Total: ' + F.brlc(q.total) + (sp && has(sp.gc_mun_pc_2024) ? ' · média das prefeituras paulistas: ' + F.brl2(sp.gc_mun_pc_2024) + (w ? ' (' + (w === 'em linha com' ? 'em linha' : w.startsWith('acima') ? 'acima' : 'abaixo') + ')' : '') : '');
+    const w = sp ? cmp(q.pc, sp.gc_mun_pc_2025) : null;
+    el.textContent = 'Total: ' + F.brlc(q.total) + (sp && has(sp.gc_mun_pc_2025) ? ' · média das prefeituras paulistas: ' + F.brl2(sp.gc_mun_pc_2025) + (w ? ' (' + (w === 'em linha com' ? 'em linha' : w.startsWith('acima') ? 'acima' : 'abaixo') + ')' : '') : '');
   });
   dash.draw('tur-cpf', (el) => {
     if (!rtMapa()) return el.replaceChildren();
@@ -1135,7 +1135,7 @@
       .on('mousemove', (ev, ft) => {
         const c = String(ft.properties.cod), x = tm.get(c), reg = M.munReg.get(c); if (!x) return;
         tip.replaceChildren(); const hd = document.createElement('div'); hd.className = 'tt'; hd.textContent = x.nome; tip.append(hd);
-        [reg ? 'Região turística: ' + reg : 'Fora das regiões turísticas desta base', 'População (2022): ' + F.int(x.pop_censo), 'Empregos formais criativos (2024): ' + F.int(x.cri_emp), 'Cultura por hab. (2024): ' + F.brl2(x.gc_mun_pc_2024) + ' · CPF da cultura: ' + cpfTxt(cpf(x.cod)), 'Senac: ' + (String(x.cod_go) === '900' ? 'Unidades em São Paulo-SP' : (x.unidade ? x.unidade + ' · ' + x.go : 'fora das áreas de atuação'))].forEach((s) => { const d = document.createElement('div'); d.textContent = s; tip.append(d); });
+        [reg ? 'Região turística: ' + reg : 'Fora das regiões turísticas desta base', 'População (2022): ' + F.int(x.pop_censo), 'Empregos formais criativos (2024): ' + F.int(x.cri_emp), 'Cultura por hab. (2025): ' + F.brl2(x.gc_mun_pc_2025) + ' · CPF da cultura: ' + cpfTxt(cpf(x.cod)), 'Senac: ' + (String(x.cod_go) === '900' ? 'Unidades em São Paulo-SP' : (x.unidade ? x.unidade + ' · ' + x.go : 'fora das áreas de atuação'))].forEach((s) => { const d = document.createElement('div'); d.textContent = s; tip.append(d); });
         tip.hidden = false; const b = el.getBoundingClientRect(); let px = ev.clientX - b.left + 12, py = ev.clientY - b.top + 12;
         if (px + tip.offsetWidth > b.width) px = Math.max(0, ev.clientX - b.left - tip.offsetWidth - 12); if (py + tip.offsetHeight > b.height) py = Math.max(0, ev.clientY - b.top - tip.offsetHeight - 12);
         tip.style.left = px + 'px'; tip.style.top = py + 'px';
@@ -1158,7 +1158,7 @@
     const ms = [...a.muns].sort((x, y) => (y.pop_censo || 0) - (x.pop_censo || 0));
     tb.replaceChildren(...ms.map((x) => {
       const tr = document.createElement('tr'); tr.dataset.key = String(x.cod); tr.className = 'clk' + (String(x.cod) === t ? ' sel' : ''); tr.tabIndex = 0;
-      tr.append(td(x.nome), td(M.munReg.get(String(x.cod)) || ''), td(F.int(x.pop_censo), 'n'), td(F.int(x.cri_emp), 'n'), td(F.pct2(x.cri_part_emp), 'n'), td(F.brl2(x.gc_mun_pc_2024), 'n'));
+      tr.append(td(x.nome), td(M.munReg.get(String(x.cod)) || ''), td(F.int(x.pop_censo), 'n'), td(F.int(x.cri_emp), 'n'), td(F.pct2(x.cri_part_emp), 'n'), td(F.brl2(x.gc_mun_pc_2025), 'n'));
       const c = cpf(x.cod), cc = td(cpfTxt(c)); if (c) cc.className = c.n === 3 ? 'ok' : c.n === 0 ? 'bad' : '';
       if (c && c.n < 3) {
         // balão: situação de cada componente, para quem não conhece o tema
@@ -1329,19 +1329,19 @@
     'card-segmentos': CEMPRE + ', 2022–2024', 'card-serie-cri': CEMPRE + ', 2019–2024',
     'card-rouanet': 'Ministério da Cultura, SALIC (projetos de 2019 a 2026)', 'card-pnab': 'Ministério da Cultura, PNAB: execução oficial (01/11/2025) e extratos bancários (até 12/10/2025)',
     'card-tridente': 'IBGE, PNAD Contínua (4 trimestres até o 2º tri. de 2026) e CEMPRE 2024; estimativa do painel', 'card-mtc-grupos': 'IBGE, CEMPRE 2024 e PNAD Contínua; estimativa do painel',
-    'card-intens-setores': 'IBGE, PNAD Contínua; Ministério do Trabalho, RAIS 2024 (via Base dos Dados)', 'card-mtc-serie': 'IBGE, CEMPRE 2022–2024 e PNAD Contínua; estimativa do painel',
+    'card-intens-setores': 'IBGE, PNAD Contínua; Ministério do Trabalho, RAIS 2025 (via Base dos Dados)', 'card-mtc-serie': 'IBGE, CEMPRE 2022–2024 e PNAD Contínua; estimativa do painel',
     'card-emp-grupo': CNPJ, 'card-emp-porte': CNPJ, 'card-emp-ano-grupo': CNPJ, 'card-emp-ano': CNPJ, 'card-emp-mes': CNPJ,
     'card-emp-ponte': 'Receita Federal, CNPJ (jan/2026) e ' + CEMPRE + ' 2024', 'card-emp-mort': 'Receita Federal, CNPJ (jan/2026); métrica de sobrevivência do Sebrae',
     'card-emp-ref': 'Secretaria da Cultura, Economia e Indústria Criativas e Fundação Seade, Panorama (14/10/2026); Receita Federal',
-    'card-gasto-serie': 'Tesouro Nacional, Siconfi/DCA 2014–2024; IBGE, IPCA e estimativas de população', 'card-gasto-sub': 'Tesouro Nacional, Siconfi/DCA 2024 (função 13 e subfunção 23.695)',
+    'card-gasto-serie': 'Tesouro Nacional, Siconfi/DCA 2014–2025; IBGE, IPCA e estimativas de população', 'card-gasto-sub': 'Tesouro Nacional, Siconfi/DCA 2025 (função 13 e subfunção 23.695)',
     'card-comex-serie': 'MDIC, Comex Stat (2023–2025)', 'card-comex-grupos': 'MDIC, Comex Stat (2025)', 'card-comex-blocos': 'MDIC, Comex Stat (2025)', 'card-comex-blocos-mun': 'MDIC, Comex Stat por município e bloco (2025)',
-    'card-ideb': 'INEP, IDEB 2015–2023', 'card-fluxo': 'INEP, Censo Escolar e Indicadores de Rendimento 2024', 'card-infra': 'INEP, microdados do Censo Escolar 2024',
+    'card-ideb': 'INEP, IDEB 2015–2025', 'card-fluxo': 'INEP, Censo Escolar e Indicadores de Rendimento 2025', 'card-infra': 'INEP, microdados do Censo Escolar 2025',
     'card-idpec-ind': IDPEC, 'card-idpec-disp': IDPEC + '; IBGE, CEMPRE 2024', 'card-idpec-tab': IDPEC,
     'card-corr': 'Cálculo do painel com IDPEC-SP, IBGE (CEMPRE 2024) e Censo 2022', 'card-gov': 'Ministério da Cultura, Sistema Nacional de Cultura (2026); IBGE, MUNIC 2024 e 2018',
     'card-pop': 'IBGE, Censo 2022 e estimativas de população', 'card-pib': 'IBGE, PIB dos Municípios 2019–2023', 'card-va': 'IBGE, PIB dos Municípios 2021', 'card-ifdm': 'FIRJAN, IFDM edição 2025 (anos-base 2013–2023)',
     'card-eco-retrato': CEMPRE + ' 2022–2024; Receita Federal, CNPJ (jan/2026); IDPEC-SP; percentis calculados pelo painel', 'card-eco-destaque': CEMPRE + ' 2024; quociente locacional calculado pelo painel',
     'card-cult-c2': 'Ministério da Cultura, Portal CultBR: PAR habilitados e editais da PNAB (coleta de 15/12/2026)',
-    'card-par-parcelas': 'Ministério da Cultura, painel da PNAB: tabela do PAR do Ciclo 2 (15/12/2026)', 'card-par-metas': 'Ministério da Cultura, painel da PNAB: metas do PAR, parcela 1 (15/12/2026)', 'card-par-cv': 'Ministério da Cultura, painel da PNAB: atividades de Cultura Viva, parcela 1 (15/12/2026)', 'card-par-det': 'Ministério da Cultura, painel da PNAB: detalhamento das atividades, parcela 1 (15/12/2026)',
+    'card-par-parcelas': 'Ministério da Cultura, painel da PNAB: tabela do PAR do Ciclo 2 (15/12/2026)', 'card-par-metas': 'Ministério da Cultura, painel da PNAB: metas do PAR, parcela 1 (15/12/2026)', 'card-par-cv': 'Ministério da Cultura, painel da PNAB: atividades de Cultura Viva, parcela 1 (15/12/2026)', 'card-par-det': 'Ministério da Cultura, painel da PNAB: detalhamento das atividades, parcela 1 (15/12/2026)', 'card-par-exec': 'Ministério da Cultura, painel da PNAB: execução do objeto, editais do Ciclo 2 vinculados ao PAR (11/12/2026)',
     'card-municipios': 'IBGE, INEP e FIRJAN', 'card-cmp-tab': 'IBGE, INEP, FIRJAN, MinC e IDPEC-SP', 'card-cmp-bar': 'IBGE, INEP, FIRJAN, MinC e IDPEC-SP',
   };
   document.querySelectorAll('#pular').forEach((b) => b.addEventListener('click', () => {

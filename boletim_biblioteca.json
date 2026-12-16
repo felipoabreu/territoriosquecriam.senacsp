@@ -366,7 +366,7 @@
 {
 "tipo": "situacao",
 "chave": "gasto_zero",
-"texto": "A prefeitura não registrou despesa com cultura em 2024 no Siconfi (média das prefeituras paulistas: {gasto_sp} por habitante)."
+"texto": "A prefeitura não registrou despesa com cultura em 2025 no Siconfi (média das prefeituras paulistas: {gasto_sp} por habitante)."
 },
 {
 "tipo": "situacao",

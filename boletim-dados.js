@@ -111,7 +111,7 @@
   dash.calc('bol_ficha', {
     inputs: ['territorios', 'empresas_resumo', 'empresas_ano', 'triangulo', 'gasto_hist', 'infra', 'comex', 'idpec', 'incorp_secao', 'intens_setor_mun', 'fontes'],
     title: 'Boletim: ficha do território',
-    description: 'Reúne, para cada território, os números usados no boletim: porte e dinâmica da economia criativa (CEMPRE), empresas (Receita Federal), força de trabalho criativa (estimativa), gasto com cultura (Siconfi, R$ de 2024), escolas com espaços para artes (Censo Escolar), comércio exterior (Comex Stat) e IDPEC-SP. Municípios com menos de 300 empresas criativas ou menos de 30 vínculos formais nos setores criativos recebem a região imediata como apoio para a leitura dos setores.',
+    description: 'Reúne, para cada território, os números usados no boletim: porte e dinâmica da economia criativa (CEMPRE), empresas (Receita Federal), força de trabalho criativa (estimativa), gasto com cultura (Siconfi, R$ de 2025), escolas com espaços para artes (Censo Escolar), comércio exterior (Comex Stat) e IDPEC-SP. Municípios com menos de 300 empresas criativas ou menos de 30 vínculos formais nos setores criativos recebem a região imediata como apoio para a leitura dos setores.',
     fn: (territorios, empresas_resumo, empresas_ano, triangulo, gasto_hist, infra, comex, idpec, incorp_secao, intens_setor_mun, fontes) => {
       const by = (rows, f) => { const m = new Map(); rows.forEach((r) => { if (!f || f(r)) m.set(S(r.cod), r); }); return m; };
       const ER = by(empresas_resumo), TRI = by(triangulo, (r) => String(r.base).startsWith('Emprego')), ID = by(idpec);
@@ -127,7 +127,7 @@
       return territorios.map((t) => {
         const c = S(t.cod), e = ER.get(c) || {}, tri = TRI.get(c) || {}, id = ID.get(c) || {}, ea = EA.get(c) || new Map(), gh = GH.get(c), inf = IN.get(c) || {}, cx = CX.get(c) || {};
         const y14 = ea.get(2014), y25 = ea.get(2025);
-        const g24 = gh && gh.get(2024), g14 = gh && gh.get(2014);
+        const g24 = gh && gh.get(2025), g14 = gh && gh.get(2014);
         const ic = (IC.get(c) || []).filter((x) => x.incorporados > 0).sort((a, b) => b.incorporados - a.incorporados);
         const icTot = ic.reduce((s, x) => s + x.incorporados, 0);
         const rv = RV.get(c);
@@ -145,7 +145,7 @@
           especializados: num(tri.especializados), incorporados: num(tri.incorporados), apoio: num(tri.apoio), incorp_pct: num(tri.comp_incorporados),
           incorp_sec1: ic[0] ? ic[0].secao : null, incorp_sec2: ic[1] ? ic[1].secao : null, incorp_senac_pct: icTot ? r1(ic.filter((x) => SENAC_SEC.has(x.sec)).reduce((s, x) => s + x.incorporados, 0) / icTot * 100) : null,
           gasto_pc: g24 ? num(g24.cult_pc_real) : null, gasto_pc_2014: g14 ? num(g14.cult_pc_real) : null, gasto_var_10a: g24 && g14 && g14.cult_pc_real > 0 ? r1((g24.cult_pc_real / g14.cult_pc_real - 1) * 100) : null,
-          gasto_pc_sp: g35 && g35.get(2024) ? num(g35.get(2024).cult_pc_real) : null, gasto_cobertura: g24 ? num(g24.cobertura_pct) : null,
+          gasto_pc_sp: g35 && g35.get(2025) ? num(g35.get(2025).cult_pc_real) : null, gasto_cobertura: g24 ? num(g24.cobertura_pct) : null,
           atelie_pct: inf['Ateliê de artes'] ? num(inf['Ateliê de artes'].pct) : null, musica_pct: inf['Sala de música/coral'] ? num(inf['Sala de música/coral'].pct) : null, escolas: inf['Internet'] ? num(inf['Internet'].escolas) : null,
           export_2023: cx[2023] ? num(cx[2023].export_cri) : 0, export_2025: cx[2025] ? num(cx[2025].export_cri) : 0, import_2025: cx[2025] ? num(cx[2025].import_cri) : 0,
           idpec: num(id.idpec), idpec_faixa: id.idpec_faixa || null, idpec_rank: num(id.idpec_rank), d1: num(id.d1_capacidades_humanas), d2: num(id.d2_atratividade_conectividade), d3: num(id.d3_ambiente_cultural_empreend),

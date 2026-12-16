@@ -102,9 +102,9 @@
     if (ok(r.cri_ul)) itens.push([n0.format(r.cri_ul), 'estabelecimentos criativos (2024)']);
     if (ok(r.pib_criativo_part_pct)) itens.push([n1.format(r.pib_criativo_part_pct) + '%', 'do PIB é criativo (estimado, 2023)']);
     if (ok(r.idpec)) itens.push([n1.format(r.idpec), 'IDPEC-SP' + (r.idpec_faixa ? ' · ' + r.idpec_faixa : ''), 'lj']);
-    if (ok(r.gc_mun_pc_2024)) itens.push(['R$ ' + n2.format(r.gc_mun_pc_2024), 'gasto municipal com cultura por habitante (2024)']);
+    if (ok(r.gc_mun_pc_2025)) itens.push(['R$ ' + n2.format(r.gc_mun_pc_2025), 'gasto municipal com cultura por habitante (2025)']);
     if (ok(r.rou_captado)) itens.push(['R$ ' + curto(r.rou_captado), 'captados pela Lei Rouanet (2019–2025)']);
-    if (ok(r.ideb_ai)) itens.push([n1.format(r.ideb_ai), 'IDEB anos iniciais (2023)']);
+    if (ok(r.ideb_ai)) itens.push([n1.format(r.ideb_ai), 'IDEB anos iniciais (2025)']);
     const um = (copia) => itens.map(([v, l, c]) => {
       const s = document.createElement('span'); s.className = 'ch-ticker-item' + (c ? ' ' + c : '');
       if (copia) s.setAttribute('aria-hidden', 'true');
