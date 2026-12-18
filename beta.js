@@ -171,7 +171,7 @@
     if (!r || !has(r.idpec)) { el.replaceChildren(); return; }
     const D = [['d1_capacidades_humanas', 'capacidades humanas'], ['d2_atratividade_conectividade', 'atratividade e conectividade'], ['d3_ambiente_cultural_empreend', 'ambiente cultural e empreendedorismo']].filter(([k]) => has(r[k])).sort((a, b) => r[b[0]] - r[a[0]]);
     const parts = [lugar(r) + ', o IDPEC-SP é ', mk('territorios', 'idpec', r.cod, F.d1(r.idpec)), ' de 100'];
-    if (D.length === 3) parts.push('. A dimensão mais forte é ' + D[0][1] + ' (', mk('territorios', D[0][0], r.cod, F.d1(r[D[0][0]])), ') e a mais frágil, ' + D[2][1] + ' (', mk('territorios', D[2][0], r.cod, F.d1(r[D[2][0]])), '): é por ela que a oferta formativa pode fazer mais diferença.');
+    if (D.length === 3) parts.push('. A dimensão mais forte é ' + D[0][1] + ' (', mk('territorios', D[0][0], r.cod, F.d1(r[D[0][0]])), ') e a de menor pontuação, ' + D[2][1] + ' (', mk('territorios', D[2][0], r.cod, F.d1(r[D[2][0]])), '): é por ela que a oferta formativa pode fazer mais diferença.');
     else parts.push('.');
     put(el, parts);
   });
@@ -351,7 +351,7 @@
     const D = [['ifdm_emprego_renda', 'Emprego & Renda'], ['ifdm_educacao', 'Educação'], ['ifdm_saude', 'Saúde']].filter(([k]) => has(x[k])).sort((a, b) => x[b[0]] - x[a[0]]);
     if (D.length < 3) return vazio(el);
     const w = 'ano=' + x.ano;
-    put(el, ['No IFDM (ano-base ' + x.ano + '), a dimensão mais forte é ' + D[0][1] + ' (', mk('ifdm', D[0][0], T(), F.d3(x[D[0][0]]), w), ') e a mais frágil, ' + D[2][1] + ' (', mk('ifdm', D[2][0], T(), F.d3(x[D[2][0]]), w), ').']);
+    put(el, ['No IFDM (ano-base ' + x.ano + '), a dimensão mais forte é ' + D[0][1] + ' (', mk('ifdm', D[0][0], T(), F.d3(x[D[0][0]]), w), ') e a de menor pontuação, ' + D[2][1] + ' (', mk('ifdm', D[2][0], T(), F.d3(x[D[2][0]]), w), ').']);
   });
 
   // ===== Onda 3: seletor “Comparar com”, valores da referência, quadro Território × referência =====
@@ -939,6 +939,7 @@
   const grande = (v) => !has(v) ? '—' : Math.abs(v) >= 1e6 ? N1.format(v / 1e6) + ' mi' : Math.abs(v) >= 1e4 ? N1.format(v / 1e3) + ' mil' : N0.format(v);
   const mkEl = (tag, cls, kids) => { const e = document.createElement(tag); if (cls) e.className = cls; (kids || []).forEach((k) => e.append(k)); return e; };
   const regRT = () => { const M = rtMapa(); return M ? rtFoco() : null; };
+  window.BOL_RTREG = () => regRT();
   const semSlug = (s) => semAc(s).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
   window.BOL_RT_ARQ = () => { const f = regRT(); return f ? 'Boletim_Economia_Criativa_RT_' + semSlug(f.nome) + '_' + new Date().toISOString().slice(0, 10) + '.pdf' : null; };
   // cartão de número grande: rótulo, número, texto e selo de comparação
