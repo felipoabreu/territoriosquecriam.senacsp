@@ -11,8 +11,8 @@
   --color-warn: #a35a00;
   --color-bad: #b42318;
 
-  --font-anthropic-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-anthropic-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-anthropic-sans: Verdana, Arial, sans-serif;
+  --font-anthropic-serif: Arial, Verdana, sans-serif;
   --cds-font-size-caption: 0.8125rem;
   --cds-font-size-body: 0.9375rem;
   --cds-font-size-heading: 1.125rem;

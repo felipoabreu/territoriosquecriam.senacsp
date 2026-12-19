@@ -222,7 +222,7 @@
 <div class="pg" id="painel">
   <button class="pular" id="pular" type="button">Pular para o conteúdo da aba</button>
   <header class="pg-head" id="topo">
-    <img class="pg-logo" src="logo-senac.svg" alt="Senac">
+    <img class="pg-logo" src="logo-senac.svg" alt="Senac" width="111" height="65">
     <div>
       <h1 class="pg-title"><span data-vis="classico">Painel de Dados - Programa Territórios que Criam | Senac SP</span><span data-vis="charlie" hidden>Territórios <span class="ch-dest">que Criam</span><span class="ch-sub">Painel de dados da economia criativa · Senac SP</span></span></h1>
       <p class="pg-take" id="takeaway" data-draw="takeaway" data-source="territorios">—</p>
@@ -294,6 +294,7 @@
     <div class="tg" role="presentation"><span class="tg-lab" aria-hidden="true">Ferramentas</span><div class="tg-tabs" role="presentation">
       <button class="tab" role="tab" type="button" data-tab="comparar" aria-selected="false" aria-controls="comparar">Comparar territórios</button>
       <button class="tab" role="tab" type="button" data-tab="boletim" aria-selected="false" aria-controls="boletim">Boletim estratégico</button>
+      <button class="tab" role="tab" type="button" data-tab="oferta" aria-selected="false" aria-controls="oferta">Oferta em Perspectiva</button>
     </div></div>
     <div class="tg ajuda" role="presentation"><span class="tg-lab" aria-hidden="true">Ajuda</span><div class="tg-tabs" role="presentation">
       <button class="tab" role="tab" type="button" data-tab="comousar" aria-selected="false" aria-controls="comousar">Como usar</button>
@@ -1210,9 +1211,9 @@
           <div class="rt-logo"><div class="bol-logo" role="img" aria-label="Senac"></div></div>
           <span class="rt-pill">Síntese de dados</span>
           <h2 class="rt-h1">Ecossistema<br>criativo local</h2>
-          <div class="rt-reg" data-draw="bol-capa-nome" data-source="bol_ficha">—</div>
+          <div class="rt-reg" data-draw="lr-capa-nome" data-source="territorios">—</div>
           <div class="rt-sub" data-draw="bol-capa-sub" data-source="bol_ficha">—</div>
-          <div class="rt-src">Caminhos para a economia criativa e a oferta formativa da unidade</div>
+          <div class="rt-src">Fontes: IBGE (CEMPRE 2024 e Censo 2022), Receita Federal (CNPJ, retrato de jan/2026), INEP (Censo Escolar 2025), Ministério da Cultura (Sistema Nacional de Cultura) e Senac SP (áreas de atuação)</div>
           <div class="rt-faixa" aria-hidden="true"><span></span><span></span></div>
         </div>
         <div class="corpo">
@@ -1374,7 +1375,7 @@
           <span class="rt-pill">Síntese de dados</span>
           <h2 class="rt-h1">Economia criativa<br>na região turística</h2>
           <div class="rt-reg" data-draw="bolrt-nome" data-source="territorios">—</div>
-          <div class="rt-src">Fontes: IBGE (Censo 2022 e CEMPRE 2024), Tesouro Nacional (Siconfi 2025), MinC (Sistema Nacional de Cultura), Setur-SP (regiões turísticas 2025) e Senac SP (áreas de atuação)</div>
+          <div class="rt-src">Fontes: IBGE (Censo 2022 e CEMPRE 2024), Tesouro Nacional (Siconfi 2025), MinC (Sistema Nacional de Cultura), Setur‑SP (regiões turísticas 2025) e Senac SP (áreas de atuação)</div>
           <div class="rt-faixa" aria-hidden="true"><span></span><span></span></div>
         </div>
         <div class="rt-corpo">
@@ -1544,15 +1545,30 @@
           <dt>Técnico responsável</dt><dd>Felipo Abreu</dd>
           <dt>Docentes mediadores</dt><dd>Giovanna Tegani e Filipe Lea Plaza</dd>
           <dt>Apoios de área</dt><dd>Michelle Santos e Simone Gonçalves</dd>
-          <dt>Versão</dt><dd>Delta (Beta, em teste) · dezembro de 2026</dd>
+          <dt>Versão</dt><dd>Echo · dezembro de 2026</dd>
         </dl>
-        <p class="ficha-beta">Esta é a versão Delta do Painel Territórios Criativos SENAC SP, com nova interface (abertura com a frase-síntese do território, barra fixa de abas com indicadores em movimento, atalhos e cabeçalhos por aba). O visual clássico continua disponível pelo botão no rodapé. A versão reúne as novidades da Beta: navegação em grupos, frases-síntese, comparação com uma referência à escolha, aba Regiões Turísticas e boletim estratégico em três modalidades. Sugestões e correções podem ser enviadas à equipe do Programa Territórios que Criam no Senac Sorocaba.</p>
+        <p class="ficha-beta">Esta é a versão Echo do Painel Territórios Criativos SENAC SP. A interface abre com a frase-síntese do território e traz barra fixa de abas com indicadores em movimento, atalhos e cabeçalhos por aba; o visual clássico continua disponível pelo botão no rodapé. O painel reúne navegação em grupos, frases-síntese, comparação com uma referência à escolha, a aba Regiões Turísticas, o boletim estratégico em três modalidades e a aba Oferta em Perspectiva, com o Canvas Conexões Criativas. Sugestões e correções podem ser enviadas à equipe do Programa Territórios que Criam no Senac Sorocaba.</p>
       </div>
-      <p>O painel reúne bases públicas e oficiais (IBGE, Receita Federal, Ministério do Trabalho, INEP, Ministério da Cultura, Tesouro Nacional, MDIC, FIRJAN, Secretaria de Turismo e Viagens do Estado de São Paulo e Ministério do Turismo, entre outras) e as organiza pelo recorte territorial do Senac SP. As fontes, os períodos e os métodos estão na aba Glossário &amp; Metodologia.</p>
-      <p>Licença: Creative Commons CC BY-NC-SA 4.0. O conteúdo pode ser compartilhado e adaptado para fins não comerciais, com crédito ao Programa Territórios que Criam (Senac SP) e mantendo a mesma licença.</p>
+      <p class="ficha-nota" style="max-width:44rem;font-size:9pt;line-height:1.5">O painel reúne bases públicas e oficiais (IBGE, Receita Federal, Ministério do Trabalho, INEP, Ministério da Cultura, Tesouro Nacional, MDIC, FIRJAN, Secretaria de Turismo e Viagens do Estado de São Paulo e Ministério do Turismo, entre outras) e as organiza pelo recorte territorial do Senac SP. As fontes, os períodos e os métodos estão na aba Glossário &amp; Metodologia.</p>
+      <p class="ficha-nota" style="max-width:44rem;font-size:9pt;line-height:1.5">Licença: Creative Commons CC BY-NC-SA 4.0. O conteúdo pode ser compartilhado e adaptado para fins não comerciais, com crédito ao Programa Territórios que Criam (Senac SP) e mantendo a mesma licença.</p>
     </div>
   </section>
 
+  <section id="oferta" role="tabpanel" aria-label="Oferta em Perspectiva" hidden>
+    <header class="ch-sec-cab" data-vis="charlie" hidden><div class="ch-eyebrow"><span class="ch-pill">Ferramentas</span><span class="ch-linha">Canvas | Conexões Criativas</span></div><h2 class="ch-h2">Oferta em <em class="lj">perspectiva</em></h2><p class="ch-lead">O Canvas Conexões Criativas é um instrumento estratégico para pensar ofertas formativas e oportunidades locais. Em uma página, reúne leitura do território, proposta preliminar de oferta, condições de realização e decisão, para apoiar a conversa da unidade com o setor produtivo e a rede local.</p></header>
+    <div class="bol-wrap">
+    <div class="bol-bar" id="ofe-bar">
+      <div id="ofe-recorte"></div>
+      <div class="bol-tt"><span class="k">Canvas | Conexões Criativas do recorte escolhido</span><b data-draw="cv-titulo" data-source="territorios">—</b></div>
+      <div class="bol-modo" id="ofe-formato" role="group" aria-label="Formato do Canva"><span class="k">Formato do PDF</span><button class="bol-mod" type="button" data-cvf="a4" aria-pressed="true">A4 horizontal · versão de bolso</button><button class="bol-mod" type="button" data-cvf="a3" aria-pressed="false">A3 horizontal · versão de oficina</button></div>
+      <button class="bol-btn" id="ofe-pdf" type="button" aria-label="Baixar o Canvas em PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>Baixar PDF</button>
+      <button class="bol-btn sec" id="ofe-print" type="button">Imprimir</button>
+      <p class="bol-nota">O Canvas é refeito a cada troca de recorte. Ao clicar em Baixar PDF, o navegador abre a janela de impressão: escolha “Salvar como PDF”, papel A4 ou A3 na horizontal, sem margens e com gráficos de fundo. Nome sugerido: <span data-draw="cv-pdf-nome" data-source="territorios">—</span>.</p>
+      <p class="bol-nota" id="ofe-pdf-status" role="status" hidden></p>
+    </div>
+    <div class="bol-doc cv-doc" id="bol-doc-canva"><section class="cv-page" data-draw="cv-canva" data-source="territorios bol_ficha bol_setores formtec formtec_cursos educacao sniic fontes"></section></div>
+    </div>
+  </section>
   <section id="comousar" role="tabpanel" aria-label="Como usar" hidden>
     <header class="ch-sec-cab" data-vis="charlie" hidden><div class="ch-eyebrow"><span class="ch-pill">Ajuda</span><span class="ch-linha">Primeiros passos</span></div><h2 class="ch-h2">Como <em>usar</em> o painel</h2><p class="ch-lead">Um roteiro rápido para navegar, filtrar e interpretar os dados.</p></header>
     <div class="prose">
@@ -1593,7 +1609,7 @@
   </section>
   <footer class="ch-rodape" id="rodape">
     <span>Painel Territórios Criativos SENAC SP · Programa Territórios que Criam · Senac Sorocaba · CC BY-NC-SA 4.0</span>
-    <span class="ch-rodape-vis"><span data-vis="charlie" hidden>Você está na versão Delta.</span><span data-vis="classico">Você está no visual clássico.</span><button class="ch-vis" type="button" data-ch-vis="classico" data-vis="charlie" hidden>Ver visual clássico</button><button class="ch-vis" type="button" data-ch-vis="charlie" data-vis="classico">Ver versão Delta</button></span>
+    <span class="ch-rodape-vis"><span data-vis="charlie" hidden>Você está na versão Echo.</span><span data-vis="classico">Você está no visual clássico.</span><button class="ch-vis" type="button" data-ch-vis="classico" data-vis="charlie" hidden>Ver visual clássico</button><button class="ch-vis" type="button" data-ch-vis="charlie" data-vis="classico">Ver versão Echo</button></span>
   </footer>
   <button class="ch-topo" type="button" data-vis="charlie" hidden aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 </div>
@@ -1612,5 +1628,6 @@
 <script src="formtec.js"></script>
 <script src="edu-org.js"></script>
 <script src="leitura-ref.js"></script>
+<script src="canva.js"></script>
 </body>
 </html>

@@ -1,4 +1,9 @@
 /* ===== Versão Beta: navegação, síntese, ações por gráfico, carga e conferência ===== */
+/* tipografia institucional Senac em meios eletrônicos: Verdana (textos) e Arial (títulos) */
+:root { --font-anthropic-sans: Verdana, Arial, sans-serif; --font-anthropic-serif: Arial, Verdana, sans-serif; }
+/* título do painel em Arial Bold, numa linha só */
+html body .pg.charlie .pg-title { font-family: var(--font-anthropic-serif); white-space: nowrap; font-size: clamp(1.6rem, 3.6vw, 3rem); letter-spacing: -.015em; }
+@media (max-width: 700px) { html body .pg.charlie .pg-title { font-size: clamp(1.3rem, 6.6vw, 2.4rem); } }
 
 /* aviso da Beta */
 .beta-aviso { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-xs) var(--cds-gap-sm); margin: 0 0 var(--cds-gap-md); padding: var(--cds-pad-sm) var(--cds-pad-md); background: var(--senac-laranja-claro); border-left: 4px solid var(--senac-laranja); border-radius: var(--cds-radius); font-size: var(--cds-font-size-caption); color: var(--color-fg); }

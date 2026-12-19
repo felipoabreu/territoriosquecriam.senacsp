@@ -445,7 +445,7 @@
   });
 
   // ===== Onda 3: busca única de território e código curto do recorte =====
-  const ABAS = ['visao', 'criativa', 'cultura', 'territorio', 'educacao', 'comparar', 'boletim', 'comousar', 'glossario', 'ficha'];
+  const ABAS = ['visao', 'criativa', 'cultura', 'territorio', 'educacao', 'comparar', 'boletim', 'oferta', 'comousar', 'glossario', 'ficha'];
   const semAc = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   dash.draw('busca-unica', (el) => {
     const all = rowsOf('territorios'); if (!all) { el.replaceChildren(); return; }
@@ -864,7 +864,7 @@
   // ===== Boletim · Economia Criativa na Região Turística (modalidade 2 da aba Boletim estratégico) =====
   const BM = () => { const v = String(dash.params().bmod ?? ''); return v === 'rt' || v === 'cult' ? v : 'eco'; };
   // troca de modalidade: só escuta e liga/desliga hidden e aria-pressed
-  document.querySelectorAll('[data-bmod]').forEach((b) => b.addEventListener('click', () => dash.setParams({bmod: b.dataset.bmod === 'rt' || b.dataset.bmod === 'cult' ? b.dataset.bmod : ''})));
+  document.querySelectorAll('[data-bmod]').forEach((b) => b.addEventListener('click', () => dash.setParams({bmod: ['rt', 'cult'].includes(b.dataset.bmod) ? b.dataset.bmod : ''})));
   const syncBM = () => {
     const m = BM();
     document.querySelectorAll('[data-bmod]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.bmod === m)));

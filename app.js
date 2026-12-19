@@ -294,10 +294,10 @@
     } else lugar = 'Em ' + nm;
     const b = (k, txt) => mark('b', 'territorios', k, where({cod: r.cod}), txt);
     const emp = r.cri_emp, ul = r.cri_ul, pc = r.cri_part_emp;
-    if (!has(emp) || !has(ul)) { el.replaceChildren(document.createTextNode(lugar + ', os dados de emprego criativo de 2024 não estão disponíveis.')); return; }
+    if (!has(emp) || !has(ul)) { el.replaceChildren(document.createTextNode(lugar + ', os dados de emprego criativo não estão disponíveis.')); return; }
     const parts = [lugar + ', a economia criativa reúne ', b('cri_emp', F.int(emp)), ' ' + (emp === 1 ? 'emprego formal' : 'empregos formais')];
     if (has(pc)) parts.push(' (', b('cri_part_emp', F.pct2(pc)), ' do emprego formal)');
-    parts.push(' em ', b('cri_ul', F.int(ul)), ' ' + (ul === 1 ? 'estabelecimento' : 'estabelecimentos') + ', em 2024.');
+    parts.push(' em ', b('cri_ul', F.int(ul)), ' ' + (ul === 1 ? 'estabelecimento' : 'estabelecimentos') + '.');
     el.replaceChildren(...parts.map((p) => typeof p === 'string' ? document.createTextNode(p) : p));
   });
 

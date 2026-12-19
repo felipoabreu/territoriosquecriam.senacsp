@@ -1,6 +1,6 @@
 /* ===== Boletim Estratégico (aba) ===== */
 .bol-wrap { --bz:#004587; --bz-esc:#002E5D; --bz-claro:#E3EDF7; --bz-medio:#2C7BC0; --lj:#F39200; --lj-claro:#FDF0DC; --tinta:#1F2A37; --cinza:#5B6675; --linha:#C9D7E6;
-  --bol-fonte: 'Barlow', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; --bol-cond: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', 'Segoe UI', sans-serif; }
+  --bol-fonte: Arial, Verdana, sans-serif; --bol-cond: Arial, Verdana, sans-serif; } /* tipografia institucional Senac: Arial (documentos impressos) */
 .bol-bar { display:flex; flex-wrap:wrap; align-items:center; gap:var(--cds-gap-sm) var(--cds-gap-md); margin:0 0 var(--cds-gap-md); }
 .bol-bar .bol-tt { flex:1 1 18rem; min-width:0; }
 .bol-bar .bol-tt .k { font-size:var(--cds-font-size-caption); color:var(--color-fg-muted); }
